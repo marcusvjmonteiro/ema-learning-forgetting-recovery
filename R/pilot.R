@@ -38,7 +38,7 @@ fit_one <- function(cfg, method, panel, truth_pop, truth_ind, u1, base, mods, se
     if (method == "M3") {
       sd_ <- build_stan_data_m3(panel, default_priors(cfg$dt, cfg$prior_dt_guess))
       fit <- fit_model(mods$m3, sd_, chains = f$chains, iter_warmup = f$iter_warmup, iter_sampling = f$iter_sampling,
-                       seed = seed, adapt_delta = f$adapt_delta, refresh = 0, show_messages = FALSE)
+                       seed = seed, adapt_delta = f$adapt_delta)
       cr <- convergence_report(fit, POP_PARS)
       rows <- pop_rows(fit, base, method, POP_PARS, truth_pop)
       A <- fit$draws("alpha_p", format = "draws_matrix"); D <- fit$draws("logdelta_p", format = "draws_matrix")
@@ -63,7 +63,7 @@ fit_one <- function(cfg, method, panel, truth_pop, truth_ind, u1, base, mods, se
         sd_$X[, 1] <- sd_$X[, 1] * as.numeric(pos %% 2 == 0)
       }
       fit <- fit_model(mods$lag, sd_, chains = f$chains, iter_warmup = f$iter_warmup, iter_sampling = f$iter_sampling,
-                       seed = seed, adapt_delta = f$adapt_delta, refresh = 0, show_messages = FALSE)
+                       seed = seed, adapt_delta = f$adapt_delta)
       pars <- c("mu_b0", "mu_b", "tau_b0", "tau_b")
       cr <- convergence_report(fit, pars)
       s <- fit$summary("mu_b")
@@ -77,7 +77,7 @@ fit_one <- function(cfg, method, panel, truth_pop, truth_ind, u1, base, mods, se
     } else if (method == "C2") {
       sd_ <- build_stan_data_ar1(panel)
       fit <- fit_model(mods$ar1, sd_, chains = f$chains, iter_warmup = f$iter_warmup, iter_sampling = f$iter_sampling,
-                       seed = seed, adapt_delta = f$adapt_delta, refresh = 0, show_messages = FALSE)
+                       seed = seed, adapt_delta = f$adapt_delta)
       pars <- c("mu_a", "mu_phi", "mu_g", "tau_a", "tau_phi", "tau_g")
       cr <- convergence_report(fit, pars)
       rows <- pop_rows(fit, base, method, c("mu_phi", "mu_g"), list(mu_phi = NA, mu_g = NA))
@@ -126,6 +126,8 @@ run_pilot <- function(cfg, out_dir, rep_from = 1L, rep_to = cfg$R, mods = NULL, 
     cat(sprintf("[%s] %s rep %d done in %.0f s (converged: %s)\n", format(Sys.time(), "%H:%M:%S"), arm_name, rep,
                 as.numeric(difftime(Sys.time(), t0, units = "secs")),
                 paste(unique(res[, c("method", "converged")])$converged, collapse = "/")))
+    errs <- unique(res$error[nzchar(res$error)])
+    if (length(errs)) cat("   ERROR:", substr(errs[1], 1, 300), "\n")
   }
   invisible(out_dir)
 }
