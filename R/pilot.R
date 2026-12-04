@@ -34,7 +34,7 @@ fit_one <- function(cfg, method, panel, truth_pop, truth_ind, u1, base, mods, se
   f <- cfg$fit
   t0 <- Sys.time()
   rows <- NULL; diag <- list(max_rhat = NA, min_ess_bulk = NA, min_ess_tail = NA, n_div = NA, frac_div = NA, converged = FALSE, err = "")
-  res <- tryCatch({
+  res <- tryCatch(withCallingHandlers({
     if (method == "M3") {
       sd_ <- build_stan_data_m3(panel, default_priors(cfg$dt, cfg$prior_dt_guess))
       fit <- fit_model(mods$m3, sd_, chains = f$chains, iter_warmup = f$iter_warmup, iter_sampling = f$iter_sampling,
@@ -83,7 +83,10 @@ fit_one <- function(cfg, method, panel, truth_pop, truth_ind, u1, base, mods, se
       rows <- pop_rows(fit, base, method, c("mu_phi", "mu_g"), list(mu_phi = NA, mu_g = NA))
       cr
     }
-  }, error = function(e) { diag$err <<- conditionMessage(e); NULL })
+  }, error = function(e) {
+    cl <- vapply(sys.calls(), function(x) substr(paste(deparse(x), collapse = " "), 1, 50), "")
+    diag$tb <<- paste(utils::tail(cl, 8), collapse = " > ")
+  }), error = function(e) { diag$err <<- paste(conditionMessage(e), "|", diag$tb); NULL })
   if (!is.null(res)) diag <- modifyList(diag, list(max_rhat = res$max_rhat, min_ess_bulk = res$min_ess_bulk,
                                                     min_ess_tail = res$min_ess_tail, n_div = res$n_div, frac_div = res$frac_div,
                                                     converged = isTRUE(res$converged)))
