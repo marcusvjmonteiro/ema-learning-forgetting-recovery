@@ -16,6 +16,7 @@ sim_arm <- function(cfg, arm, rep) {
 }
 
 row_ <- function(base, method, level, estimand, truth = NA, estimate = NA, se = NA, lo = NA, hi = NA, extra = NA) {
+  truth <- as.numeric(truth)[1]; estimate <- as.numeric(estimate)[1]; se <- as.numeric(se)[1]; lo <- as.numeric(lo)[1]; hi <- as.numeric(hi)[1]
   cbind(base, data.frame(method = method, level = level, estimand = estimand, truth = truth, estimate = estimate,
                          se = se, lo = lo, hi = hi, covered = if (is.na(lo) || is.na(truth)) NA else as.integer(lo <= truth && truth <= hi),
                          extra = extra, stringsAsFactors = FALSE))
