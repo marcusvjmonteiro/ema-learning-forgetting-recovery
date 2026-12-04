@@ -1,0 +1,12 @@
+[project]
+name = "p2m3"
+version = "0.1.0"
+description = "Oráculo Python do P2 (recuperabilidade de delta e alpha no M3 sob EMA)"
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
