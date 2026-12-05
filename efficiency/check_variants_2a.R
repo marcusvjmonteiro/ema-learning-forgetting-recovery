@@ -71,39 +71,45 @@ if (file.exists("stan/m3_hier_r1_rs.stan")) {
   res$rs_thr <- check_one("reduce_sum_threads", "m3_hier_r1_rs.stan", list(grainsize = 1L), cpp_options = list(stan_threads = TRUE))
 }
 if (file.exists("stan/m3_hier_r1_chol.stan")) res$chol <- check_one("chol_tau_rho", "m3_hier_r1_chol.stan", map_init = to_chol)
+to_cld <- function(x) { x$logdelta_p <- x$mu_logdelta + x$tau_logdelta * (x$rho * x$z_alpha + sqrt(1 - x$rho^2) * x$z_delta)
+  x$z_delta <- NULL; x }
+if (file.exists("stan/m3_hier_r1_cld.stan")) res$cld <- check_one("centred_logdelta", "m3_hier_r1_cld.stan", map_init = to_cld)
 if (file.exists("stan/m3_hier_r1_fast.stan")) res$fast <- check_one("fast", "m3_hier_r1_fast.stan")
 
 tab <- do.call(rbind, lapply(res, `[[`, "row"))
 # Gradient agreement with the reference where the unconstrained parameter space is identical
 tab$max_abs_grad_diff_vs_ref <- vapply(res, function(r) if (length(r$grad) == length(res$ref$grad)) max(abs(r$grad - res$ref$grad)) else NA_real_, 0)
 tab$lp_diff_vs_ref <- tab$lp_full - res$ref$row$lp_full
-tab$max_abs_grad_diff_vs_ref[tab$variant == "chol_tau_rho"] <- NA  # different unconstrained space: not comparable
-tab$lp_diff_vs_ref[tab$variant == "chol_tau_rho"] <- NA
+tab$max_abs_grad_diff_vs_ref[tab$variant %in% c("chol_tau_rho", "centred_logdelta")] <- NA  # different unconstrained space: not comparable
+tab$lp_diff_vs_ref[tab$variant %in% c("chol_tau_rho", "centred_logdelta")] <- NA
 print(tab, digits = 12, row.names = FALSE)
 write.csv(tab, file.path(EFF_DIR, "check_2a.csv"), row.names = FALSE)
 
-# Prior check for the Cholesky variant: with prior_only = 1, (tau_logdelta, rho) must have the registered prior.
-# 4 chains x 20000 draws from each model; compare quantiles and two-sample KS (draws thinned by 10 to reduce autocorrelation).
-if (!is.null(res$chol)) {
+# Prior check for the reparametrised variants: with prior_only = 1 the prior of (tau_logdelta, rho, log delta_1) must be
+# the registered one. 4 chains x 20000 draws from each model; quantiles and two-sample KS (thinned by 10).
+prior_variants <- list(chol_tau_rho = "m3_hier_r1_chol.stan", centred_logdelta = "m3_hier_r1_cld.stan")
+prior_variants <- prior_variants[file.exists(file.path("stan", unlist(prior_variants)))]
+if (length(prior_variants)) {
   sdp <- sd_base; sdp$prior_only <- 1L; sdp$compute_loglik <- 0L
+  vars <- c("tau_logdelta", "rho", "logdelta_p[1]")
   draw_prior <- function(file, name) {
     m <- compile_variant(file, suffix = paste0("_", name))
     f <- m$sample(data = sdp, chains = 4, parallel_chains = 4, iter_warmup = 2000, iter_sampling = 20000, seed = 11,
                   refresh = 0, show_messages = FALSE, adapt_delta = 0.99)
-    list(d = posterior::as_draws_df(f$draws(c("tau_logdelta", "rho", "mu_logdelta", "tau_alpha"))),
-         div = sum(f$diagnostic_summary(quiet = TRUE)$num_divergent))
+    list(d = posterior::as_draws_df(f$draws(vars)), div = sum(f$diagnostic_summary(quiet = TRUE)$num_divergent))
   }
-  pr <- draw_prior("m3_hier_r1.stan", "reference"); pc <- draw_prior("m3_hier_r1_chol.stan", "chol_tau_rho")
+  pr <- draw_prior("m3_hier_r1.stan", "reference")
   thin <- function(x) x[seq(1, length(x), by = 10)]
-  ptab <- do.call(rbind, lapply(c("tau_logdelta", "rho"), function(v) {
-    q <- c(0.05, 0.25, 0.5, 0.75, 0.95)
-    data.frame(par = v, q = q, reference = quantile(pr$d[[v]], q), chol = quantile(pc$d[[v]], q),
-               ks_p = suppressWarnings(ks.test(thin(pr$d[[v]]), thin(pc$d[[v]]))$p.value),
-               div_ref = pr$div, div_chol = pc$div, row.names = NULL)
+  q <- c(0.05, 0.25, 0.5, 0.75, 0.95)
+  ptab <- do.call(rbind, lapply(names(prior_variants), function(nm) {
+    pc <- draw_prior(prior_variants[[nm]], nm)
+    do.call(rbind, lapply(vars, function(v) data.frame(variant = nm, par = v, q = q, reference = quantile(pr$d[[v]], q),
+      variant_q = quantile(pc$d[[v]], q), ks_p = suppressWarnings(ks.test(thin(pr$d[[v]]), thin(pc$d[[v]]))$p.value),
+      div_ref = pr$div, div_variant = pc$div, row.names = NULL)))
   }))
-  # analytic reference: tau ~ half-N(0, 1) quantiles; rho ~ N(0, 0.5) truncated to (-1, 1)
+  # analytic reference: tau ~ half-N(0, 1); rho ~ N(0, 0.5) truncated to (-1, 1)
   ptab$analytic <- ifelse(ptab$par == "tau_logdelta", qnorm(0.5 + ptab$q / 2, 0, sd_base$prior_tau_logdelta_sd),
-                          qnorm(pnorm(-1, 0, 0.5) + ptab$q * (pnorm(1, 0, 0.5) - pnorm(-1, 0, 0.5)), 0, 0.5))
+                   ifelse(ptab$par == "rho", qnorm(pnorm(-1, 0, 0.5) + ptab$q * (pnorm(1, 0, 0.5) - pnorm(-1, 0, 0.5)), 0, 0.5), NA))
   print(ptab, digits = 4, row.names = FALSE)
-  write.csv(ptab, file.path(EFF_DIR, "check_prior_chol.csv"), row.names = FALSE)
+  write.csv(ptab, file.path(EFF_DIR, "check_prior_variants.csv"), row.names = FALSE)
 }
