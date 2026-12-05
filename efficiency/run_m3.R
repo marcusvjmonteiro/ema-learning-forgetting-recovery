@@ -22,6 +22,12 @@ V <- list(
   chol_iter2000 = list(file = "m3_hier_r1_chol.stan", iter_warmup = 2000L, iter_sampling = 2000L),
   # (d) reduce_sum over persons, 4 chains x 1 thread (only layout nproc = 4 allows with 4 chains)
   rs_4x1     = list(file = "m3_hier_r1_rs.stan", threads = 1L, data = list(grainsize = 10L)),
+  #     scaling of the per-gradient cost: 1 chain (no R-hat; timing only) with 1, 2, 4 threads; and 2 chains x 2 threads
+  ref_1x1    = list(file = "m3_hier_r1.stan", chains = 1L),
+  rs_1x1     = list(file = "m3_hier_r1_rs.stan", threads = 1L, chains = 1L, data = list(grainsize = 10L)),
+  rs_1x2     = list(file = "m3_hier_r1_rs.stan", threads = 2L, chains = 1L, data = list(grainsize = 10L)),
+  rs_1x4     = list(file = "m3_hier_r1_rs.stan", threads = 4L, chains = 1L, data = list(grainsize = 10L)),
+  rs_2x2     = list(file = "m3_hier_r1_rs.stan", threads = 2L, chains = 2L, data = list(grainsize = 10L)),
   # compile-flag variant: same model, CmdStan rebuilt with -march=native and STAN_NO_RANGE_CHECKS (see efficiency/flags.R)
   native     = list(file = "m3_hier_r1.stan", cpp = list(STAN_NO_RANGE_CHECKS = "true", CXXFLAGS_OPTIM = "-O3 -march=native -mtune=native"), suffix = "_native")
 )
@@ -38,6 +44,7 @@ for (s in sets) {
   if (!is.null(v$metric)) extra$metric <- v$metric
   if (!is.null(v$threads)) extra$threads_per_chain <- v$threads
   do.call(run_variant, c(list(variant = variant, mod = mod, d = d, data = data,
+                              chains = v$chains %||% 4L, parallel_chains = v$chains %||% 4L,
                               iter_warmup = v$iter_warmup %||% 1000L, iter_sampling = v$iter_sampling %||% 1000L,
                               adapt_delta = v$adapt_delta %||% 0.95, max_treedepth = v$max_treedepth %||% 10L), extra))
 }
