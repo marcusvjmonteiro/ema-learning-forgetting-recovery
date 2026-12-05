@@ -60,7 +60,11 @@ diag_fit <- function(fit, wall_s, variant, d, pars = POP_PARS) {
              wall_s = wall_s, chain_total_max_s = max(tm$chains$total), chain_warmup_mean_s = mean(tm$chains$warmup),
              chain_sampling_mean_s = mean(tm$chains$sampling), grad_ms = 1000 * mean(gt, na.rm = TRUE), ms_per_leapfrog = ms_per_leapfrog,
              min_ess_bulk_per_min = min(s$ess_bulk) / (wall_s / 60),
-             converged = cr$converged, stringsAsFactors = FALSE)
+             converged = cr$converged,
+             # Amendment 1: location parameters only (mu_beta, mu_alpha, mu_logdelta) + divergence rule; same formula as R/pilot.R
+             converged_loc = with(s[s$variable %in% c("mu_beta", "mu_alpha", "mu_logdelta"), ],
+                                  all(rhat <= 1.01) && all(ess_bulk >= 400) && all(ess_tail >= 400)) && cr$frac_div <= 0.005,
+             stringsAsFactors = FALSE)
 }
 
 # Run one variant on one benchmark dataset; idempotent (skips if the result file exists).
@@ -77,8 +81,8 @@ run_variant <- function(variant, mod, d, data = d$sd_m3, chains = 4L, parallel_c
   res <- diag_fit(fit, wall, variant, d, pars)
   write.csv(res, paste0(f, ".tmp"), row.names = FALSE); file.rename(paste0(f, ".tmp"), f)
   unlink(fit$output_files())
-  cat(sprintf("[%s] %-14s %s rep%d (%s): %.1f min, conv=%s, min ESS bulk %.0f (%s), max Rhat %.3f, div %d, td-sat %d, grad %.2f ms\n",
-              format(Sys.time(), "%H:%M:%S"), variant, d$arm, d$rep, d$scheme, wall / 60, res$converged[1],
+  cat(sprintf("[%s] %-14s %s rep%d (%s): %.1f min, conv=%s/loc=%s, min ESS bulk %.0f (%s), max Rhat %.3f, div %d, td-sat %d, grad %.2f ms\n",
+              format(Sys.time(), "%H:%M:%S"), variant, d$arm, d$rep, d$scheme, wall / 60, res$converged[1], res$converged_loc[1],
               min(res$ess_bulk), res$par[which.min(res$ess_bulk)], max(res$rhat), res$n_div[1], res$n_td_sat[1], res$grad_ms[1]))
   res
 }
