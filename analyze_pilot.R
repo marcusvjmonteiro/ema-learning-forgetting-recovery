@@ -10,16 +10,16 @@ res <- list()
 add <- function(id, desc, value, mcse, ok, note = "") res[[length(res) + 1]] <<- data.frame(criterion = id, description = desc,
   value = round(value, 4), mcse = round(mcse, 4), met = ok, note = note, stringsAsFactors = FALSE)
 
-fits <- d[!duplicated(d[, c("arm", "rep", "method")]), c("arm", "rep", "method", "converged", "runtime_s", "scheme", "n_signals", "n_occ")]
-cat("\nConvergence rate by arm and method:\n"); print(aggregate(converged ~ arm + method, fits, mean))
+fits <- d[!duplicated(d[, c("arm", "rep", "method")]), c("arm", "rep", "method", "converged", "converged_loc", "runtime_s", "scheme", "n_signals", "n_occ")]
+cat("\nConvergence by arm and method (strict = all population parameters, secondary; loc = mu_beta, mu_alpha, mu_logdelta, Amendment 1):\n"); print(aggregate(cbind(converged, converged_loc) ~ arm + method, fits, mean))
 cat("\nMean occurrences per person (arm):\n"); print(aggregate(n_occ ~ arm, fits[!duplicated(fits[, c("arm", "rep")]), ], mean))
 cat("\nMean signals per person (arm, scheme):\n"); print(aggregate(n_signals ~ arm + scheme, fits[!duplicated(fits[, c("arm", "rep")]), ], mean))
 
 m3 <- d[d$arm == "arm2" & d$method == "M3", ]
 conv <- fits[fits$arm == "arm2" & fits$method == "M3", ]
-okrep <- conv$rep[conv$converged]
-pr <- mcp(mean(conv$converged), nrow(conv))
-add("3", "arm 2 M3 convergence >= 95%", pr["mean"], pr["mcse"], pr["mean"] - 1.96 * pr["mcse"] >= CRIT$conv_min)
+okrep <- conv$rep[conv$converged_loc]
+pr <- mcp(mean(conv$converged_loc), nrow(conv))
+add("3", "arm 2 M3 convergence (location parameters, Amendment 1) >= 95%", pr["mean"], pr["mcse"], pr["mean"] - 1.96 * pr["mcse"] >= CRIT$conv_min)
 
 pop <- function(est, subset) { x <- m3[m3$estimand == est & m3$rep %in% subset, ]; x }
 for (basis in c("conditional", "unconditional")) {

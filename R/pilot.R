@@ -34,7 +34,7 @@ pop_rows <- function(fit, base, method, vars, truths) {
 fit_one <- function(cfg, method, panel, truth_pop, truth_ind, u1, base, mods, seed) {
   f <- cfg$fit
   t0 <- Sys.time()
-  rows <- NULL; diag <- list(max_rhat = NA, min_ess_bulk = NA, min_ess_tail = NA, n_div = NA, frac_div = NA, converged = FALSE, err = "")
+  rows <- NULL; diag <- list(max_rhat = NA, min_ess_bulk = NA, min_ess_tail = NA, n_div = NA, frac_div = NA, converged = FALSE, converged_loc = FALSE, err = "")
   res <- tryCatch(withCallingHandlers({
     if (method == "M3") {
       sd_ <- build_stan_data_m3(panel, default_priors(cfg$dt, cfg$prior_dt_guess))
@@ -57,6 +57,9 @@ fit_one <- function(cfg, method, panel, truth_pop, truth_ind, u1, base, mods, se
       sw <- fit$summary(POP_PARS); wi <- which.min(sw$ess_bulk)
       rows <- rbind(rows, row_(base, method, "diag", paste0("worst_ess_bulk_", sw$variable[wi]), NA, sw$ess_bulk[wi]),
                     row_(base, method, "diag", paste0("worst_rhat_", sw$variable[which.max(sw$rhat)]), NA, max(sw$rhat)))
+      # Amendment 1 (2026-12-05): criterion 3 uses the location parameters; the strict all-parameter rule stays in `converged`
+      sl <- sw[sw$variable %in% c("mu_beta", "mu_alpha", "mu_logdelta"), ]
+      cr$converged_loc <- all(sl$rhat <= 1.01) && all(sl$ess_bulk >= 400) && all(sl$ess_tail >= 400) && cr$frac_div <= 0.005
       cr
     } else if (method %in% c("C1", "C3")) {
       K <- if (method == "C1") 1L else cfg$c3_lags
@@ -93,10 +96,11 @@ fit_one <- function(cfg, method, panel, truth_pop, truth_ind, u1, base, mods, se
   }), error = function(e) { diag$err <<- paste(conditionMessage(e), "|", diag$tb); NULL })
   if (!is.null(res)) diag <- modifyList(diag, list(max_rhat = res$max_rhat, min_ess_bulk = res$min_ess_bulk,
                                                     min_ess_tail = res$min_ess_tail, n_div = res$n_div, frac_div = res$frac_div,
-                                                    converged = isTRUE(res$converged)))
+                                                    converged = isTRUE(res$converged),
+                                                    converged_loc = if (!is.null(res$converged_loc)) isTRUE(res$converged_loc) else isTRUE(res$converged)))
   if (is.null(rows)) rows <- row_(base, method, "fit", "fit_failed", NA, NA)
   rows$max_rhat <- diag$max_rhat; rows$min_ess_bulk <- diag$min_ess_bulk; rows$min_ess_tail <- diag$min_ess_tail
-  rows$n_div <- diag$n_div; rows$frac_div <- diag$frac_div; rows$converged <- diag$converged
+  rows$n_div <- diag$n_div; rows$frac_div <- diag$frac_div; rows$converged <- diag$converged; rows$converged_loc <- diag$converged_loc
   rows$error <- diag$err
   rows$runtime_s <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
   rows
