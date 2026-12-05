@@ -34,7 +34,7 @@ cmdstan_log_prob <- function(mod, data, pars, jacobian = TRUE) {
   out <- file.path(dir, "lp.csv")
   r <- processx::run(mod$exe_file(), c("method=log_prob", paste0("constrained_params=", file.path(dir, "pars.json")),
                                          paste0("jacobian=", as.integer(jacobian)), "data", paste0("file=", file.path(dir, "data.json")),
-                                         "output", paste0("file=", out), "sig_figs=18"), error_on_status = FALSE)
+                                         "output", paste0("file=", out), "sig_figs=18", "num_threads=2"), error_on_status = FALSE)
   if (r$status != 0) stop("log_prob failed: ", r$stderr, r$stdout)
   x <- read.csv(out, comment.char = "#")
   list(lp = x$lp__[1], grad = as.numeric(x[1, -1]))
@@ -44,8 +44,9 @@ check_one <- function(name, file, extra_data = list(), map_init = identity, cpp_
   mod <- compile_variant(file, cpp_options, suffix = paste0("_", name))
   sd1 <- c(sd_base, extra_data)
   ini <- map_init(init)
+  thr <- if (isTRUE(cpp_options$stan_threads)) 2L else NULL
   fit <- mod$sample(data = sd1, fixed_param = TRUE, init = list(ini), chains = 1, iter_sampling = 1,
-                    iter_warmup = 0, refresh = 0, show_messages = FALSE, sig_figs = 18)
+                    iter_warmup = 0, refresh = 0, show_messages = FALSE, sig_figs = 18, threads_per_chain = thr)
   ll_gq <- as.numeric(fit$draws("ll_total", format = "draws_matrix"))
   sd0 <- sd1; sd0$prior_only <- 1L
   l1 <- cmdstan_log_prob(mod, sd1, ini); l0 <- cmdstan_log_prob(mod, sd0, ini)
