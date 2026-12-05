@@ -2,7 +2,7 @@
 
 Code for a pre-registered simulation study: how should ecological momentary assessment (EMA) be designed to estimate learning and forgetting? The study asks when the memory-decay rate (δ) and the consequence jump (α) of a marked-intensity model of state transitions (model M3) are recoverable under EMA designs.
 
-- Pre-registration (OSF): see `docs/pre_registro_osf_p2.md` for the full plan; the OSF link is added to this file after registration.
+- Pre-registration (OSF): https://doi.org/10.17605/OSF.IO/SMZTQ (registered 2026-12-04). The full plan is in `docs/pre_registro_osf_p2.md`.
 - License: code under MIT (`LICENSE`); registration materials under CC-By 4.0 on OSF.
 
 ## Layout
