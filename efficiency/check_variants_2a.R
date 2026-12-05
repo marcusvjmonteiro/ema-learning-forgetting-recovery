@@ -28,13 +28,13 @@ for (i in seq_len(5)) {
 }
 
 # CmdStan standalone log_prob at constrained parameter values; returns lp and gradient (unconstrained scale).
-cmdstan_log_prob <- function(mod, data, pars, jacobian = TRUE) {
+cmdstan_log_prob <- function(mod, data, pars, jacobian = TRUE, threads = 1L) {
   dir <- tempfile("lp"); dir.create(dir)
   write_stan_json(data, file.path(dir, "data.json")); write_stan_json(pars, file.path(dir, "pars.json"))
   out <- file.path(dir, "lp.csv")
   r <- processx::run(mod$exe_file(), c("method=log_prob", paste0("constrained_params=", file.path(dir, "pars.json")),
                                          paste0("jacobian=", as.integer(jacobian)), "data", paste0("file=", file.path(dir, "data.json")),
-                                         "output", paste0("file=", out), "sig_figs=18", "num_threads=2"), error_on_status = FALSE)
+                                         "output", paste0("file=", out), "sig_figs=18", paste0("num_threads=", threads)), error_on_status = FALSE)
   if (r$status != 0) stop("log_prob failed: ", r$stderr, r$stdout)
   x <- read.csv(out, comment.char = "#")
   list(lp = x$lp__[1], grad = as.numeric(x[1, -1]))
@@ -49,7 +49,8 @@ check_one <- function(name, file, extra_data = list(), map_init = identity, cpp_
                     iter_warmup = 0, refresh = 0, show_messages = FALSE, sig_figs = 18, threads_per_chain = thr)
   ll_gq <- as.numeric(fit$draws("ll_total", format = "draws_matrix"))
   sd0 <- sd1; sd0$prior_only <- 1L
-  l1 <- cmdstan_log_prob(mod, sd1, ini); l0 <- cmdstan_log_prob(mod, sd0, ini)
+  nt <- if (is.null(thr)) 1L else thr
+  l1 <- cmdstan_log_prob(mod, sd1, ini, threads = nt); l0 <- cmdstan_log_prob(mod, sd0, ini, threads = nt)
   ll_model <- l1$lp - l0$lp
   list(row = data.frame(variant = name, file = file, ll_closed = ll_closed, ll_gq = ll_gq, ll_model = ll_model,
                         rel_err_2a = abs(ll_gq - ll_closed) / abs(ll_closed),
