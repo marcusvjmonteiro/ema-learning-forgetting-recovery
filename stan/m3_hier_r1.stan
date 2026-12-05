@@ -25,6 +25,11 @@ data {
   int<lower=0, upper=1> prior_only;
   int<lower=0, upper=1> compute_loglik;
 }
+transformed data {
+  // computational helpers only (same likelihood): zprev as real, mask that resets H at each person's first signal
+  vector[M] zprev_v = to_vector(zprev);
+  vector[M] keep = 1.0 - to_vector(is_first);
+}
 parameters {
   real mu_beta;
   real mu_alpha;
@@ -55,16 +60,17 @@ model {
   z_alpha ~ std_normal();
   z_delta ~ std_normal();
   if (prior_only == 0) {
-    real h = 0;
+    // vectorised exp and likelihood; only the scalar recursion H_m = (H_{m-1} + alpha*zprev_m) * decay_m stays a loop.
+    // At a first signal keep = 0, so decay = 0 and H resets to 0 (identical to the explicit reset).
+    vector[M] decay = exp(-(delta_p[pid] .* dt)) .* keep;
+    vector[M] aj = alpha_p[pid] .* zprev_v;
+    vector[M] hvec;
+    real hh = 0;
     for (m in 1:M) {
-      int i = pid[m];
-      if (is_first[m] == 1) {
-        h = 0;
-      } else {
-        h = (h + alpha_p[i] * zprev[m]) * exp(-delta_p[i] * dt[m]);
-      }
-      target += bernoulli_logit_lpmf(y[m] | beta_p[i] + h);
+      hh = (hh + aj[m]) * decay[m];
+      hvec[m] = hh;
     }
+    target += bernoulli_logit_lpmf(y | beta_p[pid] + hvec);
   }
 }
 generated quantities {

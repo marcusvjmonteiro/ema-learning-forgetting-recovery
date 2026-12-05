@@ -18,6 +18,10 @@ data {
   real<lower=0> prior_tau_a_sd;
   real<lower=0> prior_tau_slope_sd;
 }
+transformed data {
+  vector[M] yprev_v = to_vector(yprev);
+  vector[M] zprev_v = to_vector(zprev);
+}
 parameters {
   real mu_a;
   real mu_phi;
@@ -44,8 +48,5 @@ model {
   z_a ~ std_normal();
   z_phi ~ std_normal();
   z_g ~ std_normal();
-  for (m in 1:M) {
-    int i = pid[m];
-    y[m] ~ bernoulli_logit(a[i] + phi[i] * yprev[m] + g[i] * zprev[m]);
-  }
+  y ~ bernoulli_logit(a[pid] + phi[pid] .* yprev_v + g[pid] .* zprev_v);
 }

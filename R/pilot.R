@@ -54,6 +54,9 @@ fit_one <- function(cfg, method, panel, truth_pop, truth_ind, u1, base, mods, se
       rm_ <- ridge_metrics(fit, sd_)
       rows <- rbind(rows, row_(base, method, "ridge", "ridge_cor_mu", NA, rm_$cor_mu),
                     row_(base, method, "ridge", "ridge_sd_mu_logdelta", NA, rm_$sd_ratio_mu_logdelta * sd_$prior_mu_logdelta_sd))
+      sw <- fit$summary(POP_PARS); wi <- which.min(sw$ess_bulk)
+      rows <- rbind(rows, row_(base, method, "diag", paste0("worst_ess_bulk_", sw$variable[wi]), NA, sw$ess_bulk[wi]),
+                    row_(base, method, "diag", paste0("worst_rhat_", sw$variable[which.max(sw$rhat)]), NA, max(sw$rhat)))
       cr
     } else if (method %in% c("C1", "C3")) {
       K <- if (method == "C1") 1L else cfg$c3_lags
