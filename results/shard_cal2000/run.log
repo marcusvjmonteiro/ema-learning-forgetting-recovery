@@ -1,1 +1,19 @@
 [run_shard 2026-12-06T02:03:26Z] label=cal2000 mode=calibrate reps=1..12 total_files=12 branch=pilot-shard-cal2000 frozen=2f76acb0a9e18d145c18a243d60ceab89bab1ef9
+remote: 
+remote: Create a pull request for 'pilot-shard-cal2000' on GitHub by visiting:        
+remote:      https://github.com/marcusvjmonteiro/ema-learning-forgetting-recovery/pull/new/pilot-shard-cal2000        
+remote: 
+[run_shard 2026-12-06T02:03:28Z] attempt 1 (done 0/12)
+[run_pilot] mode=calibrate P2_WARMUP=1000 P2_SAMPLING=2000 P2_THREADS=<unset>
+[run_pilot] calibrate: reps 1..12, fit = chains=4 iter_warmup=1000 iter_sampling=2000 adapt_delta=0.95 -> results/calibration_2000
+[02:08:55] arm2 rep 1 done in 327 s (converged: FALSE)
+Warning: 11 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[02:14:36] arm2 rep 2 done in 340 s (converged: FALSE)
+Warning: 6 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[02:20:08] arm2 rep 3 done in 332 s (converged: FALSE)
+[02:24:03] arm2 rep 4 done in 235 s (converged: FALSE)
+[02:29:19] arm2 rep 5 done in 316 s (converged: TRUE)
