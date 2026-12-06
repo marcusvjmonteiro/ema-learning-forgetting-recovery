@@ -73,7 +73,7 @@ JSON
   commit_push() {   # only results/ (this shard's CSVs + log) and STATUS.json; results/ is git-ignored, hence add -f
     write_status
     mkdir -p "$outdir"
-    git add -f -- STATUS.json "$logdir" >/dev/null 2>&1
+    git add -f -- STATUS.json "$log" >/dev/null 2>&1
     local f; for f in "$outdir"/*.csv; do [ -e "$f" ] && git add -f -- "$f" >/dev/null 2>&1; done
     if ! git diff --cached --quiet; then
       git -c user.name="${GIT_AUTHOR_NAME:-p2-shard}" -c user.email="${GIT_AUTHOR_EMAIL:-p2-shard@localhost}" \
@@ -114,21 +114,19 @@ JSON
   while [ "$(count_done)" -lt "$total" ]; do
     attempts=$((attempts + 1))
     local before; before=$(count_done)
-    local alog="$logdir/attempt_${attempts}.tmp"
     echo "[run_shard $(date -u +%FT%TZ)] attempt $attempts (done $before/$total)" | tee -a "$log"
-    Rscript run_pilot.R "$mode" "$from" "$to" > "$alog" 2>&1 &
+    local off; off=$(stat -c %s "$log")                         # R output goes straight to the log (live); offset marks this attempt
+    Rscript run_pilot.R "$mode" "$from" "$to" >> "$log" 2>&1 &
     rpid=$!
     while kill -0 "$rpid" 2>/dev/null; do                       # (iii) every 30 min
       sleep 15
       if [ $(( $(date +%s) - last_push )) -ge "$push_every" ]; then commit_push || true; fi
     done
     wait "$rpid"; local rc=$?; rpid=""
-    cat "$alog" >> "$log"
     if [ -z "$first_error" ]; then
-      first_error=$(grep -m1 -E "ERROR:|^Error|Error in|Execution halted" "$alog" || true)
+      first_error=$(tail -c +"$((off + 1))" "$log" | grep -m1 -E "ERROR:|^Error|Error in|Execution halted" || true)
       [ -z "$first_error" ] && [ "$rc" -ne 0 ] && first_error="Rscript exited with status $rc"
     fi
-    rm -f "$alog"
     local after; after=$(count_done)
     echo "[run_shard $(date -u +%FT%TZ)] attempt $attempts exit=$rc done $after/$total" | tee -a "$log"
     if [ "$after" -gt "$before" ]; then noprog=0; else noprog=$((noprog + 1)); fi
