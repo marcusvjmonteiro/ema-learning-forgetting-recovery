@@ -328,3 +328,11 @@ Chain 1 If this warning occurs sporadically, such as for highly constrained vari
 Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 Chain 1 
 [19:07:55] arm2 rep 12 done in 762 s (converged: FALSE/TRUE/TRUE/TRUE)
+[19:17:16] arm1 rep 13 done in 562 s (converged: TRUE/TRUE/TRUE/TRUE)
+Warning: 47 of 8000 (1.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[19:30:23] arm2 rep 13 done in 786 s (converged: FALSE/TRUE/TRUE/TRUE)
+Warning: 2 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
