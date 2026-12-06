@@ -6,6 +6,7 @@
 # 2. loops `Rscript run_pilot.R <mode> <from> <to>` until every replication CSV exists (max 20 attempts without progress)
 # 3. every 30 min and at the end: commit results/ + STATUS.json to branch pilot-shard-<label> (created from FROZEN_HASH) and push
 # 4. STATUS.json (status running|done|failed, first error, versions, budget env)
+# Optional: P2_SHARD_PUSH_EVERY (seconds, default 1800) - only the end-to-end test lowers it.
 # Budget env (read by run_pilot.R): P2_WARMUP (default 1000), P2_SAMPLING (default 1000), P2_THREADS (default 1).
 # Everything is inside main() so that edits to this file on disk cannot affect a running supervisor.
 set -uo pipefail
@@ -31,6 +32,7 @@ main() {
   local narms; narms=$(wc -w <<<"$arms")
   local total=$(( (to - from + 1) * narms ))
   local logdir="results/shard_${label}"; local log="$logdir/run.log"
+  local push_every="${P2_SHARD_PUSH_EVERY:-1800}"   # seconds between commits; 1800 = 30 min (override only for tests)
   local status="running" first_error="" attempts=0 noprog=0 last_push=0 push_note=""
   local rv cv; rv=$(Rscript -e 'cat(R.version.string)' 2>/dev/null || echo "R not found")
   cv=$(Rscript -e 'suppressPackageStartupMessages(library(cmdstanr)); cat(as.character(cmdstan_version()))' 2>/dev/null || echo "cmdstan not found")
@@ -118,7 +120,7 @@ JSON
     rpid=$!
     while kill -0 "$rpid" 2>/dev/null; do                       # (iii) every 30 min
       sleep 15
-      if [ $(( $(date +%s) - last_push )) -ge 1800 ]; then commit_push || true; fi
+      if [ $(( $(date +%s) - last_push )) -ge "$push_every" ]; then commit_push || true; fi
     done
     wait "$rpid"; local rc=$?; rpid=""
     cat "$alog" >> "$log"
