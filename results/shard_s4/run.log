@@ -1,1 +1,16 @@
 [run_shard 2026-12-06T14:05:32Z] label=s4 mode=pilot reps=151..200 total_files=100 branch=pilot-shard-s4 frozen=2f76acb0a9e18d145c18a243d60ceab89bab1ef9
+remote: 
+remote: Create a pull request for 'pilot-shard-s4' on GitHub by visiting:        
+remote:      https://github.com/marcusvjmonteiro/ema-learning-forgetting-recovery/pull/new/pilot-shard-s4        
+remote: 
+[run_shard 2026-12-06T14:05:34Z] attempt 1 (done 0/100)
+[run_pilot] mode=pilot P2_WARMUP=1000 P2_SAMPLING=2000 P2_THREADS=<unset>
+[14:12:54] arm1 rep 151 done in 439 s (converged: TRUE/TRUE/TRUE/TRUE)
+Warning: 10 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[14:23:22] arm2 rep 151 done in 628 s (converged: FALSE/TRUE/TRUE/TRUE)
+Warning: 4 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[14:30:41] arm1 rep 152 done in 439 s (converged: TRUE/TRUE/TRUE/TRUE)
