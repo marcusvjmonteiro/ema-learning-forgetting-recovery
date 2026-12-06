@@ -1,0 +1,1 @@
+[run_shard 2026-12-06T14:05:30Z] label=s2 mode=pilot reps=51..100 total_files=100 branch=pilot-shard-s2 frozen=2f76acb0a9e18d145c18a243d60ceab89bab1ef9
