@@ -2,23 +2,42 @@
 # divergências <= 0,5% das iterações. Falha = qualquer uma violada ou erro de execução.
 suppressPackageStartupMessages({ library(cmdstanr); library(posterior) })
 
+# Compilação (só forma computacional; o modelo estatístico não muda).
+# - m3_file: "m3_hier_r1.stan" (referência, usado pelos testes) ou "m3_hier_r1_rs.stan" (mesmo modelo, reduce_sum; usado pelo piloto).
+#   O rs é compilado com STAN_THREADS; com threads_per_chain = 1 roda em série.
+# - Flags nativas (efficiency_report, seção 6/8): -march=native e STAN_NO_RANGE_CHECKS, ~10-14% menos tempo por gradiente.
+#   Não alteram a posterior. Desligue com P2_NATIVE=0. Não aplicadas no Windows (RTools).
 # No Windows, o make do CmdStan quebra com espaços no caminho (a pasta do projeto tem espaços).
 # Por isso os .stan são copiados para uma pasta sem espaços e compilados lá; o executável não fica no repositório.
-compile_models <- function(stan_dir = "stan") {
-  dest <- if (.Platform$OS.type == "windows") file.path(Sys.getenv("LOCALAPPDATA"), "p2_stan") else file.path(tempdir(), "p2_stan")
+# Fora do Windows o diretório é um cache persistente: o executável só é recompilado se o .stan mudar (md5).
+compile_models <- function(stan_dir = "stan", m3_file = "m3_hier_r1.stan") {
+  win <- .Platform$OS.type == "windows"
+  native <- !win && Sys.getenv("P2_NATIVE", "1") != "0"
+  dest <- if (win) file.path(Sys.getenv("LOCALAPPDATA"), "p2_stan") else
+    file.path(Sys.getenv("P2_STAN_CACHE", file.path(Sys.getenv("HOME"), ".cache", "p2_stan")), if (native) "native" else "generic")
   dir.create(dest, recursive = TRUE, showWarnings = FALSE)
-  for (f in c("m3_hier_r1.stan", "lagged_logit_hier.stan", "ar1_dsem_hier.stan")) file.copy(file.path(stan_dir, f), file.path(dest, f), overwrite = TRUE)
+  files <- unique(c(m3_file, "lagged_logit_hier.stan", "ar1_dsem_hier.stan"))
+  for (f in files) {
+    src <- file.path(stan_dir, f); dst <- file.path(dest, f)
+    if (!file.exists(dst) || unname(tools::md5sum(src)) != unname(tools::md5sum(dst))) file.copy(src, dst, overwrite = TRUE)
+  }
   if (grepl(" ", dest)) warning("caminho de compilação com espaços: ", dest)
-  list(m3 = cmdstan_model(file.path(dest, "m3_hier_r1.stan")),
-       lag = cmdstan_model(file.path(dest, "lagged_logit_hier.stan")),
-       ar1 = cmdstan_model(file.path(dest, "ar1_dsem_hier.stan")))
+  cpp <- if (native) list(STAN_NO_RANGE_CHECKS = "true", CXXFLAGS_OPTIM = "-O3 -march=native -mtune=native") else list()
+  m3 <- cmdstan_model(file.path(dest, m3_file), quiet = TRUE,
+                      cpp_options = if (m3_file == "m3_hier_r1_rs.stan") c(cpp, list(stan_threads = TRUE)) else cpp)
+  list(m3 = m3,
+       lag = cmdstan_model(file.path(dest, "lagged_logit_hier.stan"), cpp_options = cpp, quiet = TRUE),
+       ar1 = cmdstan_model(file.path(dest, "ar1_dsem_hier.stan"), cpp_options = cpp, quiet = TRUE),
+       m3_is_rs = identical(m3_file, "m3_hier_r1_rs.stan"))
 }
 
+# init = 0.5: inicialização uniform(-0.5, 0.5) na escala irrestrita em vez de (-2, 2). Evita o modo de falha de cadeia presa em
+# tau_logdelta ~ 7 (efficiency_report 5.4); não muda o modelo nem as priors. threads_per_chain só tem efeito no M3 rs.
 fit_model <- function(mod, data, chains = 4, iter_warmup = 500, iter_sampling = 500, seed = 1,
-                      adapt_delta = 0.9, parallel_chains = chains, ...) {
+                      adapt_delta = 0.9, parallel_chains = chains, init = 0.5, threads_per_chain = NULL, ...) {
   mod$sample(data = data, chains = chains, parallel_chains = parallel_chains, iter_warmup = iter_warmup,
              iter_sampling = iter_sampling, seed = seed, adapt_delta = adapt_delta, refresh = 0,
-             show_messages = FALSE, ...)
+             show_messages = FALSE, init = init, threads_per_chain = threads_per_chain, ...)
 }
 
 convergence_report <- function(fit, pars) {
