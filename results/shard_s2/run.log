@@ -1,1 +1,18 @@
 [run_shard 2026-12-06T14:05:30Z] label=s2 mode=pilot reps=51..100 total_files=100 branch=pilot-shard-s2 frozen=2f76acb0a9e18d145c18a243d60ceab89bab1ef9
+remote: 
+remote: Create a pull request for 'pilot-shard-s2' on GitHub by visiting:        
+remote:      https://github.com/marcusvjmonteiro/ema-learning-forgetting-recovery/pull/new/pilot-shard-s2        
+remote: 
+[run_shard 2026-12-06T14:05:32Z] attempt 1 (done 0/100)
+[run_pilot] mode=pilot P2_WARMUP=1000 P2_SAMPLING=2000 P2_THREADS=<unset>
+[14:12:47] arm1 rep 51 done in 434 s (converged: TRUE/TRUE/TRUE/TRUE)
+Warning: 10 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/Rtmp8LQpQp/model-287458de8bde.stan', line 39, column 2 to column 61)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+[14:23:34] arm2 rep 51 done in 647 s (converged: FALSE/TRUE/TRUE/TRUE)
+[14:32:45] arm1 rep 52 done in 551 s (converged: TRUE/TRUE/TRUE/TRUE)
