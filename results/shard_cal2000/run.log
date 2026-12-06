@@ -17,3 +17,21 @@ See https://mc-stan.org/misc/warnings for details.
 [02:20:08] arm2 rep 3 done in 332 s (converged: FALSE)
 [02:24:03] arm2 rep 4 done in 235 s (converged: FALSE)
 [02:29:19] arm2 rep 5 done in 316 s (converged: TRUE)
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[02:34:26] arm2 rep 6 done in 307 s (converged: TRUE)
+Warning: 2 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[02:39:26] arm2 rep 7 done in 300 s (converged: FALSE)
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[02:44:48] arm2 rep 8 done in 322 s (converged: FALSE)
+Warning: 8 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[02:49:55] arm2 rep 9 done in 307 s (converged: FALSE)
+[02:54:59] arm2 rep 10 done in 303 s (converged: TRUE)
+[03:00:18] arm2 rep 11 done in 320 s (converged: FALSE)
