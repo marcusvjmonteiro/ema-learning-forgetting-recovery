@@ -35,3 +35,8 @@ See https://mc-stan.org/misc/warnings for details.
 [02:49:55] arm2 rep 9 done in 307 s (converged: FALSE)
 [02:54:59] arm2 rep 10 done in 303 s (converged: TRUE)
 [03:00:18] arm2 rep 11 done in 320 s (converged: FALSE)
+Warning: 6 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[03:05:25] arm2 rep 12 done in 307 s (converged: FALSE)
+[run_shard 2026-12-06T03:05:34Z] attempt 1 exit=0 done 12/12
