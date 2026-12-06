@@ -1,0 +1,22 @@
+{
+  "label": "cal2000",
+  "mode": "calibrate",
+  "rep_range": [1, 12],
+  "files_done": 0,
+  "files_total": 12,
+  "last_rep": 0,
+  "time_utc": "2026-12-06T02:03:26Z",
+  "code_hash": "2f76acb0a9e18d145c18a243d60ceab89bab1ef9",
+  "frozen_hash": "2f76acb0a9e18d145c18a243d60ceab89bab1ef9",
+  "R": "R version 4.6.2 (2026-10-29)",
+  "cmdstan": "2.40.0",
+  "nproc": 4,
+  "uname": "Linux 6.18.44-fc-v1252 x86_64",
+  "P2_WARMUP": "1000",
+  "P2_SAMPLING": "2000",
+  "P2_THREADS": "1 (default)",
+  "attempts": 0,
+  "status": "running",
+  "first_error": "",
+  "push_note": ""
+}
