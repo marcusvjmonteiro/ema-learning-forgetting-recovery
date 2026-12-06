@@ -124,7 +124,7 @@ JSON
     done
     wait "$rpid"; local rc=$?; rpid=""
     if [ -z "$first_error" ]; then
-      first_error=$(tail -c +"$((off + 1))" "$log" | grep -m1 -E "ERROR:|^Error|Error in|Execution halted" || true)
+      first_error=$(tail -c +"$((off + 1))" "$log" | grep -m1 -A1 -E "ERROR:|^Error|Error in|Execution halted" | tr '\n' ' ' || true)
       [ -z "$first_error" ] && [ "$rc" -ne 0 ] && first_error="Rscript exited with status $rc"
     fi
     local after; after=$(count_done)
