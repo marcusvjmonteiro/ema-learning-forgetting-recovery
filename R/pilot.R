@@ -38,8 +38,11 @@ fit_one <- function(cfg, method, panel, truth_pop, truth_ind, u1, base, mods, se
   res <- tryCatch(withCallingHandlers({
     if (method == "M3") {
       sd_ <- build_stan_data_m3(panel, default_priors(cfg$dt, cfg$prior_dt_guess))
+      # m3_hier_r1_rs (same model, reduce_sum) needs grainsize; threads_per_chain (default 1) is computational only
+      if (isTRUE(mods$m3_is_rs)) sd_$grainsize <- 10L
       fit <- fit_model(mods$m3, sd_, chains = f$chains, iter_warmup = f$iter_warmup, iter_sampling = f$iter_sampling,
-                       seed = seed, adapt_delta = f$adapt_delta)
+                       seed = seed, adapt_delta = f$adapt_delta,
+                       threads_per_chain = if (isTRUE(mods$m3_is_rs)) (if (is.null(f$threads_per_chain)) 1L else as.integer(f$threads_per_chain)) else NULL)
       cr <- convergence_report(fit, POP_PARS)
       rows <- pop_rows(fit, base, method, POP_PARS, truth_pop)
       A <- fit$draws("alpha_p", format = "draws_matrix"); D <- fit$draws("logdelta_p", format = "draws_matrix")
