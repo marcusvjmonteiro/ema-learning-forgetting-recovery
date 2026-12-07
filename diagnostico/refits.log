@@ -40,3 +40,21 @@ Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
 See https://mc-stan.org/misc/warnings for details.
 
 [13:17:27] CONTROLE rep 1 off 0: conv_loc = TRUE 414s
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[13:23:59] CONTROLE rep 3 off 0: conv_loc = TRUE 391s
+[13:32:54] FALHA rep 61 off 0: conv_loc = FALSE 535s
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/RtmplcfpPK/model-2bd641e4d0bd.stan', line 22, column 4 to column 62) (in '/tmp/RtmplcfpPK/model-2bd641e4d0bd.stan', line 100, column 4 to line 101, column 51)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[13:40:10] FALHA rep 61 off 1000: conv_loc = TRUE 436s
+Warning: 38 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[13:47:06] FALHA rep 63 off 0: conv_loc = FALSE 417s
