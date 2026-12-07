@@ -3,3 +3,7 @@ Warning: 67 of 8000 (1.0%) transitions ended with a divergence.
 See https://mc-stan.org/misc/warnings for details.
 
 [12:10:13] FALHA rep 10 off 0: conv_loc = FALSE 620s
+Warning: 62 of 8000 (1.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[12:16:26] FALHA rep 10 off 1000: conv_loc = FALSE 373s
