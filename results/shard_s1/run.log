@@ -1062,3 +1062,5 @@ Chain 2 Exception: bernoulli_logit_lpmf: Logit transformed probability parameter
 Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 Chain 2 
+[07:42:20] arm2 rep 45 done in 858 s (converged: FALSE/TRUE/TRUE/TRUE)
+[run_shard 2026-12-07T09:12:53Z] label=s1 mode=pilot reps=1..50 total_files=100 branch=pilot-shard-s1 frozen=2f76acb0a9e18d145c18a243d60ceab89bab1ef9
