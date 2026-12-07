@@ -1011,3 +1011,25 @@ Chain 1 Exception: bernoulli_logit_lpmf: Logit transformed probability parameter
 Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/RtmpKI2Jv0/model-288a4053fe3b.stan', line 39, column 2 to column 61)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+[05:11:15] arm2 rep 197 done in 754 s (converged: FALSE/TRUE/TRUE/TRUE)
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/RtmpKI2Jv0/model-288a4053fe3b.stan', line 39, column 2 to column 61)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+[05:18:46] arm1 rep 198 done in 450 s (converged: TRUE/TRUE/TRUE/TRUE)
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/RtmpKI2Jv0/model-288a4053fe3b.stan', line 39, column 2 to column 61)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+[05:28:55] arm2 rep 198 done in 609 s (converged: FALSE/TRUE/TRUE/TRUE)
+[05:36:27] arm1 rep 199 done in 452 s (converged: TRUE/TRUE/TRUE/TRUE)
