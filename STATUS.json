@@ -2,11 +2,11 @@
   "label": "s4",
   "mode": "pilot",
   "rep_range": [151, 200],
-  "files_done": 99,
+  "files_done": 100,
   "files_total": 100,
   "last_rep": 200,
-  "time_utc": "2026-12-07T06:07:34Z",
-  "code_hash": "3db6bb0297c3628d4f3ca7749fa11754948dc5d1",
+  "time_utc": "2026-12-07T06:08:22Z",
+  "code_hash": "c5c60e63540eb8e52834a257ab0f15766c3771bc",
   "frozen_hash": "2f76acb0a9e18d145c18a243d60ceab89bab1ef9",
   "R": "R version 4.6.2 (2026-10-29)",
   "cmdstan": "2.40.0",
@@ -16,7 +16,7 @@
   "P2_SAMPLING": "2000",
   "P2_THREADS": "1 (default)",
   "attempts": 1,
-  "status": "running",
+  "status": "done",
   "first_error": "",
   "push_note": ""
 }

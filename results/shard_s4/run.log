@@ -1093,3 +1093,5 @@ Chain 4 Exception: bernoulli_logit_lpmf: Logit transformed probability parameter
 Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 Chain 4 
+[06:08:16] arm2 rep 200 done in 730 s (converged: FALSE/TRUE/TRUE/TRUE)
+[run_shard 2026-12-07T06:08:22Z] attempt 1 exit=0 done 100/100
