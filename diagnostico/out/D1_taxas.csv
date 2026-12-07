@@ -1,4 +1,4 @@
 "grupo","n","n_falha_loc","prop_falha"
-"FALHAS (refit semente original)",1,1,1
-"FALHAS (refit semente+1000)",0,0,NA
-"CONTROLES (refit semente original)",0,0,NA
+"FALHAS (refit semente original)",25,25,1
+"FALHAS (refit semente+1000)",25,13,0.52
+"CONTROLES (refit semente original)",10,0,0

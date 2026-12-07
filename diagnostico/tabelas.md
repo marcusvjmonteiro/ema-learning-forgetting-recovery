@@ -3,85 +3,116 @@ Por base (falha = regra de localização violada no refit):
 
 | rep | scheme | refit_orig | refit_mais1000 | n_refits | n_falha | classes |
 |---|---|---|---|---|---|---|
-| 10 | jitter | falha |  | 1 | 1 | só divergências |
+| 10 | jitter | falha | falha | 2 | 2 | só divergências / só divergências |
+| 13 | jitter | falha | passa | 2 | 1 | só divergências / passa |
+| 33 | fixed | falha | passa | 2 | 1 | misto / passa |
+| 51 | fixed | falha | falha | 2 | 2 | misto / só ESS |
+| 57 | fixed | falha | falha | 2 | 2 | só R-hat / misto |
+| 61 | jitter | falha | passa | 2 | 1 | só R-hat / passa |
+| 63 | fixed | falha | passa | 2 | 1 | só R-hat / passa |
+| 77 | twolag | falha | falha | 2 | 2 | só divergências / misto |
+| 85 | jitter | falha | falha | 2 | 2 | só R-hat / só R-hat |
+| 90 | fixed | falha | passa | 2 | 1 | só R-hat / passa |
+| 93 | fixed | falha | passa | 2 | 1 | só divergências / passa |
+| 111 | fixed | falha | falha | 2 | 2 | só ESS / misto |
+| 120 | fixed | falha | passa | 2 | 1 | misto / passa |
+| 136 | jitter | falha | falha | 2 | 2 | só R-hat / só R-hat |
+| 142 | jitter | falha | passa | 2 | 1 | misto / passa |
+| 143 | twolag | falha | passa | 2 | 1 | misto / passa |
+| 145 | jitter | falha | falha | 2 | 2 | só R-hat / misto |
+| 153 | fixed | falha | falha | 2 | 2 | misto / misto |
+| 162 | fixed | falha | falha | 2 | 2 | misto / misto |
+| 172 | jitter | falha | passa | 2 | 1 | só divergências / passa |
+| 173 | twolag | falha | falha | 2 | 2 | só R-hat / só divergências |
+| 186 | fixed | falha | falha | 2 | 2 | misto / misto |
+| 187 | jitter | falha | passa | 2 | 1 | misto / passa |
+| 194 | twolag | falha | passa | 2 | 1 | só divergências / passa |
+| 198 | fixed | falha | falha | 2 | 2 | só R-hat / só ESS |
 
 Resumo: 
 
 | falhas em ambos os refits | falha em exatamente 1 | passa em ambos | bases com 2 refits |
 |---|---|---|---|
-| 0 | 0 | 0 | 0 |
+| 13 | 12 | 0 | 25 |
 
 | grupo | n | n_falha_loc | prop_falha |
 |---|---|---|---|
-| FALHAS (refit semente original) | 1 | 1 | 1 |
-| FALHAS (refit semente+1000) | 0 | 0 |  |
-| CONTROLES (refit semente original) | 0 | 0 |  |
+| FALHAS (refit semente original) | 25 | 25 | 1.00 |
+| FALHAS (refit semente+1000) | 25 | 13 | 0.52 |
+| CONTROLES (refit semente original) | 10 | 0 | 0.00 |
 
-Nota: no piloto, as 25 FALHAS tinham converged_loc = FALSE por construção; os CONTROLES, TRUE. A taxa de falha dos CONTROLES no refit mede o quanto o veredito muda por sorte da cadeia quando a base originalmente passou.
+Nota: o refit com a semente original reproduz o CSV do piloto bit a bit (verificado nas 25 FALHAS e 10 CONTROLES: mesmo veredito, mesmo n_div, mesmo R-hat máx), logo 25/25 e 0/10 NÃO são evidência independente; o teste independente é o refit com semente+1000.
 
 ## D2 — Causa por refit (condição violada e parâmetro de localização)
 Contagem por classe:
 
-| grupo | só divergências |
-|---|---|
-| FALHA | 1 |
+| grupo | misto | passa | só ESS | só R-hat | só divergências |
+|---|---|---|---|---|---|
+| CONTROLE | 0 | 10 | 0 | 0 | 0 |
+| FALHA | 16 | 12 | 3 | 11 | 8 |
 
 | grupo | n | div>0.5% | R-hat>1.01 (qualquer loc) | ESS (qualquer loc) | ESS bulk<400 | ESS tail<400 |
 |---|---|---|---|---|---|---|
-| FALHA | 1 | 1 | 0 | 0 | 0 | 0 |
+| CONTROLE | 10 | 0 | 0 | 0 | 0 | 0 |
+| FALHA | 50 | 16 | 26 | 18 | 17 | 4 |
 
 Violações por parâmetro de localização:
 
 | grupo | param | n_rhat | n_essb | n_esst | min_essb | min_esst | max_rhat |
 |---|---|---|---|---|---|---|---|
-| FALHA | mu_beta | 0 | 0 | 0 | 3825.807 | 5111.668 | 1.001 |
-| FALHA | mu_alpha | 0 | 0 | 0 | 799.805 | 1741.221 | 1.005 |
-| FALHA | mu_logdelta | 0 | 0 | 0 | 1659.305 | 2807.491 | 1.002 |
+| CONTROLE | mu_beta | 0 | 0 | 0 | 2733.426 | 4874.541 | 1.002 |
+| CONTROLE | mu_alpha | 0 | 0 | 0 | 417.052 | 1112.340 | 1.007 |
+| CONTROLE | mu_logdelta | 0 | 0 | 0 | 415.640 | 1084.048 | 1.007 |
+| FALHA | mu_beta | 0 | 0 | 0 | 1896.289 | 791.352 | 1.005 |
+| FALHA | mu_alpha | 26 | 17 | 4 | 126.118 | 59.363 | 1.029 |
+| FALHA | mu_logdelta | 14 | 9 | 2 | 139.613 | 68.047 | 1.026 |
 
 ## D3 — Geometria das divergências
-Diferença padronizada dz = (média das draws divergentes − média das não divergentes) / SD das não divergentes, por ajuste com divergências (n = 1); ld_min/ld_max = mínimo/máximo de log delta_p entre as 10 primeiras pessoas, por draw.
+Diferença padronizada dz = (média das draws divergentes − média das não divergentes) / SD das não divergentes, por ajuste com divergências (n = 50); ld_min/ld_max = mínimo/máximo de log delta_p entre as 10 primeiras pessoas, por draw.
 
 | var | n_fits_com_div | mediana_dz | q25_dz | q75_dz | n_fits_dz_neg | n_fits_dz_pos |
 |---|---|---|---|---|---|---|
-| tau_logdelta | 1 | 2.059 | 2.059 | 2.059 | 0 | 1 |
-| rho | 1 | 1.337 | 1.337 | 1.337 | 0 | 1 |
-| tau_alpha | 1 | 1.922 | 1.922 | 1.922 | 0 | 1 |
-| tau_beta | 1 | -1.465 | -1.465 | -1.465 | 1 | 0 |
-| mu_logdelta | 1 | -0.427 | -0.427 | -0.427 | 1 | 0 |
-| ld_min | 1 | -0.798 | -0.798 | -0.798 | 1 | 0 |
-| ld_max | 1 | -0.220 | -0.220 | -0.220 | 1 | 0 |
+| tau_logdelta | 50 | 1.805 | 1.432 | 2.165 | 1 | 49 |
+| rho | 50 | 1.413 | 1.250 | 1.543 | 0 | 50 |
+| tau_alpha | 50 | 1.768 | 1.511 | 2.025 | 1 | 49 |
+| tau_beta | 50 | -0.255 | -0.664 | 0.018 | 36 | 14 |
+| mu_logdelta | 50 | 0.007 | -0.395 | 0.594 | 23 | 27 |
+| ld_min | 50 | -0.945 | -1.394 | -0.515 | 46 | 4 |
+| ld_max | 50 | 0.740 | 0.302 | 1.100 | 7 | 43 |
 
-Sinal de funil (entre 1 ajustes com divergências):
+Sinal de funil (entre 50 ajustes com divergências):
 
 | medida | mediana | min | max |
 |---|---|---|---|
-| fração das div. com tau_logdelta ≤ q10 do ajuste (esperado sob nulo: 0.10) | 0.000 | 0.000 | 0.000 |
-| fração das div. com tau_logdelta ≤ q25 (nulo: 0.25) | 0.015 | 0.015 | 0.015 |
-| cor(div, log tau_logdelta) | 0.164 | 0.164 | 0.164 |
-| cor(div, rho) | 0.121 | 0.121 | 0.121 |
-| cor(div, tau_alpha) | 0.173 | 0.173 | 0.173 |
-| cor(div, ld_max) | -0.020 | -0.020 | -0.020 |
-| cor(div, ld_min) | -0.072 | -0.072 | -0.072 |
+| fração das div. com tau_logdelta ≤ q10 do ajuste (esperado sob nulo: 0.10) | 0.000 | 0.000 | 0.007 |
+| fração das div. com tau_logdelta ≤ q25 (nulo: 0.25) | 0.000 | 0.000 | 0.125 |
+| cor(div, log tau_logdelta) | 0.081 | -0.002 | 0.349 |
+| cor(div, rho) | 0.063 | 0.008 | 0.228 |
+| cor(div, tau_alpha) | 0.099 | -0.004 | 0.304 |
+| cor(div, ld_max) | 0.030 | -0.109 | 0.287 |
+| cor(div, ld_min) | -0.044 | -0.578 | 0.010 |
 
 Correlações posteriores entre pares (mediana entre ajustes; 21 pares, ordenados por |mediana FALHA|, top 8):
 
 | par | mediana_FALHA | mediana_CONTROLE | max_abs_FALHA |
 |---|---|---|---|
-| mu_alpha ~ mu_logdelta | 0.663 |  | 0.663 |
-| tau_logdelta ~ rho | 0.589 |  | 0.589 |
-| tau_alpha ~ rho | 0.462 |  | 0.462 |
-| mu_beta ~ mu_logdelta | 0.457 |  | 0.457 |
-| mu_alpha ~ tau_logdelta | 0.368 |  | 0.368 |
-| tau_alpha ~ tau_logdelta | 0.313 |  | 0.313 |
-| mu_alpha ~ rho | 0.310 |  | 0.310 |
-| mu_beta ~ tau_beta | 0.295 |  | 0.295 |
+| mu_alpha ~ mu_logdelta | 0.763 | 0.730 | 0.833 |
+| tau_logdelta ~ rho | 0.556 | 0.506 | 0.672 |
+| mu_alpha ~ tau_logdelta | 0.484 | 0.281 | 0.683 |
+| mu_logdelta ~ tau_logdelta | 0.453 | 0.402 | 0.756 |
+| mu_beta ~ mu_logdelta | 0.402 | 0.430 | 0.495 |
+| tau_alpha ~ rho | 0.380 | 0.200 | 0.533 |
+| mu_alpha ~ rho | 0.362 | 0.238 | 0.527 |
+| mu_beta ~ tau_beta | 0.307 | 0.303 | 0.377 |
 
-Gráficos de pares (vermelho = draw divergente): `pairs_FALHA_rep010_s0.png` em `diagnostico/out/`.
+Gráficos de pares (vermelho = draw divergente): `pairs_FALHA_rep143_s0.png`, `pairs_FALHA_rep063_s0.png`, `pairs_FALHA_rep033_s0.png`, `pairs_CONTROLE_rep003_s0.png` em `diagnostico/out/`.
 
 ## D4 — Cadeias (step size, E-BFMI, divergências, treedepth por cadeia)
 | grupo_veredito | n | com div | mediana n_div | mediana share div na pior cadeia | ajustes c/ div concentradas (≥80% em 1 cadeia) | mediana razão stepsize | min E-BFMI | ajustes c/ E-BFMI<0.3 | máx frac treedepth saturado | mediana |desvio de cadeia| máx (em SD) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| FALHA falha | 1 | 1 | 67 | 0.672 | 0 | 2.788 | 0.733 | 0 | 0 | 0.129 |
+| CONTROLE passa | 10 | 7 | 1 | 1.000 | 4 | 1.403 | 0.701 | 0 | 0 | 0.103 |
+| FALHA falha | 38 | 31 | 23 | 0.745 | 11 | 1.489 | 0.668 | 0 | 0 | 0.170 |
+| FALHA passa | 12 | 12 | 12 | 0.509 | 2 | 1.471 | 0.680 | 0 | 0 | 0.165 |
 
 Tabela por cadeia completa em `diagnostico/out/D4_cadeias.csv`; por ajuste em `D4_por_ajuste.csv`.
 
@@ -112,15 +143,17 @@ Médias posteriores dos refits (semente original), mediana [mín; máx] entre ba
 
 | grupo | n | mu_beta | mu_alpha | mu_logdelta | tau_beta | tau_alpha | tau_logdelta | rho |
 |---|---|---|---|---|---|---|---|---|
-| FALHA | 1 | -0.49 [-0.49; -0.49] | 1.24 [1.24; 1.24] | -0.58 [-0.58; -0.58] | 0.17 [0.17; 0.17] | 0.28 [0.28; 0.28] | 0.57 [0.57; 0.57] | 0.17 [0.17; 0.17] |
-| CONTROLE | 0 | NA [Inf; -Inf] | NA [Inf; -Inf] | NA [Inf; -Inf] | NA [Inf; -Inf] | NA [Inf; -Inf] | NA [Inf; -Inf] | NA [Inf; -Inf] |
+| FALHA | 25 | -0.50 [-0.59; -0.35] | 1.07 [0.85; 1.24] | -0.65 [-0.88; -0.29] | 0.18 [0.07; 0.29] | 0.24 [0.16; 0.37] | 0.56 [0.45; 0.71] | 0.18 [-0.22; 0.46] |
+| CONTROLE | 10 | -0.48 [-0.61; -0.41] | 1.04 [0.73; 1.10] | -0.64 [-0.86; -0.51] | 0.20 [0.12; 0.30] | 0.17 [0.13; 0.32] | 0.52 [0.44; 0.64] | -0.05 [-0.18; 0.12] |
 | verdade |  | -0.50 | 1.00 | -0.69 | 0.20 | 0.25 | 0.50 | 0.00 |
 
 Cadeias do refit (semente original): 
 
 | grupo_semente | n | runtime_mediana_s | runtime_min_s | runtime_max_s |
 |---|---|---|---|---|
-| FALHA + 0 | 1 | 614.329 | 614.329 | 614.329 |
+| CONTROLE + 0 | 10 | 383.491 | 281.911 | 476.508 |
+| FALHA + 0 | 25 | 410.732 | 259.389 | 902.838 |
+| FALHA + 1000 | 25 | 387.133 | 256.331 | 1279.727 |
 
 ## D6 — alpha_spearman e alpha_shrinkage (CSV, braço 2, M3, 200 réplicas; sem refit)
 | esquema | metrica | n | min | q10 | q25 | mediana | q75 | q90 | max |

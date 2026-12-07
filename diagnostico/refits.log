@@ -217,3 +217,8 @@ Warning: 24 of 8000 (0.0%) transitions ended with a divergence.
 See https://mc-stan.org/misc/warnings for details.
 
 [22:50:29] CONTROLE rep 19 off 0: conv_loc = TRUE 331s
+Warning: 2 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[22:56:48] CONTROLE rep 21 off 0: conv_loc = TRUE 379s
+[refits] fim

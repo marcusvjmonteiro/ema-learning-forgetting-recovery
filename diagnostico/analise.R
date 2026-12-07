@@ -67,7 +67,7 @@ d1c$prop_falha <- d1c$n_falha_loc / d1c$n
 save_tab(d1c, "D1_taxas")
 emit("Por base (falha = regra de localização violada no refit):"); emit(""); md <- c(md, mdtab(d1)); emit("")
 emit("Resumo: "); emit(""); md <- c(md, mdtab(d1s)); emit(""); md <- c(md, mdtab(d1c)); emit("")
-emit("Nota: no piloto, as 25 FALHAS tinham converged_loc = FALSE por construção; os CONTROLES, TRUE. A taxa de falha dos CONTROLES no refit mede o quanto o veredito muda por sorte da cadeia quando a base originalmente passou.")
+emit("Nota: o refit com a semente original reproduz o CSV do piloto bit a bit (verificado nas 25 FALHAS e 10 CONTROLES: mesmo veredito, mesmo n_div, mesmo R-hat máx), logo 25/25 e 0/10 NÃO são evidência independente; o teste independente é o refit com semente+1000.")
 emit("")
 
 # ---- D2 -------------------------------------------------------------------------------------------------------------

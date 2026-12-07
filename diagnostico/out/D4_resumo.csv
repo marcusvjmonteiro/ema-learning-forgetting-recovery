@@ -1,2 +1,4 @@
 "grupo_veredito","n","com div","mediana n_div","mediana share div na pior cadeia","ajustes c/ div concentradas (≥80% em 1 cadeia)","mediana razão stepsize","min E-BFMI","ajustes c/ E-BFMI<0.3","máx frac treedepth saturado","mediana |desvio de cadeia| máx (em SD)"
-"FALHA falha",1,1,67,0.671641791044776,0,2.78846336009211,0.73287960352532,0,0,0.129109174997604
+"CONTROLE passa",10,7,1,1,4,1.40346753482204,0.700680730769193,0,0,0.10318565015766
+"FALHA falha",38,31,23,0.74468085106383,11,1.48943973436882,0.668144237841748,0,0,0.170411574590364
+"FALHA passa",12,12,12,0.509259259259259,2,1.47089217454006,0.679561291500927,0,0,0.165434683821689

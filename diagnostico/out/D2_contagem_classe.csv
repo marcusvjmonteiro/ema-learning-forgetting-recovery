@@ -1,2 +1,11 @@
 "grupo","classe","Freq"
-"FALHA","só divergências",1
+"CONTROLE","misto",0
+"FALHA","misto",16
+"CONTROLE","passa",10
+"FALHA","passa",12
+"CONTROLE","só ESS",0
+"FALHA","só ESS",3
+"CONTROLE","só R-hat",0
+"FALHA","só R-hat",11
+"CONTROLE","só divergências",0
+"FALHA","só divergências",8

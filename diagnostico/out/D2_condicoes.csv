@@ -1,2 +1,3 @@
 "grupo","n","div>0.5%","R-hat>1.01 (qualquer loc)","ESS (qualquer loc)","ESS bulk<400","ESS tail<400"
-"FALHA",1,1,0,0,0,0
+"CONTROLE",10,0,0,0,0,0
+"FALHA",50,16,26,18,17,4
