@@ -86,3 +86,20 @@ See https://mc-stan.org/misc/warnings for details.
 
 [18:14:19] FALHA rep 90 off 1000: conv_loc = TRUE 390s
 [18:21:45] CONTROLE rep 5 off 0: conv_loc = TRUE 445s
+[18:26:32] CONTROLE rep 7 off 0: conv_loc = TRUE 288s
+Warning: 42 of 8000 (1.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[18:32:45] FALHA rep 93 off 0: conv_loc = FALSE 373s
+Warning: 20 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[18:38:37] FALHA rep 93 off 1000: conv_loc = TRUE 352s
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[18:43:02] FALHA rep 111 off 0: conv_loc = FALSE 264s
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[18:48:45] FALHA rep 111 off 1000: conv_loc = FALSE 343s
