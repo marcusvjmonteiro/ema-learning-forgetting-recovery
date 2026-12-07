@@ -142,3 +142,20 @@ Warning: 4 of 8000 (0.0%) transitions ended with a divergence.
 See https://mc-stan.org/misc/warnings for details.
 
 [20:17:48] FALHA rep 145 off 1000: conv_loc = FALSE 394s
+Warning: 143 of 8000 (2.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[20:28:40] FALHA rep 153 off 0: conv_loc = FALSE 652s
+Warning: 139 of 8000 (2.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[20:35:11] FALHA rep 153 off 1000: conv_loc = FALSE 392s
+[20:41:44] FALHA rep 162 off 0: conv_loc = FALSE 393s
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[20:47:36] FALHA rep 162 off 1000: conv_loc = FALSE 352s
+Warning: 58 of 8000 (1.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[20:54:14] FALHA rep 172 off 0: conv_loc = FALSE 398s
