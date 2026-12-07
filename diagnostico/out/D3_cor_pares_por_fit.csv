@@ -1,0 +1,22 @@
+"fit","grupo","par","r"
+"FALHA_rep010_s0","FALHA","mu_beta ~ mu_alpha",0.110339807352301
+"FALHA_rep010_s0","FALHA","mu_beta ~ mu_logdelta",0.457191548016221
+"FALHA_rep010_s0","FALHA","mu_alpha ~ mu_logdelta",0.663352842273866
+"FALHA_rep010_s0","FALHA","mu_beta ~ tau_beta",0.295436551846436
+"FALHA_rep010_s0","FALHA","mu_alpha ~ tau_beta",-0.0042196109615023
+"FALHA_rep010_s0","FALHA","mu_logdelta ~ tau_beta",0.16505090570082
+"FALHA_rep010_s0","FALHA","mu_beta ~ tau_alpha",-0.110795955489261
+"FALHA_rep010_s0","FALHA","mu_alpha ~ tau_alpha",0.171083065079943
+"FALHA_rep010_s0","FALHA","mu_logdelta ~ tau_alpha",-0.241104348231679
+"FALHA_rep010_s0","FALHA","tau_beta ~ tau_alpha",-0.164914978161576
+"FALHA_rep010_s0","FALHA","mu_beta ~ tau_logdelta",0.106951334280846
+"FALHA_rep010_s0","FALHA","mu_alpha ~ tau_logdelta",0.367567105126604
+"FALHA_rep010_s0","FALHA","mu_logdelta ~ tau_logdelta",0.222576863408755
+"FALHA_rep010_s0","FALHA","tau_beta ~ tau_logdelta",-0.110378209797997
+"FALHA_rep010_s0","FALHA","tau_alpha ~ tau_logdelta",0.312773873604612
+"FALHA_rep010_s0","FALHA","mu_beta ~ rho",-0.0687201556215114
+"FALHA_rep010_s0","FALHA","mu_alpha ~ rho",0.310023679576451
+"FALHA_rep010_s0","FALHA","mu_logdelta ~ rho",-0.0122685271583171
+"FALHA_rep010_s0","FALHA","tau_beta ~ rho",-0.077291305315782
+"FALHA_rep010_s0","FALHA","tau_alpha ~ rho",0.462467372934629
+"FALHA_rep010_s0","FALHA","tau_logdelta ~ rho",0.588559808332155

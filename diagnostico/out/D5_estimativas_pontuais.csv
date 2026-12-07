@@ -1,0 +1,4 @@
+"grupo","n","mu_beta","mu_alpha","mu_logdelta","tau_beta","tau_alpha","tau_logdelta","rho"
+"FALHA",1,"-0.49 [-0.49; -0.49]","1.24 [1.24; 1.24]","-0.58 [-0.58; -0.58]","0.17 [0.17; 0.17]","0.28 [0.28; 0.28]","0.57 [0.57; 0.57]","0.17 [0.17; 0.17]"
+"CONTROLE",0,"NA [Inf; -Inf]","NA [Inf; -Inf]","NA [Inf; -Inf]","NA [Inf; -Inf]","NA [Inf; -Inf]","NA [Inf; -Inf]","NA [Inf; -Inf]"
+"verdade",NA,"-0.50","1.00","-0.69","0.20","0.25","0.50","0.00"

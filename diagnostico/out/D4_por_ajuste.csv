@@ -1,0 +1,2 @@
+"fit","grupo","rep","off","converged_loc","n_div_total","n_cad_com_div","share_div_pior_cadeia","stepsize_min","stepsize_max","razao_stepsize","ebfmi_min","n_cad_ebfmi_lt_0.3","max_frac_td_sat","max_treedepth","max_abs_dev_cadeia"
+"FALHA_rep010_s0","FALHA",10,0,FALSE,67,4,0.671641791044776,0.021441061,0.059787613,2.78846336009211,0.73287960352532,0,0,8,0.129109174997604

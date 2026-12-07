@@ -1,0 +1,5 @@
+[refits] 60 ajustes na fila
+Warning: 67 of 8000 (1.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[11:59:11] FALHA rep 10 off 0: ERRO incorrect number of dimensions 661s

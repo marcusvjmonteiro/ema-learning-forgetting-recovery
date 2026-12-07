@@ -1,0 +1,150 @@
+[setup_cloud 11:36:34] installing R 4.6.2 (apt: CRAN repo + Ubuntu archive)
+debconf: delaying package configuration, since apt-utils is not installed
+debconf: delaying package configuration, since apt-utils is not installed
+[setup_cloud 11:36:54] R packages
+Installing package into ‘/usr/local/lib/R/site-library’
+(as ‘lib’ is unspecified)
+trying URL 'https://cloud.r-project.org/src/contrib/remotes_2.5.0.tar.gz'
+Content type 'application/x-gzip' length 164496 bytes (160 KB)
+==================================================
+downloaded 160 KB
+
+* installing *source* package ‘remotes’ ...
+** this is package ‘remotes’ version ‘2.5.0’
+** package ‘remotes’ successfully unpacked and MD5 sums checked
+** using staged installation
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (remotes)
+
+The downloaded source packages are in
+	‘/tmp/RtmpRoMlrF/downloaded_packages’
+installing posterior 1.8.1 
+Installing 18 packages: vctrs, utf8, rlang, lifecycle, glue, cli, pillar, numDeriv, generics, pkgconfig, magrittr, backports, matrixStats, distributional, tensorA, tibble, checkmate, abind
+installing data.table 1.18.6.1 
+installing testthat 3.3.2 
+Installing 18 packages: crayon, R6, ps, otel, processx, desc, callr, diffobj, rprojroot, pkgbuild, fs, withr, waldo, praise, pkgload, jsonlite, evaluate, brio
+[setup_cloud 11:39:11] installing cmdstanr 0.9.0 from GitHub (git clone --depth 1 --branch v0.9.0)
+Note: switching to 'da99e2ba954658bdad63bffb738c4444c33a4e0e'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+* installing to library ‘/usr/local/lib/R/site-library’
+* installing *source* package ‘cmdstanr’ ...
+** this is package ‘cmdstanr’ version ‘0.9.0’
+** using staged installation
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+*** copying figures
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (cmdstanr)
+[setup_cloud 11:39:27] CmdStan 2.40.0
+* Installing CmdStan from https://github.com/stan-dev/cmdstan/releases/download/v2.40.0/cmdstan-2.40.0.tar.gz
+* Download complete
+* Unpacking archive...
+* Building CmdStan binaries...
+ar: 
+creating stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_nvecserial.a
+
+
+ar: 
+creating stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_cvodes.a
+
+
+ar: 
+creating stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_idas.a
+
+
+ar: 
+creating stan/lib/stan_math/lib/sundials_6.1.1/lib/libsundials_kinsol.a
+
+
+/root/.cmdstan/cmdstan-2.40.0/stan/lib/stan_math/lib/tbb_2020.3/build/Makefile.tbb:28: CONFIG: cfg=release arch=intel64 compiler=gcc target=linux runtime=cc13.3.0_libc2.39_kernel6.18.44
+
+In file included from ../tbb_2020.3/src/tbb/concurrent_hash_map.cpp:17:
+../tbb_2020.3/include/tbb/concurrent_hash_map.h:347:23: warning: ‘template<class _Category, class _Tp, class _Distance, class _Pointer, class _Reference> struct std::iterator’ is deprecated [-Wdeprecated-declarations]
+  347 |         : public std::iterator<std::forward_iterator_tag,Value>
+      |                       ^~~~~~~~
+
+In file included from /usr/include/c++/13/bits/stl_construct.h:61,
+                 from /usr/include/c++/13/bits/stl_tempbuf.h:61,
+                 from /usr/include/c++/13/memory:66,
+                 from ../tbb_2020.3/include/tbb/tbb_stddef.h:452,
+                 from ../tbb_2020.3/include/tbb/concurrent_hash_map.h:23:
+/usr/include/c++/13/bits/stl_iterator_base_types.h:127:34: note: declared here
+  127 |     struct _GLIBCXX17_DEPRECATED iterator
+      |                                  ^~~~~~~~
+
+cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+
+In file included from ../tbb_2020.3/src/tbb/concurrent_queue.cpp:22:
+../tbb_2020.3/include/tbb/internal/_concurrent_queue_impl.h:749:21: warning: ‘template<class _Category, class _Tp, class _Distance, class _Pointer, class _Reference> struct std::iterator’ is deprecated [-Wdeprecated-declarations]
+  749 |         public std::iterator<std::forward_iterator_tag,Value> {
+      |                     ^~~~~~~~
+
+In file included from /usr/include/c++/13/bits/stl_construct.h:61,
+                 from /usr/include/c++/13/bits/stl_tempbuf.h:61,
+                 from /usr/include/c++/13/memory:66,
+                 from ../tbb_2020.3/include/tbb/tbb_stddef.h:452,
+                 from ../tbb_2020.3/src/tbb/concurrent_queue.cpp:17:
+/usr/include/c++/13/bits/stl_iterator_base_types.h:127:34: note: declared here
+  127 |     struct _GLIBCXX17_DEPRECATED iterator
+      |                                  ^~~~~~~~
+
+../tbb_2020.3/include/tbb/internal/_concurrent_queue_impl.h:1013:21: warning: ‘template<class _Category, class _Tp, class _Distance, class _Pointer, class _Reference> struct std::iterator’ is deprecated [-Wdeprecated-declarations]
+ 1013 |         public std::iterator<std::forward_iterator_tag,Value> {
+      |                     ^~~~~~~~
+
+/usr/include/c++/13/bits/stl_iterator_base_types.h:127:34: note: declared here
+  127 |     struct _GLIBCXX17_DEPRECATED iterator
+      |                                  ^~~~~~~~
+
+cc1plus: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+
+* Finished installing CmdStan to /root/.cmdstan/cmdstan-2.40.0
+
+CmdStan path set to: /root/.cmdstan/cmdstan-2.40.0
+CmdStan path set to: /root/.cmdstan/cmdstan-2.40.0
+[setup_cloud 11:41:21] compiling Stan models (native flags, M3 = m3_hier_r1_rs with STAN_THREADS)
+models compiled
+[setup_cloud 11:48:00] versions
+R:        R version 4.6.2 (2026-10-29)
+cmdstan:  2.40.0 (/root/.cmdstan/cmdstan-2.40.0)
+cmdstanr:  0.9.0
+posterior: 1.8.1
+data.table: 1.18.6.1
+testthat:  3.3.2
+jsonlite:  2.0.0
+processx:  3.10.0
+remotes:   2.5.0
+g++:      g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+kernel:   Linux 6.18.44-fc-v1300 x86_64
+nproc:    4
