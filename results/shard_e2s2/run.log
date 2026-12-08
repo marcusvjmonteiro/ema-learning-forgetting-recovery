@@ -87,3 +87,18 @@ See https://mc-stan.org/misc/warnings for details.
 
 [19:11:15] fixed rep 33 done in 477 s (converged: FALSE)
 [19:18:42] random rep 33 done in 447 s (converged: FALSE)
+[19:26:31] twolag rep 33 done in 469 s (converged: FALSE)
+Warning: 25 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[19:34:37] eventcont rep 33 done in 486 s (converged: FALSE)
+Warning: 8 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[19:42:37] fixed rep 34 done in 480 s (converged: FALSE)
+[19:48:06] random rep 34 done in 330 s (converged: FALSE)
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[207] is -nan, but must be not nan! (in '/tmp/RtmpbMWBdq/model-28db67347368.stan', line 22, column 4 to column 62) (in '/tmp/RtmpbMWBdq/model-28db67347368.stan', line 100, column 4 to line 101, column 51)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
