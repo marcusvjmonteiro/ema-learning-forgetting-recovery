@@ -288,3 +288,23 @@ See https://mc-stan.org/misc/warnings for details.
 [22:11:52] eventcont rep 70 done in 401 s (converged: FALSE)
 [22:16:58] fixed rep 71 done in 306 s (converged: TRUE)
 [22:20:47] random rep 71 done in 229 s (converged: FALSE)
+Warning: 10 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[22:29:21] twolag rep 71 done in 513 s (converged: FALSE)
+Warning: 10 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[22:34:55] eventcont rep 71 done in 335 s (converged: FALSE)
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[22:38:34] fixed rep 72 done in 218 s (converged: FALSE)
+Warning: 22 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[22:44:09] random rep 72 done in 335 s (converged: FALSE)
+Warning: 16 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[22:53:42] twolag rep 72 done in 573 s (converged: FALSE)
