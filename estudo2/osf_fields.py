@@ -1,4 +1,7 @@
-"""Text of the OSF Preregistration fields for Study 2 (draft). Mirrors estudo2/preregistro_estudo2.md."""
+"""SUPERSEDED (2026-12-08). Text of the OSF Preregistration fields for Study 2 as typed into a separate draft
+registration that was never submitted. Study 2 was instead added to registration 10.17605/OSF.IO/SMZTQ as RQ4
+by Amendment 4, through a registration Update. Kept only as a record of that draft; the registered text is the
+SMZTQ Update and estudo2/preregistro_estudo2.md."""
 import json
 
 TITLE = ("How much does each EMA sampling scheme tell us about a person's consequence jump and memory decay? "

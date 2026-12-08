@@ -8,6 +8,8 @@
 # Convenção: um sinal só "vê" ocorrências em instantes ESTRITAMENTE anteriores.
 # Esquemas: "fixed", "jitter", "twolag" (sinal extra em tau+extra_lag após ocorrência em sinal regular),
 #           "paired" (blocos de 2 sinais separados por pair_u, blocos separados por pair_gap).
+#           Estudo 2 (Emenda 4): "random" (T sinais, espaçamentos exponenciais de média dt) e "eventcont"
+#           (como "twolag", com sinal extra em tau + 0.2*dt por padrão).
 # RNG: sementes por (master_seed, cell_id, rep) via set.seed; NÃO é igual bit a bit ao Python
 # (a comparação R x Python é determinística no logit e estatística nos momentos).
 
@@ -84,8 +86,9 @@ make_times <- function(T, dt, scheme = "fixed", jitter = 0.5, pair_u = NULL, pai
     b <- seq_len(T %/% 2) * pair_gap
     return(sort(c(b, b + pair_u)))
   }
-  if (scheme %in% c("fixed", "twolag")) return(dt * seq_len(T))
+  if (scheme %in% c("fixed", "twolag", "eventcont")) return(dt * seq_len(T))
   if (scheme == "jitter") return(cumsum(dt * (1 + runif(T, -jitter, jitter))))
+  if (scheme == "random") return(cumsum(rexp(T, rate = 1 / dt)))   # Estudo 2: Poisson homogêneo, média dt
   stop("esquema desconhecido: ", scheme)
 }
 
@@ -103,7 +106,8 @@ simulate_panel <- function(master_seed, cell_id, rep, N, T, dt, scheme = "fixed"
                            beta = -0.5, tau_beta = 0, kappa = 0.7, hbar = Inf, jitter = 0.5,
                            extra_lag = NULL, pair_u = NULL, pair_gap = NULL) {
   if (scheme == "twolag" && is.null(extra_lag)) extra_lag <- 2.5 * dt
-  if (scheme != "twolag") extra_lag <- NULL
+  if (scheme == "eventcont" && is.null(extra_lag)) extra_lag <- 0.2 * dt   # Estudo 2
+  if (!scheme %in% c("twolag", "eventcont")) extra_lag <- NULL
   if (scheme == "paired" && is.null(pair_gap)) pair_gap <- 8 * dt / delta_dt
   set.seed((master_seed * 1000003 + cell_id * 10007 + rep) %% 2147483647)
   pop <- draw_population(N, mu_alpha, tau_alpha, mu_logdelta_from_ratio(delta_dt, dt), tau_logdelta, rho, beta, tau_beta)

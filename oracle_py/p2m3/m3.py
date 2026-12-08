@@ -25,6 +25,12 @@ Esquemas de amostragem (fator de desenho "esquema"):
               "fixed" o histórico contém ocorrências em várias defasagens (dt, 2dt, ...), então a crista
               de Prop. 3.1(i) só vale de fato no desenho "paired" (ou com ocorrências isoladas).
 
+  Estudo 2 (Emenda 4, 2026-12-08):
+  - "random":    T sinais com espaçamentos exponenciais independentes de média dt (sinalização de Poisson
+                 homogênea).
+  - "eventcont": grade fixa MAIS um sinal extra em tau + extra_lag após cada ocorrência de j em sinal
+                 REGULAR, como "twolag", mas com extra_lag padrão 0,2*dt (relato logo após o evento).
+
 Convenção: um sinal só "vê" ocorrências em instantes ESTRITAMENTE anteriores (sinais simultâneos não se
 influenciam). A saturação é aplicada no instante do salto.
 
@@ -125,7 +131,7 @@ def simulate_person(rng, p: PersonParams, times, extra_lag=None, init_events=())
 
 
 def make_times(rng, T, dt, scheme="fixed", jitter=0.5, pair_u=None, pair_gap=None):
-    """Tempos dos sinais regulares. 'twolag' usa a mesma grade de 'fixed'.
+    """Tempos dos sinais regulares. 'twolag' e 'eventcont' usam a mesma grade de 'fixed'.
     'paired': T//2 blocos de 2 sinais (b*pair_gap, b*pair_gap + pair_u)."""
     if scheme == "paired":
         pair_u = dt if pair_u is None else pair_u
@@ -133,11 +139,13 @@ def make_times(rng, T, dt, scheme="fixed", jitter=0.5, pair_u=None, pair_gap=Non
             raise ValueError("paired exige pair_gap")
         b = np.arange(1, T // 2 + 1, dtype=float) * pair_gap
         return np.sort(np.concatenate([b, b + pair_u]))
-    if scheme in ("fixed", "twolag"):
+    if scheme in ("fixed", "twolag", "eventcont"):
         return dt * np.arange(1, T + 1, dtype=float)
     if scheme == "jitter":
         gaps = dt * (1.0 + rng.uniform(-jitter, jitter, size=T))
         return np.cumsum(gaps)
+    if scheme == "random":   # Estudo 2: Poisson homogêneo, espaçamento médio dt
+        return np.cumsum(rng.exponential(dt, size=T))
     raise ValueError(f"esquema desconhecido: {scheme}")
 
 
@@ -164,11 +172,13 @@ def simulate_panel(master_seed, cell_id, rep, N, T, dt, scheme="fixed", *,
 
     Colunas: cell_id, rep, person, time, y, mark, logit, h, is_extra, e as verdades
     individuais (alpha_true, delta_true, beta_true) repetidas por linha.
-    extra_lag padrão para 'twolag' = 2,5*dt.
+    extra_lag padrão para 'twolag' = 2,5*dt; para 'eventcont' = 0,2*dt (Estudo 2).
     """
     if scheme == "twolag" and extra_lag is None:
         extra_lag = 2.5 * dt   # u2 fora dos múltiplos de dt (evita sinais simultâneos); fator de desenho a fixar no pré-registro
-    if scheme != "twolag":
+    if scheme == "eventcont" and extra_lag is None:
+        extra_lag = 0.2 * dt   # Estudo 2: sinal logo após o evento (perto do ponto t = 0 do desenho ótimo)
+    if scheme not in ("twolag", "eventcont"):
         extra_lag = None
     if scheme == "paired" and pair_gap is None:
         pair_gap = 8.0 * dt / delta_dt   # δ·gap ≈ 8 em média: carryover entre blocos ~ e^-8

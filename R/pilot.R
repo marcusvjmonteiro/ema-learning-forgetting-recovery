@@ -52,11 +52,14 @@ fit_one <- function(cfg, method, panel, truth_pop, truth_ind, u1, base, mods, se
         rows <- rbind(rows,
           row_(base, method, "individual", paste0(nm, "_spearman"), NA, suppressWarnings(cor(tr, pm, method = "spearman"))),
           row_(base, method, "individual", paste0(nm, "_ind_coverage"), NA, mean(lo <= tr & tr <= hi)),
-          row_(base, method, "individual", paste0(nm, "_shrinkage"), NA, sd(pm) / sd(tr)))
+          row_(base, method, "individual", paste0(nm, "_shrinkage"), NA, sd(pm) / sd(tr)),
+          # Study 2 (Amendment 4): normalized RMSE of the posterior means (RMSE / SD of the true values). Added row only.
+          row_(base, method, "individual", paste0(nm, "_nrmse"), NA, sqrt(mean((pm - tr)^2)) / sd(tr)))
       }
       rm_ <- ridge_metrics(fit, sd_)
       rows <- rbind(rows, row_(base, method, "ridge", "ridge_cor_mu", NA, rm_$cor_mu),
-                    row_(base, method, "ridge", "ridge_sd_mu_logdelta", NA, rm_$sd_ratio_mu_logdelta * sd_$prior_mu_logdelta_sd))
+                    row_(base, method, "ridge", "ridge_sd_mu_logdelta", NA, rm_$sd_ratio_mu_logdelta * sd_$prior_mu_logdelta_sd),
+                    row_(base, method, "ridge", "ridge_mean_person_cor", NA, rm_$mean_person_cor))  # Study 2: added row only
       sw <- fit$summary(POP_PARS); wi <- which.min(sw$ess_bulk)
       rows <- rbind(rows, row_(base, method, "diag", paste0("worst_ess_bulk_", sw$variable[wi]), NA, sw$ess_bulk[wi]),
                     row_(base, method, "diag", paste0("worst_rhat_", sw$variable[which.max(sw$rhat)]), NA, max(sw$rhat)))

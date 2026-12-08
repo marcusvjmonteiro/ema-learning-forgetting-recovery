@@ -46,6 +46,11 @@ settings = [
          tau_logdelta=0.4, rho=0.0, beta=-0.8, tau_beta=0.0, kappa=0.7),
     dict(name="paired", scheme="paired", N=400, T=60, dt=3.0, mu_alpha=1.0, tau_alpha=0.3, delta_dt=0.3,
          tau_logdelta=0.4, rho=0.0, beta=-0.5, tau_beta=0.0, kappa=0.7),
+    # Estudo 2 (Emenda 4): valores geradores do Estudo 2, T_reg = 61 no esquema com sinal extra
+    dict(name="random", scheme="random", N=400, T=100, dt=1.0, mu_alpha=1.0, tau_alpha=0.25, delta_dt=0.5,
+         tau_logdelta=0.5, rho=0.0, beta=-0.5, tau_beta=0.2, kappa=0.7),
+    dict(name="eventcont", scheme="eventcont", N=400, T=61, dt=1.0, mu_alpha=1.0, tau_alpha=0.25, delta_dt=0.5,
+         tau_logdelta=0.5, rho=0.0, beta=-0.5, tau_beta=0.2, kappa=0.7),
 ]
 with open(out / "panel_moments.csv", "w", newline="") as f:
     w = csv.writer(f)

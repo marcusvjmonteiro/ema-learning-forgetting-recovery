@@ -3,6 +3,7 @@
 #   Rscript run_tests.R sprint1     # só o gerador (rápido, não precisa de CmdStan)
 #   Rscript run_tests.R c2          # só o comparador C2 (compila e ajusta; ~5-10 min)
 #   Rscript run_tests.R sprint2     # Stan: verossimilhança, recuperação, crista (compila e ajusta; ~15-40 min)
+#   Rscript run_tests.R study2      # Estudo 2: gerador (random, eventcont) + script de análise (rápido, sem CmdStan)
 #   Rscript run_tests.R all
 # Para pular os testes lentos em qualquer modo: defina P2_FAST=1.
 args <- commandArgs(trailingOnly = TRUE); modo <- if (length(args)) args[1] else "sprint1"
@@ -12,7 +13,7 @@ sink(log, split = TRUE); sink(log, type = "message")
 options(width = 140)
 library(testthat)
 cat("Modo:", modo, " Início:", format(Sys.time()), "\n"); cat(R.version.string, "\n")
-filtro <- switch(modo, sprint1 = "generator_r", sprint2 = "stan_m3", c2 = "stan_c2", all = NULL, stop("modo inválido"))
+filtro <- switch(modo, sprint1 = "generator_r", study2 = "generator_r|study2_analysis", sprint2 = "stan_m3", c2 = "stan_c2", all = NULL, stop("modo inválido"))
 res <- test_dir("tests/testthat", filter = filtro, reporter = "summary", stop_on_failure = FALSE)
 df <- as.data.frame(res)
 cat("\n== Resumo ==\n"); print(df[, c("file", "test", "nb", "failed", "skipped", "error")], row.names = FALSE)
