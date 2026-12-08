@@ -127,7 +127,7 @@ def _person_arrays(pan, i):
 
 
 # o logit gravado na geração == logit recalculado do histórico realizado (recursão) == soma fechada da Prop. 3.1
-@pytest.mark.parametrize("scheme", ["fixed", "jitter", "twolag", "paired"])
+@pytest.mark.parametrize("scheme", ["fixed", "jitter", "twolag", "paired", "random", "eventcont"])
 def test_logit_gerado_igual_formula_fechada(scheme):
     pan = simulate_panel(11, 1, 0, N=6, T=60, dt=1.0, scheme=scheme, mu_alpha=0.9, delta_dt=0.3)
     for i in range(6):
@@ -189,3 +189,63 @@ def test_crista_paired_vs_fixed(capsys):
     assert abs(d_paired_02) < 1.0
     assert abs(d_paired_00) > 20.0
     assert abs(d_fixed_02) > 20.0
+
+
+# ---- Estudo 2 (Emenda 4, 2026-12-08): esquemas "random" e "eventcont" ----
+# Valores geradores do Estudo 2 (= piloto do Estudo 1): N=100, mu_alpha=1, tau_alpha=0,25, delta*dt=0,5,
+# tau_logdelta=0,5, rho=0, beta=-0,5, tau_beta=0,2, kappa=0,7; T_reg=61 nos esquemas com sinal extra.
+S2 = dict(mu_alpha=1.0, tau_alpha=0.25, delta_dt=0.5, tau_logdelta=0.5, rho=0.0, beta=-0.5, tau_beta=0.2, kappa=0.7)
+
+
+def test_estudo2_random_tempos():
+    t = make_times(rng(31), 20000, 2.0, "random")
+    g = np.diff(np.concatenate([[0.0], t]))
+    assert len(t) == 20000 and np.all(g > 0)
+    # exponencial de média dt: média e DP iguais a dt (erro padrão de ambos ~ dt/sqrt(n))
+    assert abs(g.mean() - 2.0) < 4 * 2.0 / math.sqrt(20000)
+    assert abs(g.std() - 2.0) < 0.05
+    assert abs(np.mean(g > 2.0) - math.exp(-1)) < 0.015       # P(gap > dt) = e^-1
+
+
+def test_estudo2_eventcont_sinais_extras():
+    p = PersonParams(beta=0.0, alpha=0.5, delta=0.1)
+    pan = simulate_panel(3, 7, 0, N=30, T=80, dt=1.0, scheme="eventcont", **S2)
+    for i in range(30):
+        m = pan["person"] == i
+        t_, y, ex = pan["time"][m], pan["y"][m], pan["is_extra"][m]
+        reg_j = t_[(~ex) & (y == 1)]
+        assert np.allclose(np.sort(t_[ex]), np.sort(reg_j + 0.2))   # um extra 0,2*dt após cada y=1 regular
+        assert (~ex).sum() == 80                                      # extras não geram extras
+        assert np.all(np.diff(t_) >= 0)                               # ordem temporal
+    # extra_lag explícito é respeitado; esquemas sem extras descartam extra_lag
+    r = simulate_person(rng(9), p, np.arange(1, 50, dtype=float), extra_lag=0.2)
+    assert np.allclose(np.sort(r["time"][r["is_extra"]]), np.sort(r["time"][~r["is_extra"] & (r["y"] == 1)] + 0.2))
+    pr = simulate_panel(3, 7, 0, N=5, T=40, dt=1.0, scheme="random", extra_lag=0.2, **S2)
+    assert not pr["is_extra"].any() and len(pr["time"]) == 5 * 40
+
+
+def test_estudo2_pareamento_de_sinais():
+    # Pré-registro do Estudo 2, seção 3.2: cerca de 100 sinais por pessoa em todos os esquemas.
+    # fixed e random: exatamente 100; twolag e eventcont com T_reg=61: média ~101 (calibrate_T).
+    for sch, T in [("fixed", 100), ("random", 100), ("twolag", 61), ("eventcont", 61)]:
+        pan = simulate_panel(20261208, 900, 1, N=400, T=T, dt=1.0, scheme=sch, **S2)
+        n = np.bincount(pan["person"])
+        if sch in ("fixed", "random"):
+            assert np.all(n == 100)
+        else:
+            assert 99.0 <= n.mean() <= 104.0, (sch, n.mean())
+
+
+def test_estudo2_esquemas_antigos_inalterados():
+    # Os esquemas do Estudo 1 não mudam com a adição dos novos: mesma semente => mesmo painel que o fixture.
+    import csv
+    fx = Path(__file__).resolve().parent / "fixtures" / "panel_moments.csv"
+    rows = {r["name"]: r for r in csv.DictReader(open(fx))}
+    for name in ("fixed", "jitter", "twolag", "paired"):
+        s = rows[name]
+        kw = dict(mu_alpha=float(s["mu_alpha"]), tau_alpha=float(s["tau_alpha"]), delta_dt=float(s["delta_dt"]),
+                  tau_logdelta=float(s["tau_logdelta"]), rho=float(s["rho"]), beta=float(s["beta"]),
+                  tau_beta=float(s["tau_beta"]), kappa=float(s["kappa"]))
+        pan = simulate_panel(2026, 99, 0, int(s["N"]), int(s["T"]), float(s["dt"]), s["scheme"], **kw)
+        ym = np.array([pan["y"][pan["person"] == i].mean() for i in range(int(s["N"]))])
+        assert repr(float(ym.mean())) == repr(float(s["mean_y"])) or abs(ym.mean() - float(s["mean_y"])) < 1e-15
