@@ -1,0 +1,6 @@
+scheme,T_reg,signals,predicted_spearman
+jitter,100,100.0,0.3885
+twolag70,70,117.0,0.4587
+fixed,100,100.0,0.3765
+arm2_mean,,,0.4079
+observed_registered,,,0.355

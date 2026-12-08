@@ -1,0 +1,7 @@
+scheme,signals_for_spearman_070,signals_for_fisher_se_eq_tau
+fixed,nan,nan
+jitter,1428.0,1367.0
+random,456.0,449.0
+twolag,1070.0,682.0
+eventcont,617.0,445.0
+random+probe0.05,249.0,234.0
