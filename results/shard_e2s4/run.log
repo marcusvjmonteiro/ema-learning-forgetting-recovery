@@ -108,3 +108,14 @@ Warning: 9 of 8000 (0.0%) transitions ended with a divergence.
 See https://mc-stan.org/misc/warnings for details.
 
 [17:50:34] twolag rep 84 done in 552 s (converged: FALSE)
+[17:55:46] eventcont rep 84 done in 312 s (converged: TRUE)
+Warning: 2 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[18:00:37] fixed rep 85 done in 291 s (converged: FALSE)
+[18:05:24] random rep 85 done in 287 s (converged: TRUE)
+[18:10:47] twolag rep 85 done in 323 s (converged: FALSE)
+Warning: 2 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[18:17:03] eventcont rep 85 done in 376 s (converged: FALSE)
