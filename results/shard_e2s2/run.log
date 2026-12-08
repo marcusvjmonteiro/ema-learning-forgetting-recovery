@@ -102,3 +102,12 @@ Chain 2 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probabilit
 Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 Chain 2 
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[20:03:26] twolag rep 34 done in 919 s (converged: FALSE)
+[20:12:38] eventcont rep 34 done in 552 s (converged: TRUE)
+Warning: 11 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[20:22:53] fixed rep 35 done in 616 s (converged: FALSE)
