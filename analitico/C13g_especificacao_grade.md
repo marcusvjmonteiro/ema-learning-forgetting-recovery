@@ -1,0 +1,61 @@
+# C13g: extension of the analytic results (C13, C15) to a region of the parameter space
+# Specification written and committed BEFORE any computation on the grid
+
+Date: 2026-12-08. Status: exploratory, not part of registration SMZTQ. Purpose: to state over which region of
+the M3 parameter space the analytic claims of `secao_identificacao.md` (derived at the pilot cell only) hold,
+before any Study 2 result is read. Nothing here reads Study 2 output. The grid, the claims and the criteria
+below are fixed by this commit; any later change is dated, justified here and reported as a deviation. Cells
+where a claim fails are reported, not dropped, and the paper's statements are restricted to where they hold.
+
+## 1. Grid (81 cells, full factorial)
+| Factor | Levels | Rationale |
+|---|---|---|
+| δΔt (decay per sampling interval) | 0.25, 0.5, 1.0 | slow, pilot, fast forgetting relative to the signal spacing |
+| κ (P(mark K = 1 given occurrence)) | 0.4, 0.7, 1.0 | sparse to deterministic consequences |
+| β (baseline log-odds) | −1.5, −0.5, 0.5 | base rates of the target choice ≈ 0.18, 0.38, 0.62 |
+| α (consequence jump) | 0.5, 1.0, 1.5 | weak, pilot, strong reinforcement |
+
+Fixed: Δt = 1; no saturation, misclassification or missing data (regime R1); twolag probe at 2.5Δt and
+eventcont probe at 0.2Δt (schemes are defined in units of Δt, as a researcher would set them); between-person
+SDs as registered (τ_β = 0.2, τ_α = 0.25, τ_logδ = 0.5, ρ = 0) for the Laplace part. Not covered: α < 0
+(punishment), saturation, other τ (the Fisher-only budget scales as 1/τ_α²; stated, not computed).
+
+Signal matching in every cell follows the registered rule: fixed, jitter and random use 100 signals; for
+schemes with an extra probe T_reg is the smallest regular length whose mean number of signals per person is
+≥ 100 (binary search on 400 generator-only histories per step).
+
+## 2. Computations per cell
+- (A) Expected information at the cell values for fixed, jitter, random, twolag, eventcont: 1,000 histories per
+  scheme; 95% intervals for SE(α), SE(log δ) and cor by nonparametric bootstrap over histories (200 resamples).
+- (B) Probe-lag class: base fixed or Poisson, one probe at u ∈ {0.05, 0.2, 0.5, 1.0, 1.5, 2.5} after each
+  occurrence at a regular signal; 1,000 histories each; bootstrap intervals as in (A).
+- (C) Reference designs over event-locked probes, u ∈ (0, 30] ∪ {∞}, grid of 6,001 points: D and Ds by the
+  multiplicative algorithm followed by local polishing of the support, certified by the equivalence theorem
+  (max sensitivity ≤ bound × (1 + 1e−3)); c(α) and c(log δ) by Elfving's linear programme.
+- (D) Laplace reliability of individual α with between-person spread, 400 persons per budget, budgets of
+  100, 400 and 1,600 signals; budget for predicted Spearman 0.70 by log-linear interpolation (reported as
+  "> 1,600" if not reached).
+
+## 3. Claims evaluated, and what counts as holding in a cell
+| ID | Claim (from the pilot cell) | Holds in a cell if | Fails if | Otherwise |
+|---|---|---|---|---|
+| G1 | closed-form block quantities equal the exact (α, log δ) block | max relative difference ≤ 1e−8 | — | — |
+| G2a | random beats fixed on SE(α) at matched signals | bootstrap 95% interval of SE_fixed − SE_random > 0 | interval < 0 | inconclusive |
+| G2b | eventcont beats fixed on SE(α) | same, SE_fixed − SE_eventcont | | |
+| G2c | twolag beats fixed on SE(α) | same, SE_fixed − SE_twolag | | |
+| G3 | D- and Ds-optimal interior support ≈ 1/δ | u*·δ ∈ [0.8, 1.25] | outside | — |
+| G4 | c(α)-optimal design is singular, on {0⁺, no occurrence} only | c-variance of that two-point design equals the Elfving optimum within 1e−3 | larger | — |
+| G5 | the single-occurrence reference is not an upper bound | some scheme has D-efficiency > 1 | none | — |
+| G6a | on a Poisson base, the shortest probe lag is best for α | SE(α) at u = 0.05 is the smallest of the six lags, with bootstrap interval of the difference to the next best > 0 | another lag smaller with interval excluding 0 | inconclusive |
+| G6b | on a fixed grid, a probe at an integer multiple of Δt is penalised | SE(α) at u = 1.0 exceeds SE at both 0.5 and 1.5, intervals of both differences > 0 | below either with interval excluding 0 | inconclusive |
+| G7 | Poisson + probe at 0.05 is the best of all evaluated schedules for α | its SE(α) is the smallest of the 5 schemes and 12 probe-lag schedules, interval of difference to the runner-up > 0 | another schedule smaller with interval excluding 0 | inconclusive |
+| G8 | budget ordering for Spearman 0.70: random+probe < random ≤ eventcont < twolag < jitter ≤ fixed | descriptive only: the full ordering and the budgets are reported per cell; no hold/fail decision | | |
+
+Reporting: for each claim, the number of cells that hold / fail / are inconclusive, and a table of failing
+cells. A claim is described in the paper as general over the grid only if it holds in all 81 cells; otherwise
+the text states the subregion (by factor levels) where it holds.
+
+## 4. Seeds and code
+Master seed 20261213, one stream per cell via SeedSequence([20261213, cell_index]); script
+`analitico/c13g_grid.py`, aggregation `analitico/c13g_summary.py`. The Study 1 calibration offset (≈ 0.05)
+applies to the pilot cell only and is not transported to other cells.
