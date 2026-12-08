@@ -287,3 +287,21 @@ Chain 1 If this warning occurs sporadically, such as for highly constrained vari
 Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 Chain 1 
 [22:48:14] eventcont rep 21 done in 338 s (converged: FALSE)
+Warning: 5 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[22:53:16] fixed rep 22 done in 302 s (converged: FALSE)
+[22:56:29] random rep 22 done in 193 s (converged: TRUE)
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[23:03:56] twolag rep 22 done in 448 s (converged: FALSE)
+Warning: 10 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[23:09:27] eventcont rep 22 done in 330 s (converged: FALSE)
+Warning: 9 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[23:14:44] fixed rep 23 done in 317 s (converged: FALSE)
+[23:19:28] random rep 23 done in 284 s (converged: TRUE)
