@@ -326,3 +326,7 @@ Warning: 27 of 8000 (0.0%) transitions ended with a divergence.
 See https://mc-stan.org/misc/warnings for details.
 
 [23:23:20] fixed rep 74 done in 301 s (converged: FALSE)
+[23:27:43] random rep 74 done in 263 s (converged: TRUE)
+[23:32:10] twolag rep 74 done in 267 s (converged: FALSE)
+[23:35:07] eventcont rep 74 done in 177 s (converged: TRUE)
+[run_shard 2026-12-08T23:37:10Z] label=e2s3 mode=study2 reps=51..75 total_files=100 branch=study2-shard-e2s3 frozen=eb531276eeb9d6698a0ecd4c62b807f7529b7a49
