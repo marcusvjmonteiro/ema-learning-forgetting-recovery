@@ -59,3 +59,26 @@ the text states the subregion (by factor levels) where it holds.
 Master seed 20261213, one stream per cell via SeedSequence([20261213, cell_index]); script
 `analitico/c13g_grid.py`, aggregation `analitico/c13g_summary.py`. The Study 1 calibration offset (≈ 0.05)
 applies to the pilot cell only and is not transported to other cells.
+
+## 5. Deviations and post hoc additions (dated 2026-12-08, after computing; the sections above are unchanged)
+
+**D1. Design computation: far lags pooled into "no occurrence" (computational fix, not a change of criteria).**
+In the first run, G3 failed in all 27 cells with δΔt = 1 because the D/Ds designs did not pass certification
+(max sensitivity ≈ 1e15 against bound 3, so T8 was not met). The cause is numerical. At δΔt = 1, a probe at lag
+u with δu ≥ 9.2 sees e^{−δu} < 1e−4, so it is indistinguishable from u = ∞. The multiplicative algorithm spread
+the "no occurrence" mass thinly over hundreds of such grid points, and the support threshold of 1e−4 then
+dropped all of it. `designs()` now adds the weight of every grid point with δu ≥ 9.2 to u = ∞, and defines the
+interior support as 0.05 < u with δu < 9.2. All 81 cells were recomputed with `python3 -I analitico/c13g_grid.py
+redo_designs`, keeping the seeds. Blocks A, B and D do not use this function and were not rerun. After the fix
+every design is certified, and G3 holds in 81/81 cells. The first-run outputs were overwritten; this note is
+their record.
+
+**D2. Post hoc descriptors (not in §3; reported as post hoc in the paper).** After seeing which cells fail
+G2b, G2c and G7, the following were added to describe the failure region. None of them changes a verdict.
+- `analitico/c13g_ceiling.py`: mean p and mean p(1−p) under the fixed scheme per cell, and the index
+  load = α·κ/(δΔt).
+- The W/CV decomposition of eventcont relative to fixed (Proposition 2) in holding and failing cells.
+- `analitico/fig_c13g.py` → `out/fig_c13g_carga.png`.
+
+The §3 rule says that a claim that does not hold everywhere is stated by factor levels. The paper does this,
+and gives the load index only as a post hoc summary of those factor-level statements.
