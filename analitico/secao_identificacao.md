@@ -186,7 +186,7 @@ These are the conclusions the paper can state without qualification, within the 
 - At δΔt = 1, all four hold or are inconclusive in all 27 cells, with no failures.
 - At δΔt = 0.5, failures occur only where κα ≥ 1 (κ = 0.7 with α = 1.5, or κ = 1 with α ≥ 1). G2b fails in
   1 of the 27 cells, G2c and G7 in 4.
-- At δΔt = 0.25, they fail broadly. G2b fails in 7 of 27 cells, G2c in 12 and G7 in 12; G6b in 1. All failures
+- At δΔt = 0.25, they fail broadly. G2b fails in 7 of 27 cells, G2c in 12 and G7 in 12; G6b in 1. Failures
   occur only where κα ≥ 0.6, that is, at κ ≥ 0.4 with α = 1.5, or κ ≥ 0.7 with α ≥ 1.
 
 As a post hoc summary of these statements (specification D2), all 41 strict failures of G2b, G2c, G6b and G7
