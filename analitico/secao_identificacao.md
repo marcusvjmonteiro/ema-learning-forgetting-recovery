@@ -1,4 +1,4 @@
-# Draft section: Model, identification and design (Block C: C13–C16)
+# Draft section: Model, identification and design (Block C: C13–C16, C13g)
 
 Status: draft 2026-12-08, written while the Study 2 shards run and before any Study 2 output is read. Every
 number comes from `analitico/out/` and the scripts named beside it. Sections labelled *exploratory* are not part
@@ -109,7 +109,7 @@ The useful benchmark is therefore the best member of a class of schedules a rese
 | fixed grid: SE(α) | 1.05 | 0.48 | 0.51 | 0.56 | 0.78 | 0.61 | 0.82 | 0.64 | 0.84 |
 | Poisson: SE(α) | 0.53 | 0.37 | 0.39 | 0.41 | 0.44 | 0.46 | 0.47 | 0.47 | 0.48 |
 
-Three design rules follow, all at this cell:
+Three design rules follow at this cell. §6 states where on a wider grid each one holds:
 1. Probe as close to the consequence as the protocol allows. On the Poisson base, SE(α) rises steadily with u up to 3Δt and then levels off.
 2. On a fixed grid, never place the probe at a multiple of Δt. At u = 1, 2, 3 the probe collides with the lattice of lags (and, at u = Δt, with the next regular signal), and SE(α) goes back to 0.78 to 0.84.
 3. Combine the two levers. Poisson signalling plus a probe at 0.05Δt gives SE(α) = 0.37, against 0.51 for Study 2's eventcont and 0.53 for random.
@@ -145,13 +145,125 @@ Applying the Study 1 offset gives roughly 0.32, 0.44, 0.40 and 0.45. On this bas
 
 This prediction is exploratory. It is dated by the commit that adds this file, it does not alter the registered hypotheses, and it will be reported whether or not the results agree.
 
-## 6. Limits of the analytic argument
+## 6. Region of validity (C13g, *exploratory*)
 
-- All quantities are asymptotic and per person. They are evaluated at one cell: β = −0.5, α = 1, δΔt = 0.5, κ = 0.7, no saturation, no misclassification, no missing data.
-- The Laplace prediction treats the population distribution as known. It ignores non-convergence and the non-normality of the posterior at T = 100.
-- The efficiencies compare information per signal, not participant burden. An event-contingent probe may cost more, or be less feasible, than a scheduled one.
-- Nothing here is a finite-sample result. Study 2 is the test of whether the ordering predicted by the information survives Bayesian estimation under M3.
+Sections 3–5 describe one cell. To find out which conclusions transport, they were recomputed on a grid of 81
+cells: δΔt ∈ {0.25, 0.5, 1}, κ ∈ {0.4, 0.7, 1}, β ∈ {−1.5, −0.5, 0.5} and α ∈ {0.5, 1, 1.5}. The pilot cell is
+one of them. The claims, and the criteria for holding, failing and being inconclusive in a cell, were fixed and
+committed before computing (`C13g_especificacao_grade.md`, commit dd73abe). Scheme comparisons use 1,000
+histories per scheme at matched signals and a bootstrap of 200 for the intervals.
 
-Figure: `out/fig_identificacao.png`.
-- Panel (a): predicted Spearman against signals per person.
-- Panel (b): the schemes on the plane of the two levers (W, CV), with iso-SE(α) curves from Proposition 2.
+One computational deviation was made after the first run, and it is recorded in the specification (D1, dated).
+Probe lags so far out that e^{−δu} < 10⁻⁴ are now pooled with "no occurrence". This changed no criterion. The
+pre-specified rule is that a claim is called general only if it holds in all 81 cells; otherwise it is stated
+by factor levels.
+
+| Claim | Hold | Fail | Inconclusive |
+|---|---|---|---|
+| G1 closed forms of Prop. 2 equal the exact block | 81 | 0 | 0 |
+| G2a random beats fixed on SE(α) | 81 | 0 | 0 |
+| G2b eventcont beats fixed | 72 | 8 | 1 |
+| G2c twolag beats fixed | 65 | 16 | 0 |
+| G3 D- and Ds-optimal interior lag within [0.8, 1.25]/δ | 81 | 0 | 0 |
+| G4 c(α) optimum singular on {0⁺, no occurrence} | 81 | 0 | 0 |
+| G5 some scheme exceeds the single-occurrence reference (D-eff > 1) | 69 | 12 | 0 |
+| G6a on a Poisson base, the shortest probe lag is best | 66 | 0 | 15 |
+| G6b on a fixed grid, a probe at u = Δt is penalised | 78 | 1 | 2 |
+| G7 Poisson + probe at 0.05Δt is the best schedule for α | 58 | 16 | 7 |
+
+Every claim holds at the pilot cell (`out/c13g_claims.csv`, `out/c13g_cells.csv`).
+
+**General over the grid.** Four results hold in all 81 cells:
+- The identification calculus of Proposition 2 (G1).
+- Poisson signalling beats a fixed grid for α (G2a).
+- The D/Ds interior support at ≈ 1/δ (G3). This holds even in cells where p is far from 0.5, so the
+  Box–Lucas value is not an artefact of the pilot cell's moderate p.
+- The singularity of the c(α) optimum (G4).
+
+These are the conclusions the paper can state without qualification, within the grid.
+
+**Conditional: the probe rules (G2b, G2c, G6, G7).** Stated by factor levels:
+- At δΔt = 1, all four hold or are inconclusive in all 27 cells, with no failures.
+- At δΔt = 0.5, failures occur only where κα ≥ 1 (κ = 0.7 with α = 1.5, or κ = 1 with α ≥ 1). G2b fails in
+  1 of the 27 cells, G2c and G7 in 4.
+- At δΔt = 0.25, they fail broadly. G2b fails in 7 of 27 cells, G2c in 12 and G7 in 12; G6b in 1. All failures
+  occur only where κα ≥ 0.6, that is, at κ ≥ 0.4 with α = 1.5, or κ ≥ 0.7 with α ≥ 1.
+
+As a post hoc summary of these statements (specification D2), all 41 strict failures of G2b, G2c, G6b and G7
+occur where load = ακ/(δΔt) ≥ 2. In the 54 cells with load < 2, none of these four claims fails.
+
+The converse does not hold. Of the 27 cells with load ≥ 2, G2b still holds in 18, G2c in 11 and G7 in 8. Load
+< 2 is therefore a sufficient region on this grid, not a boundary. The pilot cell has load 1.4. Figure
+`out/fig_c13g_carga.png` plots, per cell, the ratios of SE(α) at ≈100 signals against load.
+
+**Mechanism: a Bernoulli ceiling that removes exposure.** With slow forgetting and a large α, memory
+accumulates across occurrences. At a signal shortly after an event, p approaches 1 and p(1−p) approaches 0, so
+a probe placed there carries almost no information. This is exactly where event-contingent probes put their
+mass.
+
+Proposition 2 separates the two levers. In every cell where G2b fails:
+- eventcont has *less* exposure than fixed: W ratio from 0.20 to 0.79, median 0.42;
+- it still has *more* lag dispersion: CV ratio from 1.06 to 2.10.
+
+In the holding cells, the median W ratio is 3.8. The failure is a collapse of W, not of CV. One example is the
+cell (β = 0.5, α = 1.5, δΔt = 0.25, κ = 0.7): mean p is 0.96 under fixed and 0.99 under eventcont, and W is 8.8
+against 1.8.
+
+The diagnosis is not a classifier. Some holding cells also have a W ratio below 1, down to 0.13, because
+dispersion compensates there. Neither mean p under fixed nor load alone separates holding from failing cells
+exactly.
+
+**G5 fails in two distinct regimes.**
+- The first is low load: 9 cells with load ≤ 0.7, all with β ≤ −0.5 and mostly δΔt = 1. Our interpretation,
+  which we did not test, is this: with fast forgetting and few occurrences, memories rarely overlap. Schemes
+  then gain little from seeing several lags at once, and the single-occurrence reference becomes a near bound.
+  The best D-efficiencies there are 0.52 to 0.98.
+- The second is the ceiling region: 3 cells with load ≥ 4.2, with best D-efficiencies of 0.45 to 0.79.
+
+So "the classical reference is not an upper bound" is a property of intermediate memory load. It is not a
+property of the M3 in general.
+
+**Budgets (G8, descriptive; Laplace approximation (b)).** The Study 1 calibration offset (≈ 0.05) is not
+transported to other cells, so these budgets are optimistic by an unknown amount away from the pilot cell.
+
+Among the 54 cells with load < 2:
+- Poisson + probe at 0.05Δt reaches predicted Spearman 0.70 within 1,600 signals in all 54, median ≈ 290.
+- Random reaches it in 46, eventcont in 47 and fixed in 13.
+- In the 21 cells of the whole grid where both reach it, fixed needs 3.8 times the signals of Poisson + probe
+  (range 1.2 to 11.5).
+
+In 4 cells (load 3.0 to 6.0) no schedule reaches 0.70 within 1,600 signals. The full ordering of schemes varies
+across cells: 22 distinct orderings in 81 cells. The paper reports it per cell rather than as a single ranking.
+
+**Design rules, restated conditionally.**
+1. Prefer Poisson to a fixed grid. This holds over the whole grid.
+2. Where the target behaviour is not near ceiling after consequences, add a probe as close to the consequence
+   as the protocol allows, and on a fixed grid keep it off multiples of Δt. A practical check is load ακ/δΔt
+   below about 2, or a pilot showing post-consequence choice rates well below 1. Where it is near ceiling, a
+   post-event probe buys little. Signals should then be spread in time (Poisson) rather than locked to events.
+3. Rule 2 depends on α, κ and δ, which are unknown before the study. A design choice therefore requires a prior
+   range for them, from earlier data or a pilot. The rule cannot be applied unconditionally.
+
+**Study 2.** The Study 2 cell is the pilot cell, which lies inside the region where every claim holds. Its
+registered hypotheses are therefore not affected by C13g. C13g limits how far the Study 2 result can be
+generalised. It does not change what Study 2 tests.
+
+## 7. Limits of the analytic argument
+
+- All quantities are asymptotic and per person. They are evaluated on a grid of 81 cells, with no saturation,
+  no misclassification and no missing data. The grid is a factorial over four parameters. It is not a sample
+  from any population of studies, so counts of cells are descriptive.
+- The Laplace prediction treats the population distribution as known. It ignores non-convergence and the
+  non-normality of the posterior at T = 100. It was calibrated only at the pilot cell.
+- The load index and the ceiling decomposition were found after the grid results were seen. They describe the
+  grid; they were not tested on it.
+- The efficiencies compare information per signal, not participant burden. An event-contingent probe may cost
+  more, or be less feasible, than a scheduled one.
+- Nothing here is a finite-sample result. Study 2 is the test of whether the ordering predicted by the
+  information survives Bayesian estimation under M3, at one cell.
+
+Figures:
+- `out/fig_identificacao.png`.
+  - Panel (a): predicted Spearman against signals per person.
+  - Panel (b): the schemes on the plane of the two levers (W, CV), with iso-SE(α) curves from Proposition 2.
+- `out/fig_c13g_carga.png`: SE(α) ratios over the 81 cells against the post hoc load index.
