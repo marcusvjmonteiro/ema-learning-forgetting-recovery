@@ -44,7 +44,7 @@ Summed over signals, the (α, log δ) block of the information is
 
   B = Σ w · [[1, −αδ ū], [−αδ ū, (αδ)² ū²]], so that det B = (αδ)² W² Var_w(ū), with W = Σ w.
 
-B is therefore non-singular, and (α, δ) locally identified (Rothenberg, 1971, doi:10.2307/1913267 [check]), if and only if the effective lag is not constant over the informative signals.
+Assume α ≠ 0, δ > 0 and W > 0 (at least one signal with s0 > 0 and 0 < p < 1). With β known, B is non-singular if and only if Var_w(ū) > 0, that is, if the effective lag is not constant over the informative signals; (α, δ) is then locally identified at a regular point (Rothenberg, 1971, doi:10.2307/1913267 [check]). With β estimated, Var_w(ū) > 0 remains necessary but is not sufficient: local identification requires the full 3×3 information to be non-singular, which fails, for instance, if s0 is constant over the informative signals. The full matrix is non-singular for every scheme at the pilot cell (C16, T6) and in all 81 cells of §6 (`out/c13g_fullrank.csv`).
 
 With β known, the asymptotic quantities have closed forms. Let m = E_w(ū) and CV = SD_w(ū)/m. Then:
 
