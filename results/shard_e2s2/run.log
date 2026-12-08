@@ -123,3 +123,9 @@ Chain 3 but if this warning occurs often then your model may be either severely 
 Chain 3 
 [20:45:33] eventcont rep 35 done in 477 s (converged: FALSE)
 [20:54:14] fixed rep 36 done in 520 s (converged: FALSE)
+[21:01:41] random rep 36 done in 447 s (converged: TRUE)
+Warning: 4 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[21:15:57] twolag rep 36 done in 856 s (converged: FALSE)
+[21:22:50] eventcont rep 36 done in 413 s (converged: FALSE)
