@@ -36,3 +36,9 @@ See https://mc-stan.org/misc/warnings for details.
 
 [16:45:17] eventcont rep 28 done in 490 s (converged: FALSE)
 [16:53:10] fixed rep 29 done in 473 s (converged: FALSE)
+[16:58:33] random rep 29 done in 323 s (converged: TRUE)
+Warning: 17 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[17:11:20] twolag rep 29 done in 766 s (converged: FALSE)
+[17:19:53] eventcont rep 29 done in 514 s (converged: FALSE)
