@@ -13,3 +13,24 @@ Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
 See https://mc-stan.org/misc/warnings for details.
 
 [15:21:38] fixed rep 52 done in 360 s (converged: FALSE)
+[15:25:41] random rep 52 done in 243 s (converged: TRUE)
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/RtmpV9tTir/model-288a14e66b19.stan', line 22, column 4 to column 62) (in '/tmp/RtmpV9tTir/model-288a14e66b19.stan', line 100, column 4 to line 101, column 51)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/RtmpV9tTir/model-288a14e66b19.stan', line 22, column 4 to column 62) (in '/tmp/RtmpV9tTir/model-288a14e66b19.stan', line 100, column 4 to line 101, column 51)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Warning: 11 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[15:32:30] twolag rep 52 done in 409 s (converged: FALSE)
+Warning: 2 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[15:39:25] eventcont rep 52 done in 415 s (converged: FALSE)
+[15:45:23] fixed rep 53 done in 359 s (converged: TRUE)
+[15:49:12] random rep 53 done in 229 s (converged: FALSE)
