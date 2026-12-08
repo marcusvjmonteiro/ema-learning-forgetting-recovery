@@ -1,1 +1,15 @@
 [run_shard 2026-12-08T14:54:06Z] label=e2s3 mode=study2 reps=51..75 total_files=100 branch=study2-shard-e2s3 frozen=eb531276eeb9d6698a0ecd4c62b807f7529b7a49
+remote: 
+remote: Create a pull request for 'study2-shard-e2s3' on GitHub by visiting:        
+remote:      https://github.com/marcusvjmonteiro/ema-learning-forgetting-recovery/pull/new/study2-shard-e2s3        
+remote: 
+[run_shard 2026-12-08T14:54:08Z] attempt 1 (done 0/100)
+[run_study2] mode=study2 reps 51..75 fit: chains=4 iter_warmup=1000 iter_sampling=2000 adapt_delta=0.95 -> results/study2
+[14:57:48] fixed rep 51 done in 220 s (converged: TRUE)
+[15:02:56] random rep 51 done in 307 s (converged: FALSE)
+[15:09:01] twolag rep 51 done in 366 s (converged: TRUE)
+[15:15:38] eventcont rep 51 done in 397 s (converged: TRUE)
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[15:21:38] fixed rep 52 done in 360 s (converged: FALSE)
