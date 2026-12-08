@@ -12,4 +12,4 @@ Registration: OSF DOI [10.17605/OSF.IO/SMZTQ](https://doi.org/10.17605/OSF.IO/SM
 
 Amendments 1 to 3 were first committed under `docs/` (Amendment 3 at commit `51e52a8`) and moved to this folder without changes to their text; `git log --follow` shows their full history. An amendment is in force from the date of its commit, and is deposited on OSF as a file of the registration's project.
 
-Study 2 (separate OSF registration, linked to this one): protocol in `estudo2/preregistro_estudo2.md`, expected-information computation in `estudo2/fisher_info_schemes.py`.
+Study 2 (added to this registration as RQ4 by Amendment 4): protocol in `estudo2/preregistro_estudo2.md`, expected-information computation in `estudo2/fisher_info_schemes.py`.
