@@ -6,7 +6,7 @@ Read first: README.md, docs/pre_registro_osf_p2.md (the registered plan, section
 ## Context
 Pre-registered simulation study (OSF DOI 10.17605/OSF.IO/SMZTQ) on recovery of memory decay (delta) and consequence jump (alpha) of a hierarchical logistic model (M3). The code was tested on Windows only. A benchmark on the author's machine (N=100, T=100, 4 chains, 1000+1000 iterations, adapt_delta 0.95) gave: M3 ~12 min per fit in arm 1 (paired) and ~23 min in arm 2 (jitter/twolag/fixed); C1 (simple logit) ~3.5 min; projected pilot ~197 h single process. M3 in arm 2 failed the registered convergence rule in 3 of 3 fits (min bulk ESS 70-180, R-hat up to 1.05); the suspects are tau_logdelta and rho.
 
-Amendment 1 (docs/emenda_01_2026-12-05.md) is in force: criterion 3 uses the location parameters; the strict all-parameter rule is reported as secondary. Report per-parameter ESS under both.
+Amendment 1 (OSF/emenda_01_2026-12-05.md) is in force: criterion 3 uses the location parameters; the strict all-parameter rule is reported as secondary. Report per-parameter ESS under both.
 
 ## Hard rules
 1. The pre-registered content is fixed: thresholds (CRIT in R/pilot_config.R), the convergence rule (R-hat <= 1.01, bulk and tail ESS >= 400, divergences <= 0.5%), priors, the data-generating values in PILOT, R = 200, N = 100, T = 100. Do NOT change any of them. If you think one should change, write the argument in the report and stop; the author decides.
