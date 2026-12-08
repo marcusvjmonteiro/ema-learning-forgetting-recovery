@@ -176,3 +176,28 @@ Chain 4 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probabilit
 Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 Chain 4 
+Warning: 9 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[19:53:49] twolag rep 90 done in 340 s (converged: FALSE)
+Warning: 5 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[19:59:04] eventcont rep 90 done in 316 s (converged: TRUE)
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/RtmpteRtJF/model-2887383589c8.stan', line 22, column 4 to column 62) (in '/tmp/RtmpteRtJF/model-2887383589c8.stan', line 100, column 4 to line 101, column 51)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+[20:09:01] fixed rep 91 done in 597 s (converged: FALSE)
+[20:11:57] random rep 91 done in 175 s (converged: TRUE)
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/RtmpteRtJF/model-2887383589c8.stan', line 22, column 4 to column 62) (in '/tmp/RtmpteRtJF/model-2887383589c8.stan', line 100, column 4 to line 101, column 51)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Warning: 17 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[20:17:19] twolag rep 91 done in 322 s (converged: FALSE)
+[20:22:19] eventcont rep 91 done in 300 s (converged: FALSE)
