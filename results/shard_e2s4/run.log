@@ -1,1 +1,26 @@
 [run_shard 2026-12-08T14:52:28Z] label=e2s4 mode=study2 reps=76..100 total_files=100 branch=study2-shard-e2s4 frozen=eb531276eeb9d6698a0ecd4c62b807f7529b7a49
+remote: 
+remote: Create a pull request for 'study2-shard-e2s4' on GitHub by visiting:        
+remote:      https://github.com/marcusvjmonteiro/ema-learning-forgetting-recovery/pull/new/study2-shard-e2s4        
+remote: 
+[run_shard 2026-12-08T14:52:30Z] attempt 1 (done 0/100)
+[run_study2] mode=study2 reps 76..100 fit: chains=4 iter_warmup=1000 iter_sampling=2000 adapt_delta=0.95 -> results/study2
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[15:01:03] fixed rep 76 done in 512 s (converged: FALSE)
+[15:04:16] random rep 76 done in 193 s (converged: TRUE)
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/RtmpteRtJF/model-2887383589c8.stan', line 22, column 4 to column 62) (in '/tmp/RtmpteRtJF/model-2887383589c8.stan', line 100, column 4 to line 101, column 51)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Warning: 29 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[15:10:04] twolag rep 76 done in 347 s (converged: FALSE)
+[15:14:40] eventcont rep 76 done in 276 s (converged: TRUE)
+Warning: 3 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[15:18:55] fixed rep 77 done in 256 s (converged: FALSE)
