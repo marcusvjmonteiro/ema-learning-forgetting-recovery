@@ -1,0 +1,32 @@
+check,scheme,value,tolerance,result,note
+T1,fixed,3.968e-11,<=1e-6 rel,PASS,
+T2,fixed,4.441e-16,<=1e-10 abs,PASS,
+T3,fixed,1.946e-09,<=1e-5 rel,PASS,
+T4,fixed,2.225e-07,<=1e-3 rel,PASS,
+T1,jitter,4.648e-11,<=1e-6 rel,PASS,
+T2,jitter,4.441e-16,<=1e-10 abs,PASS,
+T3,jitter,1.879e-09,<=1e-5 rel,PASS,
+T4,jitter,1.976e-07,<=1e-3 rel,PASS,
+T1,random,6.329e-11,<=1e-6 rel,PASS,
+T2,random,1.776e-15,<=1e-10 abs,PASS,
+T3,random,1.272e-09,<=1e-5 rel,PASS,
+T4,random,1.157e-07,<=1e-3 rel,PASS,
+T1,twolag,7.348e-11,<=1e-6 rel,PASS,
+T2,twolag,1.332e-15,<=1e-10 abs,PASS,
+T3,twolag,1.901e-09,<=1e-5 rel,PASS,
+T4,twolag,6.755e-08,<=1e-3 rel,PASS,
+T1,eventcont,8.637e-11,<=1e-6 rel,PASS,
+T2,eventcont,1.332e-15,<=1e-10 abs,PASS,
+T3,eventcont,1.692e-09,<=1e-5 rel,PASS,
+T4,eventcont,5.564e-08,<=1e-3 rel,PASS,
+T5,fixed,9.556e-01,|z|<=3.5,PASS,z=0.96 0.48 -0.17 0.48 -0.20 -0.10
+T6,fixed,1.843e-03,rel<=0.05; |dcor|<=0.03,PASS,se_a=1.049 (ref 1.047) se_ld=1.031 (ref 1.031) cor=0.874 (ref 0.873)
+T5,jitter,1.077e+00,|z|<=3.5,PASS,z=0.00 -0.67 0.29 -1.08 0.83 -0.61
+T6,jitter,2.308e-03,rel<=0.05; |dcor|<=0.03,PASS,se_a=0.917 (ref 0.915) se_ld=0.933 (ref 0.931) cor=0.850 (ref 0.850)
+T5,random,1.381e+00,|z|<=3.5,PASS,z=1.24 1.37 -1.38 0.27 -0.75 0.72
+T6,random,4.761e-03,rel<=0.05; |dcor|<=0.03,PASS,se_a=0.528 (ref 0.531) se_ld=0.622 (ref 0.623) cor=0.743 (ref 0.744)
+T5,twolag,6.308e-01,|z|<=3.5,PASS,z=-0.41 0.13 -0.13 0.43 -0.54 0.63
+T6,twolag,3.682e-03,rel<=0.05; |dcor|<=0.03,PASS,se_a=0.639 (ref 0.641) se_ld=0.613 (ref 0.615) cor=0.884 (ref 0.885)
+T5,eventcont,1.476e+00,|z|<=3.5,PASS,z=-1.22 -1.19 1.21 -1.48 1.35 -1.15
+T6,eventcont,2.100e-03,rel<=0.05; |dcor|<=0.03,PASS,se_a=0.512 (ref 0.513) se_ld=0.503 (ref 0.503) cor=0.829 (ref 0.832)
+T7,single-lag,2.627e-15,<=1e-12,PASS,
