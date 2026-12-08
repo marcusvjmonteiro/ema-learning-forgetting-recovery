@@ -1,0 +1,6 @@
+scheme,T_reg,signals,se_alpha,se_logdelta,cor_alpha_logdelta
+fixed,100,100.0,1.047,1.031,0.873
+jitter,100,100.0,0.915,0.931,0.850
+random,100,100.0,0.531,0.623,0.744
+twolag,61,101.3,0.641,0.615,0.885
+eventcont,61,101.1,0.513,0.503,0.832
