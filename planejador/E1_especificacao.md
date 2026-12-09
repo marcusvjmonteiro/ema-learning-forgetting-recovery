@@ -389,5 +389,25 @@ is printed. Layer 3 uses the same matching, as Study 2 did.
 error of C13g, so the gate is stricter than intended (conservative). Reported as is; a secondary line combining
 both variances (C13g stores `boot_se_alpha` per scheme) may be added to the validation report, not to the gate.
 
+**R9 (2026-12-09, after the analysis of Study 2; not a change of the frozen code). Study 2 integrated in layer 2b.**
+Prediction of `prompts_needed()` at the Study 2 truth (beta -0.5, alpha 1, delta 0.5, kappa 0.7, tau 0.2/0.25/0.5,
+rho 0; 2000 simulated persons, seed 20261209) against the observed Spearman of alpha (all fits, non-converged
+counted as 0, as registered): fixed 0.376 vs 0.308, random 0.487 vs 0.453, twolag 0.445 vs 0.352, eventcont 0.499
+vs 0.442. Gaps 0.068, 0.034, 0.093, 0.057; with Study 1 arm 2 (0.41 vs 0.355, earlier code, not recomputed) the mean
+is 0.061 (range 0.034-0.093). Among converged fits the gaps are 0.018, 0.029, 0.016, 0.044 (mean 0.027). The
+prediction ranks eventcont above random; the observation ranks random above eventcont (difference -0.012, interval
+-0.046 to 0.022, inconclusive). Decisions: (a) the layer 2b note states the offset with its range and says that it
+is not known for other numbers of people or prompts; (b) **no correction factor is applied**: five points in one
+cell calibrate the level, not the slope in T and N, and a constant offset would hide that; (c) the planner makes no
+default recommendation in its output; the findings of the validation cell are stated in the vignette and in
+`inst/validation/study2_reference.csv`, with the message that no scheme reached Spearman 0.70 (highest observed
+0.46); (d) the layer 2b prediction ignores non-convergence, which is why it is closer to the converged-fit
+numbers; the planner does not predict failure rates, and the rates observed in the cell (location rule 0.86, 0.99,
+0.82, 0.97; strict rule 0.12, 0.44, 0.10, 0.23) are reported in the reference table only. Exploratory diagnosis of
+the strict rule (no new fits, `orc/diag_23b.py`): the failures are concentrated in rho, the between-person
+correlation of alpha and log delta, which is the worst parameter by R-hat in 46 to 69 of the 100 fits per scheme
+and by bulk ESS in 46 to 79; the median maximum R-hat is 1.009 to 1.019 (twolag 99th percentile 1.146); mean
+divergences per fit 2.0 (random), 5.3 (eventcont), 14.2 (fixed), 19.8 (twolag).
+
 Independence note: the auditor also wrote the corrections; a short check of B1–B3 in a new session is required
 before release.
