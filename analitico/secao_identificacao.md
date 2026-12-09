@@ -2,7 +2,7 @@
 
 Status: draft 2026-12-08, written while the Study 2 shards run and before any Study 2 output is read. Every
 number comes from `analitico/out/` and the scripts named beside it. Sections labelled *exploratory* are not part
-of registration SMZTQ. DOIs marked [check] are still to be confirmed before submission.
+of registration SMZTQ. Revised 2026-12-08 after an independent audit (`claude/p2-auditoria-bloco-c.md`).
 
 ## 1. Information calculus (verified: C16)
 
@@ -46,7 +46,7 @@ Summed over signals, the (α, log δ) block of the information is
 
   B = Σ w · [[1, −αδ ū], [−αδ ū, (αδ)² ū²]], so that det B = (αδ)² W² Var_w(ū), with W = Σ w.
 
-Assume α ≠ 0, δ > 0 and W > 0 (at least one signal with s0 > 0 and 0 < p < 1). With β known, B is non-singular if and only if Var_w(ū) > 0, that is, if the effective lag is not constant over the informative signals; (α, δ) is then locally identified at a regular point (Rothenberg, 1971, doi:10.2307/1913267 [check]). With β estimated, Var_w(ū) > 0 remains necessary but is not sufficient: local identification requires the full 3×3 information to be non-singular, which fails, for instance, if s0 is constant over the informative signals. The full matrix is non-singular for every scheme at the pilot cell (C16, T6) and in all 81 cells of §6 (`out/c13g_fullrank.csv`).
+Assume α ≠ 0, δ > 0 and W > 0 (at least one signal with s0 > 0 and 0 < p < 1). With β known, B is non-singular if and only if Var_w(ū) > 0, that is, if the effective lag is not constant over the informative signals; (α, δ) is then locally identified at a regular point (Rothenberg, 1971, doi:10.2307/1913267). With β estimated, Var_w(ū) > 0 remains necessary but is not sufficient: local identification requires the full 3×3 information to be non-singular, which fails, for instance, if s0 is constant over the informative signals. The full matrix is non-singular for every scheme at the pilot cell (C16, T6) and in all 81 cells of §6 (`out/c13g_fullrank.csv`).
 
 With β known, the asymptotic quantities have closed forms. Let m = E_w(ū) and CV = SD_w(ū)/m. Then:
 
@@ -78,7 +78,7 @@ Estimating β absorbs part of the ridge: the full 3×3 correlations are 0.74 to 
 
 **Design space.** Approximate designs over *event-locked* probes. Each probe sees exactly one mark-1 occurrence at lag u ∈ (0, 30], or none (u = ∞, which informs β only).
 
-**Optima** (`out/c13_designs.csv`), each certified by the general equivalence theorem (Kiefer & Wolfowitz, 1960, doi:10.4153/CJM-1960-030-4 [check]) on a 30,001-point grid. The c-optima are certified by Elfving's theorem (Elfving, 1952, doi:10.1214/aoms/1177729442 [check]), solved as a linear programme:
+**Optima** (`out/c13_designs.csv`), each certified by the general equivalence theorem (Kiefer & Wolfowitz, 1960, doi:10.4153/CJM-1960-030-4) on a 30,001-point grid. The c-optima are certified by Elfving's theorem (Elfving, 1952, doi:10.1214/aoms/1177729442), solved as a linear programme:
 
 | Criterion | Support (lag u) and weights | Per-probe SE(α) | Per-probe SE(log δ) |
 |---|---|---|---|
@@ -87,8 +87,10 @@ Estimating β absorbs part of the ridge: the full 3×3 correlations are 0.74 to 
 | c(α) | 0⁺ (½) and no occurrence (½); **singular** | 4.13 | not estimable |
 | c(log δ) | 0⁺ (0.19), 1.99 (0.49), ∞ (0.32) | 6.00 | 11.06 |
 
+In `c13_designs.csv` the 'no occurrence' mass of c(α) sits at u ≈ 24.8 (e^{−δu} ≈ 4·10⁻⁶, equivalent to no occurrence); its SE(log δ) is numerically infinite.
+
 How these optima relate to the classical results:
-- The D-optimal interior point is ≈ 1/δ. This is the homoscedastic Box–Lucas value (Box & Lucas, 1959, doi:10.1093/biomet/46.1-2.77 [check]). At this cell p stays near 0.4 to 0.6, so the Bernoulli weights barely move it.
+- The D-optimal interior point is ≈ 1/δ. This is the homoscedastic Box–Lucas value (Box & Lucas, 1959, doi:10.1093/biomet/46.1-2.77). At this cell p stays near 0.4 to 0.6, so the Bernoulli weights barely move it.
 - The c(log δ) interior point is also ≈ 1/δ (1.99Δt). It is *not* the homoscedastic c-optimal 1.28/δ (= 2.56Δt), which confirms the literature correction recorded in the roadmap: the benchmark has to come from the M3's own FIM.
 - The c(α) optimum is singular. Immediately after an occurrence the logit is β + α, whatever δ is. α can therefore be learned from probes at lag 0⁺ plus probes with no occurrence, and δ never enters.
 
@@ -112,7 +114,7 @@ The useful benchmark is therefore the best member of a class of schedules a rese
 | Poisson: SE(α) | 0.53 | 0.37 | 0.39 | 0.41 | 0.44 | 0.46 | 0.47 | 0.47 | 0.48 |
 
 Three design rules follow at this cell. §6 states where on a wider grid each one holds:
-1. Probe as close to the consequence as the protocol allows. On the Poisson base, SE(α) rises steadily with u up to 3Δt and then levels off.
+1. Probe as close to the consequence as the protocol allows. On the Poisson base, SE(α) rises with u up to about 3Δt and then declines slightly.
 2. On a fixed grid, never place the probe at a multiple of Δt. At u = 1, 2, 3 the probe collides with the lattice of lags (and, at u = Δt, with the next regular signal), and SE(α) goes back to 0.78 to 0.84 (pilot cell; §6 tests u = Δt only).
 3. Combine the two levers. Poisson signalling plus a probe at 0.05Δt gives SE(α) = 0.37, against 0.51 for Study 2's eventcont and 0.53 for random.
 
@@ -137,7 +139,7 @@ Extrapolated values: `out/c15_extrapolated.csv`.
 
 **Calibration against a known result.** For Study 1 arm 2 (jitter T = 100, twolag T = 70, fixed T = 100), approximation (b) predicts a mean Spearman of 0.41. The registered value was 0.355 (MCSE 0.010; Amendment 3). The approximation is optimistic by about 0.05, as expected from ignoring the hyperparameter uncertainty and the non-converged fits.
 
-Twolag needs far more signals than its Fisher SE suggests. Its fixed second lag of 2.5Δt is well placed only for persons near the mean δ, and log δ_p varies with SD 0.5.
+Twolag needs far more signals than its Fisher SE suggests. Our interpretation, which we did not test, is that its fixed second lag of 2.5Δt is well placed only for persons near the mean δ, and log δ_p varies with SD 0.5.
 
 **Prediction for Study 2, recorded before its results are read.** At ≈100 signals, approximation (b) predicts mean Spearman of individual α of:
 - 0.37 for fixed;
@@ -201,7 +203,7 @@ occur where load = ακ/(δΔt) ≥ 2. In the 54 cells with load < 2, none of th
 
 The converse does not hold. Of the 27 cells with load ≥ 2, G2b still holds in 18, G2c in 11 and G7 in 8. Load
 < 2 is therefore a sufficient region on this grid, not a boundary. The grid does not locate the threshold: the
-largest load below 2 is 1.5 and cells at exactly 2 already fail, so any cut in (1.5, 2] separates the cells
+largest load below 2 is 1.6 and cells at exactly 2 already fail, so any cut in (1.6, 2] separates the cells
 equally. The index also ignores β, although the ceiling depends on it. The pilot cell has load 1.4. Figure
 `out/fig_c13g_carga.png` plots, per cell, the ratios of SE(α) at ≈100 signals against load.
 
@@ -244,14 +246,15 @@ Among the 54 cells with load < 2:
   (range 1.2 to 11.5).
 
 In 4 cells (load 3.0 to 6.0) no schedule reaches 0.70 within 1,600 signals. The full ordering of schemes varies
-across cells: 22 distinct orderings in 81 cells. The paper reports it per cell rather than as a single ranking.
+across cells: 22 distinct orderings in 81 cells (24 when schemes that do not reach 0.70 within 1,600 signals
+are treated as tied, because the tied count also separates cells by which schemes reach 0.70). The paper reports it per cell rather than as a single ranking.
 
 **Design rules, restated conditionally.**
 1. Prefer Poisson to a fixed grid. This holds over the whole grid.
 2. Where the target behaviour is not near ceiling after consequences, add a probe as close to the consequence
    as the protocol allows, and on a fixed grid keep it off u = Δt (tested over the grid;
    at the pilot cell 2Δt and 3Δt are also penalised). A post hoc summary of this grid suggests
-   load ακ/δΔt below about 2 (not located more precisely than (1.5, 2], and not validated outside the grid). A
+   load ακ/δΔt below about 2 (not located more precisely than (1.6, 2], and not validated outside the grid). A
    pilot showing post-consequence choice rates well below 1 is a plausible proxy that we did not test. Where it is near ceiling, a
    post-event probe buys little. Signals should then be spread in time (Poisson) rather than locked to events.
 3. Rule 2 depends on α, κ and δ, which are unknown before the study. A design choice therefore requires a prior

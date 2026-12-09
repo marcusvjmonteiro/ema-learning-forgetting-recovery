@@ -50,3 +50,8 @@ rules for G2b, G2c, G6b and G7 are copied unchanged from `c13g_summary.py`.
   Inconclusive verdicts are reported but do not refute.
 - For the cells with load ≥ 2 nothing is predicted. They are reported descriptively.
 - The threshold is not adjusted after seeing the result.
+
+## 5. Correction (2026-12-08, made while the computation was running and before any output was read)
+The largest load below 2 on the C13g grid is 1.6 (α = 1, κ = 0.4, δΔt = 0.25), not 1.5, so the interval the
+grid does not resolve is (1.6, 2]. The automatic check `check_section_numbers.py` found the error. Cells 3, 4 and
+5 (loads 1.712, 1.846, 1.765) are in (1.6, 2] as well. The cells, prediction and decision rule are unchanged.

@@ -96,3 +96,11 @@ for k, v in claims.items():
         for x in bad:
             print("  ", x[0], x[1])
 print("G8 orders:", Counter(r["G8_order"] for r in rows).most_common())
+# Added 2026-12-08 after the independent audit (finding M5): the same count with schemes that do not reach 0.70
+# within 1,600 signals treated as tied (the rule above is unchanged).
+tied = Counter()
+for r in rows:
+    reach = sorted((s for s in L if math.isfinite(r[f"n070_{s}"])), key=lambda s: r[f"n070_{s}"])
+    rest = sorted(s for s in L if not math.isfinite(r[f"n070_{s}"]))
+    tied[" < ".join(reach) + (" < {" + ", ".join(rest) + "}" if rest else "")] += 1
+print("G8 distinct orderings:", len(Counter(r["G8_order"] for r in rows)), "| with non-reaching schemes tied:", len(tied))
