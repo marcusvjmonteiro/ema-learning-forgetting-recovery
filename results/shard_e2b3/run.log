@@ -26,3 +26,6 @@ Chain 1
 [18:22:34] random rep 16 done in 828 s (converged: TRUE)
 [18:39:41] fixed rep 17 done in 1027 s (converged: TRUE)
 [18:49:51] random rep 17 done in 610 s (converged: TRUE)
+[19:08:26] fixed rep 18 done in 1115 s (converged: FALSE)
+[19:24:34] random rep 18 done in 967 s (converged: FALSE)
+[run_shard 2026-12-09T19:24:43Z] attempt 1 exit=0 done 12/12
