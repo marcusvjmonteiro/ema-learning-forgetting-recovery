@@ -149,6 +149,8 @@ Applying the Study 1 offset gives roughly 0.32, 0.44, 0.40 and 0.45. On this bas
 
 This prediction is exploratory. It is dated by the commit that adds this file, it does not alter the registered hypotheses, and it will be reported whether or not the results agree.
 
+**Addendum (2026-12-08, after an independent audit; still before any Study 2 output is read).** Three caveats, none of which changes the prediction above. (1) The 0.05 offset comes from a single calibration (Study 1 arm 2: fixed, jitter, twolag) and is applied additively to random and eventcont, which Study 1 did not include. (2) H1 and H2 are decided on the unconditional Spearman, in which a non-converged fit counts as 0, while approximation (b) assumes every fit converges; a difference in convergence between schemes is the most likely way for the prediction to fail. (3) The prediction says nothing about H3. The commit dates are declared by the author; the public timestamp is the creation of the branch `bloco-c-analitico` on GitHub at commit fef4d0a, 2026-12-08T23:28:52Z (GitHub repository activity log), which contains the prediction text unchanged since commit c55ac7f.
+
 ## 6. Region of validity (C13g, *exploratory*)
 
 Sections 3–5 describe one cell. To find out which conclusions transport, they were recomputed on a grid of 81
