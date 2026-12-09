@@ -15,6 +15,8 @@ With θ = (β, α, log δ), the gradient is g = ∂L/∂θ = (1, s0, −αδ·s1
 
 Occurrences are the person's own choices. Under the twolag and eventcont schemes the signal times also depend on earlier responses. The design is therefore sequential, but it depends only on the observed past. The likelihood is then the product of the Bernoulli terms, and the sum of the conditional informations is the compensator of the score.
 
+This rests on two conditions that hold in the generator: marks are observed and κ is not in θ, and the signal times depend only on the observed past and on external randomness. The likelihood of θ is then the product of the Bernoulli terms, the score is a martingale, and Σ p(1−p)g gᵀ is its predictable quadratic variation, whose expectation is the Fisher information. Comparing schemes by the inverse of the expected information is asymptotic. At the pilot cell, the average of the per-history inverses orders the schemes the same way, with SE(α) larger by 1% to 4% (`out/c13_jensen.csv`). The Laplace approximation of §5 already uses each person's own information.
+
 The analytic expressions were checked against the frozen oracle, with tolerances fixed and committed before computation (`C16_tolerancias.md`, commit 36caf22). All seven checks pass (`out/c16_report.csv`):
 
 | Check | Largest error found |

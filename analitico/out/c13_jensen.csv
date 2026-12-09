@@ -1,0 +1,6 @@
+scheme,se_alpha_invmean,se_alpha_meaninv,n_singular
+fixed,1.051,1.0631,0
+jitter,0.9173,0.9389,0
+random,0.5307,0.5537,0
+twolag,0.6369,0.6529,0
+eventcont,0.5121,0.5191,0
