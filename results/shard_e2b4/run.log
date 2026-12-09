@@ -21,3 +21,4 @@ Chain 4 If this warning occurs sporadically, such as for highly constrained vari
 Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 Chain 4 
 [17:37:17] fixed rep 20 done in 2001 s (converged: FALSE)
+[17:56:17] random rep 20 done in 1140 s (converged: TRUE)
