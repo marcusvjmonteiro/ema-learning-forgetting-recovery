@@ -330,3 +330,14 @@ See https://mc-stan.org/misc/warnings for details.
 [23:32:10] twolag rep 74 done in 267 s (converged: FALSE)
 [23:35:07] eventcont rep 74 done in 177 s (converged: TRUE)
 [run_shard 2026-12-08T23:37:10Z] label=e2s3 mode=study2 reps=51..75 total_files=100 branch=study2-shard-e2s3 frozen=eb531276eeb9d6698a0ecd4c62b807f7529b7a49
+[run_shard 2026-12-08T23:37:12Z] attempt 1 (done 96/100)
+[run_study2] mode=study2 reps 51..75 fit: chains=4 iter_warmup=1000 iter_sampling=2000 adapt_delta=0.95 -> results/study2
+[23:45:11] fixed rep 75 done in 476 s (converged: FALSE)
+Warning: 4 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[23:52:39] random rep 75 done in 448 s (converged: FALSE)
+Warning: 28 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[00:01:22] twolag rep 75 done in 523 s (converged: FALSE)
