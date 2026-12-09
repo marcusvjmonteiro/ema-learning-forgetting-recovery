@@ -124,12 +124,14 @@ The registered target, Spearman 0.70, corresponds to R = 0.514.
 
 | Scheme | Predicted Spearman at ≈100 signals | Signals for Spearman 0.70 | Signals for Fisher SE(α) = τ_α |
 |---|---|---|---|
-| fixed | 0.37 | > 1,600 (≈ 1,900 by extrapolation) | ≈ 1,770 |
+| fixed | 0.37 | > 1,600 (≈ 1,960 by log-linear extrapolation) | ≈ 1,770 (extrapolated) |
 | jitter | 0.39 | ≈ 1,430 | ≈ 1,370 |
 | twolag | 0.45 | ≈ 1,070 | ≈ 680 |
 | eventcont | 0.50 | ≈ 620 | ≈ 450 |
 | random | 0.49 | ≈ 460 | ≈ 450 |
 | random + probe at 0.05Δt | 0.58 | ≈ 250 | ≈ 230 |
+
+Extrapolated values: `out/c15_extrapolated.csv`.
 
 **Calibration against a known result.** For Study 1 arm 2 (jitter T = 100, twolag T = 70, fixed T = 100), approximation (b) predicts a mean Spearman of 0.41. The registered value was 0.355 (MCSE 0.010; Amendment 3). The approximation is optimistic by about 0.05, as expected from ignoring the hyperparameter uncertainty and the non-converged fits.
 
