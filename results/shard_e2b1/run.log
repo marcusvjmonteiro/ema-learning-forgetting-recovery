@@ -1,1 +1,7 @@
 [run_shard 2026-12-09T16:03:26Z] label=e2b1 mode=study2b reps=1..6 total_files=12 branch=study2b-shard-e2b1 frozen=0fda26bd1a1bb03083a28b4e13fa218c37bcdebd
+remote: 
+remote: Create a pull request for 'study2b-shard-e2b1' on GitHub by visiting:        
+remote:      https://github.com/marcusvjmonteiro/ema-learning-forgetting-recovery/pull/new/study2b-shard-e2b1        
+remote: 
+[run_shard 2026-12-09T16:03:28Z] attempt 1 (done 0/12)
+[run_study2] mode=study2b reps 1..6 fit: chains=4 iter_warmup=1000 iter_sampling=2000 adapt_delta=0.95 -> results/study2b
