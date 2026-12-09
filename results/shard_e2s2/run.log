@@ -298,3 +298,5 @@ See https://mc-stan.org/misc/warnings for details.
 [03:08:28] twolag rep 48 done in 588 s (converged: FALSE)
 [03:15:08] eventcont rep 48 done in 400 s (converged: TRUE)
 [03:20:34] fixed rep 49 done in 327 s (converged: FALSE)
+[03:24:11] random rep 49 done in 217 s (converged: TRUE)
+[run_shard 2026-12-09T03:25:36Z] label=e2s2 mode=study2 reps=26..50 total_files=100 branch=study2-shard-e2s2 frozen=eb531276eeb9d6698a0ecd4c62b807f7529b7a49
