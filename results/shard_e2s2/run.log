@@ -269,3 +269,16 @@ See https://mc-stan.org/misc/warnings for details.
 
 [02:10:46] twolag rep 46 done in 652 s (converged: FALSE)
 [02:16:47] eventcont rep 46 done in 361 s (converged: FALSE)
+[02:22:33] fixed rep 47 done in 345 s (converged: FALSE)
+Warning: 8 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[02:28:53] random rep 47 done in 381 s (converged: FALSE)
+Warning: 9 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[02:39:45] twolag rep 47 done in 652 s (converged: FALSE)
+Warning: 4 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[02:46:02] eventcont rep 47 done in 377 s (converged: FALSE)
