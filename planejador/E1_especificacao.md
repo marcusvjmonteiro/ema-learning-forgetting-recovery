@@ -409,5 +409,30 @@ correlation of alpha and log delta, which is the worst parameter by R-hat in 46 
 and by bulk ESS in 46 to 79; the median maximum R-hat is 1.009 to 1.019 (twolag 99th percentile 1.146); mean
 divergences per fit 2.0 (random), 5.3 (eventcont), 14.2 (fixed), 19.8 (twolag).
 
+**R10 (2026-12-09, after the analysis of Study 2b; not a change of the frozen code). Second cell (T = 300) integrated.**
+Exploratory cell outside the registration (specification `estudo2/celula2_exploratoria.md`, tag `study2b-v1`
+0fda26bd; 100 people, T = 300, fixed and random, 25 replications each, four shard branches `study2b-shard-e2b1..4`
+all with the frozen commit as ancestor and an empty diff on the code paths). Layer 2b predictions fixed at the
+cell: 0.4715 and 0.6444 (1000 simulated persons, seed 20261210), declared before the run. Observed Spearman of alpha:
+fixed 0.316 (MCSE 0.039; 0.415 among the 19 location-converged fits), random 0.629 (0.015; all 25 converged).
+Gaps (prediction minus observed, all fits): 0.156 and 0.016; among converged fits 0.056 and 0.016. Across the seven
+comparisons (Study 1 arm 2, Study 2 four schemes, Study 2b two schemes) the gap is 0.016 to 0.156 (mean 0.068); across
+the six converged-fit comparisons 0.016 to 0.056 (mean 0.030). The reading declared in advance returned "offset kept"
+for both schemes, but for fixed times only because the interval is wide (observed 0.316 against a lower limit of
+0.305). Substantive reading, not declared in advance: the offset is not a constant; it is almost entirely fits that do
+not converge, which layer 2b ignores (0.02 where every fit converged; 0.16 where 24% did not). Gain from T = 100:
+random +0.176 (predicted +0.157), fixed +0.008 (predicted +0.096); random minus fixed 0.313 (MCSE 0.042; predicted
++0.173). Convergence: location rule 0.76 (fixed, was 0.86 at T = 100) and 1.00 (random, was 0.99); strict rule 0.16
+and 0.76 (was 0.12 and 0.44). Strict-rule diagnosis (no new fits, `planejador/V5_study2b/diag_23b_study2b.py`): rho is
+again the worst parameter (fixed 16 of 17 R-hat failures; random 6 of 6); mean divergences per fit 3.0 (fixed) and 0
+(random). Random timing at about 173 occurrences per person (T = 300) still did not reach 0.70 (0.629; layer 2b
+reaches 0.70 only between T = 400 and 600, and layer 2b is high). Decisions: (a) the layer 2b note now reports seven
+comparisons, 0.02 to 0.16 (mean 0.07) with non-converged fits as zero and 0.02 to 0.06 among converged fits, and says
+that the gap follows convergence; (b) **still no correction factor**: the gap depends on the scheme through
+convergence, not through a common multiplier or shift; (c) the reference table gains the two T = 300 rows; (d)
+independent recomputation without R: `planejador/V5_study2b/check_independente.py`, identical to the R output.
+Limits: one cell of N = 100 with T = 300, 25 replications per scheme, exploratory; the interval of the reading cannot
+tell an offset of 0.03 from 0.09 for fixed times.
+
 Independence note: the auditor also wrote the corrections; a short check of B1–B3 in a new session is required
 before release.

@@ -1,0 +1,56 @@
+== Fails per criterion (share of 25 fits; a fit can fail several) ==
+        fail_rhat  fail_essb  fail_esst  fail_div
+scheme                                           
+fixed        0.68       0.80       0.44      0.04
+random       0.24       0.12       0.04      0.00
+
+== Strict pass / location pass ==
+        strict  converged_loc
+scheme                       
+fixed     0.16           0.76
+random    0.76           1.00
+
+== Only-one-criterion failures: which criterion is the sole reason (among strict failures) ==
+n_fail  1  2   3  4
+scheme             
+fixed   5  5  10  1
+random  3  2   1  0
+
+== Worst-R-hat parameter among strict failures with R-hat>1.01 ==
+worst_rhat  rho  tau_logdelta
+scheme                       
+fixed        16             1
+random        6             0
+
+== Worst-ESS parameter among strict failures with ESS bulk<400 ==
+worst_ess_bulk  rho  tau_logdelta
+scheme                           
+fixed            19             1
+random            3             0
+
+== Severity: quantiles of max R-hat and min ESS bulk (all fits) ==
+         0.50   0.90   0.99
+scheme                     
+fixed   1.014  1.037  1.061
+random  1.007  1.013  1.017
+          0.1    0.5    0.9
+scheme                     
+fixed   158.0  286.0  650.0
+random  429.0  663.0  868.0
+
+== Divergences: mean count and share of fits with any ==
+        mean_div  any_div
+scheme                   
+fixed       3.04     0.44
+random      0.00     0.00
+
+== Spearman alpha among location-converged fits: strict-pass vs strict-fail ==
+       count         mean       
+strict False True   False  True 
+scheme                          
+fixed     15     4  0.410  0.435
+random     6    19  0.598  0.638
+
+== Strict failures where, as far as the diag rows show, rho alone is the culprit (ess_tail not attributable) ==
+scheme  fixed  random
+sum         9       5

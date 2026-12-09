@@ -1,0 +1,2 @@
+fixed n 25 loc 0.76 strict 0.16 unconditional 0.3157 (MCSE 0.0391) converged 0.4154 (0.0194) n=19
+random n 25 loc 1.0 strict 0.76 unconditional 0.6285 (MCSE 0.0147) converged 0.6285 (0.0147) n=25
