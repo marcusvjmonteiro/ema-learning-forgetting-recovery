@@ -62,16 +62,33 @@ applies to the pilot cell only and is not transported to other cells.
 
 ## 5. Deviations and post hoc additions (dated 2026-12-08, after computing; the sections above are unchanged)
 
-**D1. Design computation: far lags pooled into "no occurrence" (computational fix, not a change of criteria).**
-In the first run, G3 failed in all 27 cells with δΔt = 1 because the D/Ds designs did not pass certification
-(max sensitivity ≈ 1e15 against bound 3, so T8 was not met). The cause is numerical. At δΔt = 1, a probe at lag
-u with δu ≥ 9.2 sees e^{−δu} < 1e−4, so it is indistinguishable from u = ∞. The multiplicative algorithm spread
-the "no occurrence" mass thinly over hundreds of such grid points, and the support threshold of 1e−4 then
-dropped all of it. `designs()` now adds the weight of every grid point with δu ≥ 9.2 to u = ∞, and defines the
-interior support as 0.05 < u with δu < 9.2. All 81 cells were recomputed with `python3 -I analitico/c13g_grid.py
-redo_designs`, keeping the seeds. Blocks A, B and D do not use this function and were not rerun. After the fix
-every design is certified, and G3 holds in 81/81 cells. The first-run outputs were overwritten; this note is
-their record.
+**D1. Design computation: two post hoc numerical changes (dated 2026-12-08; revised 2026-12-08 after the
+independent audit, `claude/p2-auditoria-bloco-c.md`, finding I1).** The original note described one change
+and said it changed no criterion. A replay of the design computation without either change
+(`analitico/c13g_d1_replay.py`, `out/c13g_d1_replay.csv`) shows that there were two, made in sequence after
+the first results were seen. Both are in `designs()`; blocks A, B and D do not use it and were not rerun.
+
+1. *Interior support limited to δu < 9.2.* Without it, G3 fails in all N2 = 27 cells with δΔt = 0.5, for D
+   and for Ds: the algorithm leaves a spurious far point (uδ ≈ 14 to 30, at the u = 30 border) that the literal
+   rule counts as a second interior point. With this limit alone, G3 holds in 54/81 cells (D) and 63/81 (Ds).
+2. *Far lags pooled into "no occurrence".* With the limit but without pooling, G3 still fails in N1 = 27 cells
+   with δΔt = 1 for D (18 for Ds), all on certification T8 (max sensitivity ≈ 1e15 against bound 3). At δu ≥ 9.2,
+   e^{−δu} < 1e−4 and a probe is indistinguishable from u = ∞; the multiplicative algorithm spread that mass
+   thinly over hundreds of grid points, which the support threshold of 1e−4 then dropped. `designs()` now adds
+   the weight of every grid point with δu ≥ 9.2 to u = ∞.
+
+With both changes every design is certified and G3 holds in 81/81 cells, recomputed with
+`python3 -I analitico/c13g_grid.py redo_designs`, keeping the seeds. The first-run outputs were overwritten;
+this note and the replay are their record.
+
+Sensitivity to the pooling threshold: at 7 and at 9.2, G3 holds in 81/81 cells for D and Ds. At 12 it holds in
+81/81 for D and 78/81 for Ds. The three failures (cells 28, 37, 46, which share one design because κ does not
+enter it) come from a point of zero weight at u = 10.82 (uδ = 5.41) that stays in the support list; the
+log-determinant is identical to six decimals. This is a numerical artefact, but the literal G3 rule counts it,
+and the rule was not changed.
+
+Both changes were numerical, but they were post hoc and they changed the G3 verdict from 27/81 to 81/81. G3 is
+therefore reported as holding in all cells *under the corrected design computation*.
 
 **D2. Post hoc descriptors (not in §3; reported as post hoc in the paper).** After seeing which cells fail
 G2b, G2c and G7, the following were added to describe the failure region. None of them changes a verdict.

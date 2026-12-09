@@ -161,8 +161,12 @@ one of them. The claims, and the criteria for holding, failing and being inconcl
 committed before computing (`C13g_especificacao_grade.md`, commit dd73abe). Scheme comparisons use 1,000
 histories per scheme at matched signals and a bootstrap of 200 for the intervals.
 
-One computational deviation was made after the first run, and it is recorded in the specification (D1, dated).
-Probe lags so far out that e^{−δu} < 10⁻⁴ are now pooled with "no occurrence". This changed no criterion. The
+Two numerical changes to the design computation were made after the first run, in sequence, and are recorded
+in the specification (D1, dated, revised after the audit). The interior support was limited to δu < 9.2, and
+probe lags so far out that e^{−δu} < 10⁻⁴ were pooled with "no occurrence". Without them G3 holds in 27 of 81
+cells: the designs at δΔt = 0.5 keep a spurious far point and those at δΔt = 1 fail certification. With them it
+holds in all 81, and with a pooling threshold of 7 as well (at 12, 78 of 81 for Ds, through a point of zero
+weight; `out/c13g_d1_replay.csv`). G3 is therefore general only under the corrected computation. The
 pre-specified rule is that a claim is called general only if it holds in all 81 cells; otherwise it is stated
 by factor levels.
 
