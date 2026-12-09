@@ -25,3 +25,8 @@ Chain 4 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probabilit
 Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
 Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
 Chain 4 
+Warning: 2 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[18:52:41] fixed rep 3 done in 1835 s (converged: FALSE)
+[19:09:27] random rep 3 done in 1005 s (converged: TRUE)
