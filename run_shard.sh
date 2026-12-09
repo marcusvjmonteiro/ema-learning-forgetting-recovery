@@ -18,7 +18,7 @@ main() {
   local label="${1:-}" from="${2:-}" to="${3:-}" mode="${4:-}"
   if [ -z "$label" ] || [ -z "$from" ] || [ -z "$to" ] || [ -z "$mode" ]; then
     echo "usage: FROZEN_HASH=<commit> run_shard.sh <label> <rep_from> <rep_to> <pilot|calibrate|mini|study2|study2check>" >&2; return 2; fi
-  case "$mode" in pilot|calibrate|mini|study2|study2check) ;; *) echo "mode must be pilot, calibrate, mini, study2 or study2check" >&2; return 2;; esac
+  case "$mode" in pilot|calibrate|mini|study2|study2check|study2b|study2bcheck) ;; *) echo "mode must be pilot, calibrate, mini, study2, study2check, study2b or study2bcheck" >&2; return 2;; esac
   [[ "$label" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "label: letters, digits, . _ - only" >&2; return 2; }
   [[ "$from" =~ ^[0-9]+$ && "$to" =~ ^[0-9]+$ && "$from" -le "$to" ]] || { echo "bad rep range" >&2; return 2; }
   : "${FROZEN_HASH:?FROZEN_HASH must be set}"
@@ -30,6 +30,9 @@ main() {
   case "$mode" in study2|study2check)
     branch="study2-shard-$label"; runner="run_study2.R"; [ "$mode" = "study2check" ] && rmode="check"
     frozen_paths="R stan run_study2.R analyze_study2.R estudo2/fisher_info_results.csv";;
+    study2b|study2bcheck)
+    branch="study2b-shard-$label"; runner="run_study2.R"; rmode="study2b"; [ "$mode" = "study2bcheck" ] && rmode="check2b"
+    frozen_paths="R stan run_study2.R analyze_study2b.R estudo2/fisher_info_results.csv";;
   esac
   local sampling="${P2_SAMPLING:-1000}"
   local outdir arms
@@ -39,6 +42,8 @@ main() {
     mini)      outdir="results/mini";                     arms="arm1 arm2";;
     study2)    outdir="results/study2";                   arms="fixed random twolag eventcont";;
     study2check) outdir="results/study2_check";           arms="fixed random twolag eventcont";;
+    study2b)     outdir="results/study2b";                arms="fixed random";;
+    study2bcheck) outdir="results/study2b_check";         arms="fixed random";;
   esac
   local narms; narms=$(wc -w <<<"$arms")
   local total=$(( (to - from + 1) * narms ))
