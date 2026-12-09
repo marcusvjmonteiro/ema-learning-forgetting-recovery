@@ -32,3 +32,8 @@ See https://mc-stan.org/misc/warnings for details.
 [19:09:27] random rep 3 done in 1005 s (converged: TRUE)
 [19:29:19] fixed rep 4 done in 1193 s (converged: TRUE)
 [19:44:10] random rep 4 done in 891 s (converged: TRUE)
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[20:04:54] fixed rep 5 done in 1244 s (converged: FALSE)
+[20:18:04] random rep 5 done in 791 s (converged: TRUE)
