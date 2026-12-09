@@ -2,11 +2,11 @@
   "label": "e2b1",
   "mode": "study2b",
   "rep_range": [1, 6],
-  "files_done": 11,
+  "files_done": 12,
   "files_total": 12,
   "last_rep": 6,
-  "time_utc": "2026-12-09T20:49:29Z",
-  "code_hash": "15d938c5ea22fede9619bbddc70192bc0aba407f",
+  "time_utc": "2026-12-09T20:53:16Z",
+  "code_hash": "2593cf8e671155f7456de7805be426f1ecb13965",
   "frozen_hash": "0fda26bd1a1bb03083a28b4e13fa218c37bcdebd",
   "R": "R version 4.6.2 (2026-10-29)",
   "cmdstan": "2.40.0",
@@ -16,7 +16,7 @@
   "P2_SAMPLING": "1000 (default)",
   "P2_THREADS": "1 (default)",
   "attempts": 1,
-  "status": "running",
+  "status": "done",
   "first_error": "",
   "push_note": ""
 }
