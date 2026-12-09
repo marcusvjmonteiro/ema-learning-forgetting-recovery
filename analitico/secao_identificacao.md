@@ -111,7 +111,7 @@ The useful benchmark is therefore the best member of a class of schedules a rese
 
 Three design rules follow at this cell. §6 states where on a wider grid each one holds:
 1. Probe as close to the consequence as the protocol allows. On the Poisson base, SE(α) rises steadily with u up to 3Δt and then levels off.
-2. On a fixed grid, never place the probe at a multiple of Δt. At u = 1, 2, 3 the probe collides with the lattice of lags (and, at u = Δt, with the next regular signal), and SE(α) goes back to 0.78 to 0.84.
+2. On a fixed grid, never place the probe at a multiple of Δt. At u = 1, 2, 3 the probe collides with the lattice of lags (and, at u = Δt, with the next regular signal), and SE(α) goes back to 0.78 to 0.84 (pilot cell; §6 tests u = Δt only).
 3. Combine the two levers. Poisson signalling plus a probe at 0.05Δt gives SE(α) = 0.37, against 0.51 for Study 2's eventcont and 0.53 for random.
 
 ## 5. How many signals? (C15, *exploratory*)
@@ -175,8 +175,8 @@ by factor levels.
 
 Every claim holds at the pilot cell (`out/c13g_claims.csv`, `out/c13g_cells.csv`).
 
-**General over the grid.** Four results hold in all 81 cells:
-- The identification calculus of Proposition 2 (G1).
+**General over the grid.** Three substantive results hold in all 81 cells (G1, which also holds everywhere, is a
+numerical check of an algebraic identity rather than a finding):
 - Poisson signalling beats a fixed grid for α (G2a).
 - The D/Ds interior support at ≈ 1/δ (G3). This holds even in cells where p is far from 0.5, so the
   Box–Lucas value is not an artefact of the pilot cell's moderate p.
@@ -186,16 +186,19 @@ These are the conclusions the paper can state without qualification, within the 
 
 **Conditional: the probe rules (G2b, G2c, G6, G7).** Stated by factor levels:
 - At δΔt = 1, all four hold or are inconclusive in all 27 cells, with no failures.
-- At δΔt = 0.5, failures occur only where κα ≥ 1 (κ = 0.7 with α = 1.5, or κ = 1 with α ≥ 1). G2b fails in
+- At δΔt = 0.5, failures occur only in the combinations κ = 0.7 with α = 1.5, and κ = 1 with α ≥ 1 (post hoc summary:
+  κα ≥ 1). G2b fails in
   1 of the 27 cells, G2c and G7 in 4.
 - At δΔt = 0.25, they fail broadly. G2b fails in 7 of 27 cells, G2c in 12 and G7 in 12; G6b in 1. Failures
-  occur only where κα ≥ 0.6, that is, at κ ≥ 0.4 with α = 1.5, or κ ≥ 0.7 with α ≥ 1.
+  occur only in the combinations κ = 0.4 with α = 1.5, and κ ≥ 0.7 with α ≥ 1 (post hoc summary: κα ≥ 0.6).
 
 As a post hoc summary of these statements (specification D2), all 41 strict failures of G2b, G2c, G6b and G7
 occur where load = ακ/(δΔt) ≥ 2. In the 54 cells with load < 2, none of these four claims fails.
 
 The converse does not hold. Of the 27 cells with load ≥ 2, G2b still holds in 18, G2c in 11 and G7 in 8. Load
-< 2 is therefore a sufficient region on this grid, not a boundary. The pilot cell has load 1.4. Figure
+< 2 is therefore a sufficient region on this grid, not a boundary. The grid does not locate the threshold: the
+largest load below 2 is 1.5 and cells at exactly 2 already fail, so any cut in (1.5, 2] separates the cells
+equally. The index also ignores β, although the ceiling depends on it. The pilot cell has load 1.4. Figure
 `out/fig_c13g_carga.png` plots, per cell, the ratios of SE(α) at ≈100 signals against load.
 
 **Mechanism: a Bernoulli ceiling that removes exposure.** With slow forgetting and a large α, memory
@@ -222,8 +225,10 @@ exactly.
   The best D-efficiencies there are 0.52 to 0.98.
 - The second is the ceiling region: 3 cells with load ≥ 4.2, with best D-efficiencies of 0.45 to 0.79.
 
-So "the classical reference is not an upper bound" is a property of intermediate memory load. It is not a
-property of the M3 in general.
+On this grid, G5 fails only at the extremes of load: at load ≤ 0.7 with β ≤ −0.5, or at load ≥ 4.2. In the 51
+cells with 0.7 < load < 4.2 it holds everywhere; outside that range it holds in some cells too. "The classical
+reference is not an upper bound" is therefore not a property of the M3 in general (post hoc summary, using the
+load index of D2).
 
 **Budgets (G8, descriptive; Laplace approximation (b)).** The Study 1 calibration offset (≈ 0.05) is not
 transported to other cells, so these budgets are optimistic by an unknown amount away from the pilot cell.
@@ -240,8 +245,10 @@ across cells: 22 distinct orderings in 81 cells. The paper reports it per cell r
 **Design rules, restated conditionally.**
 1. Prefer Poisson to a fixed grid. This holds over the whole grid.
 2. Where the target behaviour is not near ceiling after consequences, add a probe as close to the consequence
-   as the protocol allows, and on a fixed grid keep it off multiples of Δt. A practical check is load ακ/δΔt
-   below about 2, or a pilot showing post-consequence choice rates well below 1. Where it is near ceiling, a
+   as the protocol allows, and on a fixed grid keep it off u = Δt (tested over the grid;
+   at the pilot cell 2Δt and 3Δt are also penalised). A post hoc summary of this grid suggests
+   load ακ/δΔt below about 2 (not located more precisely than (1.5, 2], and not validated outside the grid). A
+   pilot showing post-consequence choice rates well below 1 is a plausible proxy that we did not test. Where it is near ceiling, a
    post-event probe buys little. Signals should then be spread in time (Poisson) rather than locked to events.
 3. Rule 2 depends on α, κ and δ, which are unknown before the study. A design choice therefore requires a prior
    range for them, from earlier data or a pilot. The rule cannot be applied unconditionally.

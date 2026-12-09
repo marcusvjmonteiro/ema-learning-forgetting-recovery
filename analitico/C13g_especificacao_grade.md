@@ -77,6 +77,8 @@ their record.
 G2b, G2c and G7, the following were added to describe the failure region. None of them changes a verdict.
 - `analitico/c13g_ceiling.py`: mean p and mean p(1−p) under the fixed scheme per cell, and the index
   load = α·κ/(δΔt).
+- The combined index κα, used (2026-12-08, after the independent audit, finding I4) only to summarise the
+  factor-level statements of the failures at δΔt = 0.5 and 0.25.
 - The W/CV decomposition of eventcont relative to fixed (Proposition 2) in holding and failing cells.
 - `analitico/fig_c13g.py` → `out/fig_c13g_carga.png`.
 - `c13g_ceiling.py` extended (2026-12-08, after the independent audit, finding C2) with mean p and mean p(1−p)
