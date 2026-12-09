@@ -207,6 +207,15 @@ largest load below 2 is 1.6 and cells at exactly 2 already fail, so any cut in (
 equally. The index also ignores β, although the ceiling depends on it. The pilot cell has load 1.4. Figure
 `out/fig_c13g_carga.png` plots, per cell, the ratios of SE(α) at ≈100 signals against load.
 
+**Out-of-grid check of the load summary (C13h).** Because the summary was read off the same 81 cells, we tested
+it on 16 new cells drawn at random from the grid's parameter box. Each cell had load in [1, 3], with 8 cells below
+2 and 8 at or above 2. Cells, seeds and the decision rule were fixed and committed before computing
+(`C13h_especificacao_validacao_carga.md`). The prediction was zero strict failures of G2b, G2c, G6b and G7 at
+load < 2. It was not refuted: none of the 8 low-load cells failed, including three in (1.6, 2]. Of the 8 cells
+with load ≥ 2, four fail G2b, G2c and G7 together. All four have β ≥ −0.13, while the four that hold have
+β ≤ −0.22. This is consistent with the ceiling mechanism below and confirms that the index omits β
+(`out/c13h/`, `c13h_summary.py`).
+
 **Mechanism: a Bernoulli ceiling that removes exposure.** With slow forgetting and a large α, memory
 accumulates across occurrences. At a signal shortly after an event, p approaches 1 and p(1−p) approaches 0, so
 a probe placed there carries almost no information. This is exactly where event-contingent probes put their
@@ -254,7 +263,7 @@ are treated as tied, because the tied count also separates cells by which scheme
 2. Where the target behaviour is not near ceiling after consequences, add a probe as close to the consequence
    as the protocol allows, and on a fixed grid keep it off u = Δt (tested over the grid;
    at the pilot cell 2Δt and 3Δt are also penalised). A post hoc summary of this grid suggests
-   load ακ/δΔt below about 2 (not located more precisely than (1.6, 2], and not validated outside the grid). A
+   load ακ/δΔt below about 2 (not located more precisely than (1.6, 2]; it held in 8 new cells drawn outside the grid points, C13h). A
    pilot showing post-consequence choice rates well below 1 is a plausible proxy that we did not test. Where it is near ceiling, a
    post-event probe buys little. Signals should then be spread in time (Poisson) rather than locked to events.
 3. Rule 2 depends on α, κ and δ, which are unknown before the study. A design choice therefore requires a prior

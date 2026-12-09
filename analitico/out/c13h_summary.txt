@@ -1,0 +1,19 @@
+{'cell': 0, 'delta_dt': 0.3264, 'kappa': 0.6521, 'beta': 0.3225, 'alpha': 0.6421, 'load': 1.283, 'G2b': 'hold', 'G2c': 'hold', 'G6b': 'hold', 'G7': 'hold', 'best_schedule': 'probe_random_0.05'}
+{'cell': 1, 'delta_dt': 0.8143, 'kappa': 0.8384, 'beta': 0.4349, 'alpha': 1.2794, 'load': 1.317, 'G2b': 'hold', 'G2c': 'hold', 'G6b': 'hold', 'G7': 'hold', 'best_schedule': 'probe_random_0.05'}
+{'cell': 2, 'delta_dt': 0.9008, 'kappa': 0.7626, 'beta': -0.9053, 'alpha': 1.4395, 'load': 1.219, 'G2b': 'hold', 'G2c': 'hold', 'G6b': 'hold', 'G7': 'hold', 'best_schedule': 'probe_random_0.05'}
+{'cell': 3, 'delta_dt': 0.3573, 'kappa': 0.6578, 'beta': -0.39, 'alpha': 0.9299, 'load': 1.712, 'G2b': 'hold', 'G2c': 'hold', 'G6b': 'hold', 'G7': 'hold', 'best_schedule': 'probe_random_0.05'}
+{'cell': 4, 'delta_dt': 0.4505, 'kappa': 0.7997, 'beta': -0.985, 'alpha': 1.0398, 'load': 1.846, 'G2b': 'hold', 'G2c': 'hold', 'G6b': 'hold', 'G7': 'hold', 'best_schedule': 'probe_random_0.05'}
+{'cell': 5, 'delta_dt': 0.4202, 'kappa': 0.9926, 'beta': -0.7415, 'alpha': 0.7472, 'load': 1.765, 'G2b': 'hold', 'G2c': 'hold', 'G6b': 'hold', 'G7': 'hold', 'best_schedule': 'probe_random_0.05'}
+{'cell': 6, 'delta_dt': 0.808, 'kappa': 0.9848, 'beta': -0.8533, 'alpha': 0.8523, 'load': 1.039, 'G2b': 'hold', 'G2c': 'hold', 'G6b': 'hold', 'G7': 'hold', 'best_schedule': 'probe_random_0.05'}
+{'cell': 7, 'delta_dt': 0.5599, 'kappa': 0.9828, 'beta': -0.369, 'alpha': 0.7841, 'load': 1.376, 'G2b': 'hold', 'G2c': 'hold', 'G6b': 'hold', 'G7': 'hold', 'best_schedule': 'probe_random_0.05'}
+{'cell': 8, 'delta_dt': 0.2757, 'kappa': 0.5485, 'beta': -0.764, 'alpha': 1.0781, 'load': 2.145, 'G2b': 'hold', 'G2c': 'hold', 'G6b': 'hold', 'G7': 'hold', 'best_schedule': 'probe_random_0.05'}
+{'cell': 9, 'delta_dt': 0.344, 'kappa': 0.7432, 'beta': 0.3066, 'alpha': 1.0796, 'load': 2.332, 'G2b': 'fail', 'G2c': 'fail', 'G6b': 'hold', 'G7': 'fail', 'best_schedule': 'random'}
+{'cell': 10, 'delta_dt': 0.5549, 'kappa': 0.9644, 'beta': -1.4165, 'alpha': 1.4211, 'load': 2.47, 'G2b': 'hold', 'G2c': 'hold', 'G6b': 'hold', 'G7': 'hold', 'best_schedule': 'probe_random_0.05'}
+{'cell': 11, 'delta_dt': 0.3942, 'kappa': 0.7965, 'beta': -0.0146, 'alpha': 1.4725, 'load': 2.975, 'G2b': 'fail', 'G2c': 'fail', 'G6b': 'hold', 'G7': 'fail', 'best_schedule': 'random'}
+{'cell': 12, 'delta_dt': 0.2707, 'kappa': 0.807, 'beta': -0.125, 'alpha': 1.0015, 'load': 2.986, 'G2b': 'fail', 'G2c': 'fail', 'G6b': 'hold', 'G7': 'fail', 'best_schedule': 'random'}
+{'cell': 13, 'delta_dt': 0.4688, 'kappa': 0.7974, 'beta': -0.2161, 'alpha': 1.1978, 'load': 2.037, 'G2b': 'hold', 'G2c': 'hold', 'G6b': 'hold', 'G7': 'hold', 'best_schedule': 'probe_random_0.05'}
+{'cell': 14, 'delta_dt': 0.3896, 'kappa': 0.7532, 'beta': 0.2888, 'alpha': 1.4968, 'load': 2.894, 'G2b': 'fail', 'G2c': 'fail', 'G6b': 'hold', 'G7': 'fail', 'best_schedule': 'random'}
+{'cell': 15, 'delta_dt': 0.356, 'kappa': 0.6762, 'beta': -0.8897, 'alpha': 1.1653, 'load': 2.213, 'G2b': 'hold', 'G2c': 'hold', 'G6b': 'hold', 'G7': 'hold', 'best_schedule': 'probe_random_0.05'}
+cells: 16 (8 with load < 2)
+strict failures at load < 2: none
+prediction (zero strict failures at load < 2): NOT REFUTED
