@@ -9,3 +9,5 @@ remote:
 [17:42:41] random rep 7 done in 1433 s (converged: FALSE)
 [18:13:02] fixed rep 8 done in 1821 s (converged: FALSE)
 [18:29:28] random rep 8 done in 986 s (converged: FALSE)
+[18:56:24] fixed rep 9 done in 1617 s (converged: FALSE)
+[19:13:38] random rep 9 done in 1033 s (converged: TRUE)
