@@ -280,8 +280,8 @@ generalised. It does not change what Study 2 tests.
   from any population of studies, so counts of cells are descriptive.
 - The Laplace prediction treats the population distribution as known. It ignores non-convergence and the
   non-normality of the posterior at T = 100. It was calibrated only at the pilot cell.
-- The load index and the ceiling decomposition were found after the grid results were seen. They describe the
-  grid; they were not tested on it.
+- The load index and the ceiling decomposition were found after the grid results were seen. Only the sufficiency
+  of load < 2 was then tested, on 16 new cells (C13h); the threshold, the role of β and the decomposition were not.
 - The efficiencies compare information per signal, not participant burden. An event-contingent probe may cost
   more, or be less feasible, than a scheduled one.
 - Nothing here is a finite-sample result. Study 2 is the test of whether the ordering predicted by the
