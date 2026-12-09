@@ -6,3 +6,4 @@ remote:
 [run_shard 2026-12-09T16:49:31Z] attempt 1 (done 0/12)
 [run_study2] mode=study2b reps 7..12 fit: chains=4 iter_warmup=1000 iter_sampling=2000 adapt_delta=0.95 -> results/study2b
 [17:18:48] fixed rep 7 done in 1755 s (converged: TRUE)
+[17:42:41] random rep 7 done in 1433 s (converged: FALSE)
