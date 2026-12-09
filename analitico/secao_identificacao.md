@@ -188,7 +188,7 @@ Every claim holds at the pilot cell (`out/c13g_claims.csv`, `out/c13g_cells.csv`
 **General over the grid.** Three substantive results hold in all 81 cells (G1, which also holds everywhere, is a
 numerical check of an algebraic identity rather than a finding):
 - Poisson signalling beats a fixed grid for α (G2a).
-- The D/Ds interior support at ≈ 1/δ (G3). This holds even in cells where p is far from 0.5, so the
+- The D/Ds interior support at ≈ 1/δ (G3), under the corrected design computation (D1). This holds even in cells where p is far from 0.5, so the
   Box–Lucas value is not an artefact of the pilot cell's moderate p.
 - The singularity of the c(α) optimum (G4).
 
