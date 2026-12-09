@@ -334,8 +334,32 @@ PBT example, described in process terms first and model terms second:
 
 Source: audit `claude/p2-auditoria-emaconsequence.md` (2026-12-09) and corrections
 `claude/p2-correcoes-auditoria-emaconsequence.md` (code on branch `auditoria-correcoes`, commit b7e8a7f).
-Records R1 and R2 (practical identification; extrapolation rule) are **not entered here**: they change outputs and
-wait for the author's decision. R3–R8 record what was already implemented or computed.
+R1 and R2 (practical identification; labels of validity) change outputs and were approved by the author on
+2026-12-09 before implementation; R3-R8 record what was already implemented or computed. Implemented on branch
+`auditoria-correcoes` of the package.
+
+**R1 (2026-12-09, audit I1; approved by the author 2026-12-09). Practical identification, in addition to C1.**
+C1's exact tests (reciprocal condition < 1e-8; CV = 0) do not flag the canonical non-identified design (Study 1
+arm 1, paired): leakage of exp(-8) between blocks gives rcond 6e-5 and CV > 0. Layers 1 and 2 therefore also
+report "alpha and delta practically not separable with this design" when |cor(alpha-hat, log delta-hat)| > 0.99
+**or** the weighted lag CV < 0.05, at a grid point. **Transparency:** these thresholds were proposed by the
+auditor after seeing, at the pilot cell, cor = 0.9998 for paired and 0.74-0.89 for the five schemes of the paper
+(V1c); they are post hoc. The exact test is kept and reported separately; in layer 2 a flagged point is reported
+but is not an infinite loss (reserved for the exact test). Check on a wide grid, run before freezing (p0 in
+[0.25, 0.5], p1 in [0.55, 0.8], half-life in [0.5, 8] h, kappa in [0.4, 1]; 81 points, 60 histories, seed 3):
+no point of fixed, random, jitter, twolag or eventcont is flagged (largest |cor| 0.973, smallest CV 0.14);
+paired is flagged at the 27 points with half-life 0.5 h and at none with 2 h or 8 h. At 2 h, paired has median
+|cor| 0.986 (maximum 0.989), just under the threshold: the rule is not a sharp separator, an unflagged design is
+not thereby separable, and the correlation is always printed.
+
+**R2 (2026-12-09, audit I3 and handoff deviation 7; approved by the author 2026-12-09, two-level version).
+Labels of validity (section 6.4).** Level 1, "extrapolation" (marked with a dagger on the row): the point is
+outside the C13g box, or the schedule type has no finite-sample evidence (`stratified`, `custom`, `random` with
+probe, day `jitter`; see R4). Level 2, "not covered by the paper's checks": day structure (night gap), or
+`opportunity` < 1, or `probe_opportunity` < 1, none of which any analytic or finite-sample check of the paper
+covered. Level 2 is printed once per report with its reasons per schedule, not on each row, so that the dagger
+keeps its information. Layer 3 is the remedy for both. The first version of R2 (a single dagger for all of the
+above) was not adopted because it would mark every realistic EMA design.
 
 **R3 (2026-12-09, handoff deviation 1). Primary contrast of V1d.** §7 V1d did not name the scheme. The primary
 contrast is random vs fixed, fixed in `V1d_selection.R` before computing; jitter, twolag and eventcont vs fixed
