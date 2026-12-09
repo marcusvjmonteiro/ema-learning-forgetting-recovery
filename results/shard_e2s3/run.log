@@ -341,3 +341,5 @@ Warning: 28 of 8000 (0.0%) transitions ended with a divergence.
 See https://mc-stan.org/misc/warnings for details.
 
 [00:01:22] twolag rep 75 done in 523 s (converged: FALSE)
+[00:08:56] eventcont rep 75 done in 454 s (converged: FALSE)
+[run_shard 2026-12-09T00:09:01Z] attempt 1 exit=0 done 100/100
