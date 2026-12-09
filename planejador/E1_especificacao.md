@@ -404,7 +404,7 @@ default recommendation in its output; the findings of the validation cell are st
 0.46); (d) the layer 2b prediction ignores non-convergence, which is why it is closer to the converged-fit
 numbers; the planner does not predict failure rates, and the rates observed in the cell (location rule 0.86, 0.99,
 0.82, 0.97; strict rule 0.12, 0.44, 0.10, 0.23) are reported in the reference table only. Exploratory diagnosis of
-the strict rule (no new fits, `orc/diag_23b.py`): the failures are concentrated in rho, the between-person
+the strict rule (no new fits, `planejador/V5_study2/diag_23b.py`): the failures are concentrated in rho, the between-person
 correlation of alpha and log delta, which is the worst parameter by R-hat in 46 to 69 of the 100 fits per scheme
 and by bulk ESS in 46 to 79; the median maximum R-hat is 1.009 to 1.019 (twolag 99th percentile 1.146); mean
 divergences per fit 2.0 (random), 5.3 (eventcont), 14.2 (fixed), 19.8 (twolag).
