@@ -23,3 +23,9 @@ Chain 4
 [17:37:17] fixed rep 20 done in 2001 s (converged: FALSE)
 [17:56:17] random rep 20 done in 1140 s (converged: TRUE)
 [18:31:02] fixed rep 21 done in 2086 s (converged: FALSE)
+[18:49:17] random rep 21 done in 1095 s (converged: TRUE)
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/RtmpLz677r/model-29dc49ede483.stan', line 22, column 4 to column 62) (in '/tmp/RtmpLz677r/model-29dc49ede483.stan', line 100, column 4 to line 101, column 51)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
