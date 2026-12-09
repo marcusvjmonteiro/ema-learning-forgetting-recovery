@@ -329,3 +329,41 @@ PBT example, described in process terms first and model terms second:
   cannot create repositories); V1a checks identity against the files at tag `study2-v1` of this repository.
 - D-c. `stratified` and `custom` ship in v1, labelled as without evidence.
 - D-d. Shiny is built after V1–V4 pass.
+
+## 12. Dated records (addenda; sections 1–11 are not edited)
+
+Source: audit `claude/p2-auditoria-emaconsequence.md` (2026-12-09) and corrections
+`claude/p2-correcoes-auditoria-emaconsequence.md` (code on branch `auditoria-correcoes`, commit b7e8a7f).
+Records R1 and R2 (practical identification; extrapolation rule) are **not entered here**: they change outputs and
+wait for the author's decision. R3–R8 record what was already implemented or computed.
+
+**R3 (2026-12-09, handoff deviation 1). Primary contrast of V1d.** §7 V1d did not name the scheme. The primary
+contrast is random vs fixed, fixed in `V1d_selection.R` before computing; jitter, twolag and eventcont vs fixed
+are secondary and reported. Pooled over the 36 scheme-cell pairs the rule would also pass (34/36 covered, sign 36/36).
+
+**R4 (2026-12-09, handoff deviation 2). Day jitter.** `jitter` in day schedules displaces each fixed prompt
+uniformly by up to ±25% of the gap within its block, so consecutive gaps vary by up to ±50% (triangular), with no
+drift. This differs from the paper's `jitter` (cumulative uniform ±50% gaps, with drift). Its evidence label is
+"analytic only (day jitter differs from the paper's jitter)", not "finite-sample in Study 1".
+
+**R5 (2026-12-09, handoff deviation 3). Δt under thinning.** For the region check and the load index, Δt is the
+mean within-day interval between answered regular prompts, gap / `opportunity`, computed per schedule. Probes are
+not counted in Δt.
+
+**R6 (2026-12-09, audit B1). Probes and opportunity (§3.3).** `opportunity` also applies to event-triggered
+prompts, through `probe_opportunity` (default equal to `opportunity`); a thinned probe does not happen and carries
+no choice. Approved by the author 2026-12-09. Implemented by a planner copy of the frozen event loop, tested
+identical to the frozen generator when `probe_opportunity = 1`. The frozen file is not edited.
+
+**R7 (2026-12-09, audit B2). Budget matching (§3.4).** Matching at equal expected answered prompts may shorten or
+lengthen a schedule (days for day schedules, T for paper schedules), with the smallest number of regular prompts
+that reaches the reference's budget (rule of `calibrate_T`). The report shows regular prompts and days run per
+schedule. A custom schedule cannot be lengthened; if it cannot be matched it is labelled "unmatched" and a warning
+is printed. Layer 3 uses the same matching, as Study 2 did.
+
+**R8 (2026-12-09, handoff deviation 8). V1d intervals.** The planner's intervals do not include the Monte Carlo
+error of C13g, so the gate is stricter than intended (conservative). Reported as is; a secondary line combining
+both variances (C13g stores `boot_se_alpha` per scheme) may be added to the validation report, not to the gate.
+
+Independence note: the auditor also wrote the corrections; a short check of B1–B3 in a new session is required
+before release.
