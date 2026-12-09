@@ -206,8 +206,8 @@ Proposition 2 separates the two levers. In every cell where G2b fails:
 - it still has *more* lag dispersion: CV ratio from 1.06 to 2.10.
 
 In the holding cells, the median W ratio is 3.8. The failure is a collapse of W, not of CV. One example is the
-cell (β = 0.5, α = 1.5, δΔt = 0.25, κ = 0.7): mean p is 0.96 under fixed and 0.99 under eventcont, and W is 8.8
-against 1.8.
+cell (β = 0.5, α = 1.5, δΔt = 0.25, κ = 0.7): mean p is 0.96 under fixed and 0.99 under eventcont, and W is 8.7
+against 1.8 (`out/c13g_ceiling.csv`, `out/c13g/cell_17.json`).
 
 The diagnosis is not a classifier. Some holding cells also have a W ratio below 1, down to 0.13, because
 dispersion compensates there. Neither mean p under fixed nor load alone separates holding from failing cells

@@ -79,11 +79,13 @@ G2b, G2c and G7, the following were added to describe the failure region. None o
   load = α·κ/(δΔt).
 - The W/CV decomposition of eventcont relative to fixed (Proposition 2) in holding and failing cells.
 - `analitico/fig_c13g.py` → `out/fig_c13g_carga.png`.
+- `c13g_ceiling.py` extended (2026-12-08, after the independent audit, finding C2) with mean p and mean p(1−p)
+  under eventcont at the cell's eventcont T_reg, separate seed stream 20261215; the fixed columns are unchanged.
 
 The §3 rule says that a claim that does not hold everywhere is stated by factor levels. The paper does this,
 and gives the load index only as a post hoc summary of those factor-level statements.
 
 **D3 (2026-12-08, after the independent audit, finding C1). Full-rank check (post hoc, no new simulation).**
 `c13g_fullrank.py` reads the committed cell files and reports the smallest eigenvalue of the full 3×3 per-signal
-information per schedule (`out/c13g_fullrank.csv`). Over 1,377 schedules × cells the smallest eigenvalue is
+information per schedule (`out/c13g_fullrank.csv`). Over the 1,377 schedule-cell combinations (17 schedules × 81 cells) the smallest eigenvalue is
 5.6·10⁻⁵ (cell 54, fixed) and the largest condition number 2.7·10³.
