@@ -19,7 +19,7 @@ main() {
   local label="${1:-}" from="${2:-}" to="${3:-}" mode="${4:-}"
   if [ -z "$label" ] || [ -z "$from" ] || [ -z "$to" ] || [ -z "$mode" ]; then
     echo "usage: FROZEN_HASH=<commit> run_shard.sh <label> <rep_from> <rep_to> <pilot|calibrate|mini|study2|study2check>" >&2; return 2; fi
-  case "$mode" in pilot|calibrate|mini|study2|study2check|study2b|study2bcheck|study2c|study2ccheck|rho0s2|rho0s2b|rho0check) ;; *) echo "bad mode (see header)" >&2; return 2;; esac
+  case "$mode" in pilot|calibrate|mini|study2|study2check|study2b|study2bcheck|study2c|study2ccheck|study2d|study2dcheck|rho0s2|rho0s2b|rho0check) ;; *) echo "bad mode (see header)" >&2; return 2;; esac
   [[ "$label" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "label: letters, digits, . _ - only" >&2; return 2; }
   [[ "$from" =~ ^[0-9]+$ && "$to" =~ ^[0-9]+$ && "$from" -le "$to" ]] || { echo "bad rep range" >&2; return 2; }
   : "${FROZEN_HASH:?FROZEN_HASH must be set}"
@@ -37,6 +37,9 @@ main() {
     study2c|study2ccheck)
     branch="study2c-shard-$label"; runner="run_study2.R"; rmode="study2c"; [ "$mode" = "study2ccheck" ] && rmode="check2c"
     frozen_paths="R stan run_study2.R analyze_study2c.R planejador/V5_study2c";;
+    study2d|study2dcheck)
+    branch="study2d-shard-$label"; runner="run_study2.R"; rmode="study2d"; [ "$mode" = "study2dcheck" ] && rmode="check2d"
+    frozen_paths="R stan run_study2.R analyze_study2d.R planejador/V2_sens_tau";;
     rho0s2|rho0s2b|rho0check)
     branch="rho0-shard-$label"; runner="run_study2.R"; rmode="$mode"; [ "$mode" = "rho0check" ] && rmode="checkrho0"
     frozen_paths="R stan run_study2.R analyze_refit_rho0.R";;
@@ -53,6 +56,8 @@ main() {
     study2bcheck) outdir="results/study2b_check";         arms="fixed random";;
     study2c)     outdir="results/study2c";                arms="fixed random eventcont";;
     study2ccheck) outdir="results/study2c_check";         arms="fixed random eventcont";;
+    study2d)     outdir="results/study2d";                arms="fixed random";;
+    study2dcheck) outdir="results/study2d_check";         arms="fixed random";;
     rho0s2)      outdir="results/rho0_study2";            arms="fixed random";;
     rho0s2b)     outdir="results/rho0_study2b";           arms="fixed random";;
     rho0check)   outdir="results/rho0_check";             arms="fixed random";;
