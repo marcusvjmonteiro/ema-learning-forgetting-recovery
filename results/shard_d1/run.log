@@ -42,3 +42,8 @@ See https://mc-stan.org/misc/warnings for details.
 [15:57:29] random rep 9 done in 254 s (converged: TRUE)
 [16:04:05] fixed rep 10 done in 396 s (converged: FALSE)
 [16:10:09] random rep 10 done in 364 s (converged: TRUE)
+[16:17:33] fixed rep 11 done in 444 s (converged: TRUE)
+[16:21:42] random rep 11 done in 249 s (converged: TRUE)
+[16:28:14] fixed rep 12 done in 392 s (converged: FALSE)
+[16:32:22] random rep 12 done in 248 s (converged: TRUE)
+[16:44:39] fixed rep 13 done in 737 s (converged: FALSE)
