@@ -1,1 +1,30 @@
 [run_shard 2026-12-21T14:13:25Z] label=dchk mode=study2dcheck reps=1..2 total_files=4 branch=study2d-shard-dchk frozen=22544e5bd70f937206503a186c5fb72ec607bd9b
+remote: 
+remote: Create a pull request for 'study2d-shard-dchk' on GitHub by visiting:        
+remote:      https://github.com/marcusvjmonteiro/ema-learning-forgetting-recovery/pull/new/study2d-shard-dchk        
+remote: 
+[run_shard 2026-12-21T14:13:26Z] attempt 1 (done 0/4)
+[run_study2] mode=check2d reps 1..2 fit: chains=2 iter_warmup=300 iter_sampling=300 adapt_delta=0.9 -> results/study2d_check
+Warning: 1 of 600 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[14:13:36] fixed rep 1 done in 9 s (converged: FALSE)
+Warning: 1 of 600 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[14:13:40] random rep 1 done in 5 s (converged: FALSE)
+[14:13:47] fixed rep 2 done in 7 s (converged: FALSE)
+[14:13:53] random rep 2 done in 6 s (converged: FALSE)
+
+Technical check: pipeline OK if no 'fit_failed' rows and every scheme has files.
+
+ fixed random 
+     2      2 
+
+FALSE 
+   80 
+     arm n_signals
+1  fixed        40
+2 random        40
+[1] NA
+[run_shard 2026-12-21T14:13:57Z] attempt 1 exit=0 done 4/4
