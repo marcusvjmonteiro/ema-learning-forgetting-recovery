@@ -30,3 +30,15 @@ See https://mc-stan.org/misc/warnings for details.
 [15:25:27] random rep 19 done in 261 s (converged: TRUE)
 [15:32:44] fixed rep 20 done in 437 s (converged: FALSE)
 [15:37:13] random rep 20 done in 269 s (converged: TRUE)
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[15:45:31] fixed rep 21 done in 498 s (converged: FALSE)
+[15:50:01] random rep 21 done in 270 s (converged: TRUE)
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[15:58:11] fixed rep 22 done in 489 s (converged: FALSE)
+[16:02:57] random rep 22 done in 287 s (converged: TRUE)
+[16:08:09] fixed rep 23 done in 312 s (converged: TRUE)
+[16:12:57] random rep 23 done in 288 s (converged: TRUE)
