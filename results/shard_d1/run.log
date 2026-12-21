@@ -47,3 +47,5 @@ See https://mc-stan.org/misc/warnings for details.
 [16:28:14] fixed rep 12 done in 392 s (converged: FALSE)
 [16:32:22] random rep 12 done in 248 s (converged: TRUE)
 [16:44:39] fixed rep 13 done in 737 s (converged: FALSE)
+[16:49:02] random rep 13 done in 263 s (converged: TRUE)
+[run_shard 2026-12-21T16:49:06Z] attempt 1 exit=0 done 26/26
