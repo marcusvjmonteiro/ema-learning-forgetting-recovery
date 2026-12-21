@@ -25,3 +25,8 @@ Warning: 2 of 8000 (0.0%) transitions ended with a divergence.
 See https://mc-stan.org/misc/warnings for details.
 
 [15:12:31] fixed rep 18 done in 506 s (converged: FALSE)
+[15:16:52] random rep 18 done in 261 s (converged: TRUE)
+[15:21:06] fixed rep 19 done in 254 s (converged: FALSE)
+[15:25:27] random rep 19 done in 261 s (converged: TRUE)
+[15:32:44] fixed rep 20 done in 437 s (converged: FALSE)
+[15:37:13] random rep 20 done in 269 s (converged: TRUE)
