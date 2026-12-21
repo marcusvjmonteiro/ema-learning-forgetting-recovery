@@ -1,1 +1,15 @@
 [run_shard 2026-12-21T14:15:46Z] label=d1 mode=study2d reps=1..13 total_files=26 branch=study2d-shard-d1 frozen=22544e5bd70f937206503a186c5fb72ec607bd9b
+remote: 
+remote: Create a pull request for 'study2d-shard-d1' on GitHub by visiting:        
+remote:      https://github.com/marcusvjmonteiro/ema-learning-forgetting-recovery/pull/new/study2d-shard-d1        
+remote: 
+[run_shard 2026-12-21T14:15:48Z] attempt 1 (done 0/26)
+[run_study2] mode=study2d reps 1..13 fit: chains=4 iter_warmup=1000 iter_sampling=2000 adapt_delta=0.95 -> results/study2d
+[14:20:06] fixed rep 1 done in 258 s (converged: FALSE)
+[14:24:44] random rep 1 done in 278 s (converged: FALSE)
+Warning: 2 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[14:31:54] fixed rep 2 done in 430 s (converged: FALSE)
+[14:36:34] random rep 2 done in 280 s (converged: TRUE)
+[14:44:21] fixed rep 3 done in 467 s (converged: FALSE)
