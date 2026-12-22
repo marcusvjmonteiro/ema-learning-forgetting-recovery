@@ -1,0 +1,51 @@
+[run_shard 2026-12-09T16:08:28Z] label=e2b4 mode=study2b reps=19..25 total_files=14 branch=study2b-shard-e2b4 frozen=0fda26bd1a1bb03083a28b4e13fa218c37bcdebd
+remote: 
+remote: Create a pull request for 'study2b-shard-e2b4' on GitHub by visiting:        
+remote:      https://github.com/marcusvjmonteiro/ema-learning-forgetting-recovery/pull/new/study2b-shard-e2b4        
+remote: 
+[run_shard 2026-12-09T16:08:30Z] attempt 1 (done 0/14)
+[run_study2] mode=study2b reps 19..25 fit: chains=4 iter_warmup=1000 iter_sampling=2000 adapt_delta=0.95 -> results/study2b
+Warning: 2 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[16:37:23] fixed rep 19 done in 1733 s (converged: FALSE)
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/RtmpLz677r/model-29dc49ede483.stan', line 22, column 4 to column 62) (in '/tmp/RtmpLz677r/model-29dc49ede483.stan', line 100, column 4 to line 101, column 51)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+[17:03:56] random rep 19 done in 1592 s (converged: TRUE)
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/RtmpLz677r/model-29dc49ede483.stan', line 22, column 4 to column 62) (in '/tmp/RtmpLz677r/model-29dc49ede483.stan', line 100, column 4 to line 101, column 51)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+[17:37:17] fixed rep 20 done in 2001 s (converged: FALSE)
+[17:56:17] random rep 20 done in 1140 s (converged: TRUE)
+[18:31:02] fixed rep 21 done in 2086 s (converged: FALSE)
+[18:49:17] random rep 21 done in 1095 s (converged: TRUE)
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/RtmpLz677r/model-29dc49ede483.stan', line 22, column 4 to column 62) (in '/tmp/RtmpLz677r/model-29dc49ede483.stan', line 100, column 4 to line 101, column 51)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Warning: 10 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[19:26:55] fixed rep 22 done in 2258 s (converged: FALSE)
+[19:46:43] random rep 22 done in 1188 s (converged: TRUE)
+[20:19:20] fixed rep 23 done in 1957 s (converged: FALSE)
+[20:41:21] random rep 23 done in 1321 s (converged: FALSE)
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[21:14:04] fixed rep 24 done in 1962 s (converged: FALSE)
+[21:27:32] random rep 24 done in 809 s (converged: TRUE)
+[21:48:17] fixed rep 25 done in 1245 s (converged: TRUE)
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/RtmpLz677r/model-29dc49ede483.stan', line 22, column 4 to column 62) (in '/tmp/RtmpLz677r/model-29dc49ede483.stan', line 100, column 4 to line 101, column 51)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+[22:04:10] random rep 25 done in 952 s (converged: TRUE)
+[run_shard 2026-12-09T22:04:14Z] attempt 1 exit=0 done 14/14
