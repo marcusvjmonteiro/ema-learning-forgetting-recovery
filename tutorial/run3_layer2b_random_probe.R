@@ -1,0 +1,7 @@
+library(emaconsequence)
+set.seed(1)
+p <- m3_elicit(p0 = 0.30, p1 = c(0.45, 0.65), half_life = c(1, 6), kappa = 0.7)
+rp <- ema_schedule(14, 5, type = "random", probe_lag = 0.25, opportunity = 0.6)
+b <- prompts_needed(rp, p, budgets = c(14, 28, 56), n_persons = 150, grid_n = 2)
+print(b$curve[, c("point","budget","prompts","spearman_alpha","spearman_logdelta")], row.names = FALSE)
+print(b$grid)

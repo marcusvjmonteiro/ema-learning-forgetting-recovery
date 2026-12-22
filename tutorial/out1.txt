@@ -1,0 +1,144 @@
+M3 parameters (elicited)
+  baseline probability p0:            0.3
+  probability just after consequence: 0.45 to 0.65
+  half-life of the effect (hours):    1 to 6
+  share of occurrences with consequence (kappa): 0.7
+  person-level SDs: tau_alpha = 0.250, tau_logdelta = 0.500, tau_beta = 0.200; rho = 0.00
+Design check (analytic; 60 simulated histories per point)
+
+Model M3 (regime R1): at each answered prompt that finds the person in
+the choice situation, the log-odds of the target behaviour is beta
+plus, for each earlier occurrence followed by the consequence, a jump
+alpha that decays exponentially at rate delta in clock time (half-life
+log(2)/delta), overnight included unless night_decay = FALSE.
+Consequences are recorded without error; no saturation; beta constant
+over the study; person-level alpha, log delta and beta are normal.
+alpha = 0.65 to 1.47 (choice probability p0 = 0.3 with no recent consequence; p1 = 0.45 to 0.65 right after one)
+delta = 0.116 to 0.693 per hour (half-life 1 to 6 h); beta = -0.85 to -0.85; kappa = 0.7
+
+fixed +  [evidence: analytic + finite-sample at one cell (Study 2, no night)]
+  answered prompts/person 42.0; occurrences/person 14.1; consequences/person 9.8 (10th pct 5)
+  mean choice probability within half a half-life after a consequence: 0.44 to 0.64
+stratified +  [evidence: no evidence yet (computed with the same calculus)]
+  answered prompts/person 42.1; occurrences/person 13.9; consequences/person 9.5 (10th pct 5)
+  mean choice probability within half a half-life after a consequence: 0.42 to 0.66
+probe +  [evidence: no evidence yet (computed with the same calculus)]
+  answered prompts/person 50.5 (of which event-triggered 8.4, 0.6 per day); occurrences/person 18.6; consequences/person 13.1 (10th pct 7)
+  mean choice probability within half a half-life after a consequence: 0.43 to 0.75
+
+  fixed: 2 of 4 grid points outside the validated box; load index 0.16
+  to 2.22.
+  stratified: 2 of 4 grid points outside the validated box; load index
+  0.16 to 2.22.
+  probe: 2 of 4 grid points outside the validated box; load index 0.16
+  to 2.22.
+  Validated box of the paper's analytic checks: delta*gap in [0.25, 1],
+  kappa in [0.4, 1], beta in [-1.5, 0.5], alpha in [0.5, 1.5]; gap =
+  mean interval between answered prompts within the day.
+  Rows marked +: extrapolation: computed with the same model, not
+  validated by the paper's checks.
+  Load index alpha*kappa/(delta*gap): post hoc summary from a grid of
+  81 cells; in that grid and in 16 new cells, event-triggered probes
+  never lost to a fixed schedule when load < 2. Load >= 2 is not a
+  failure prediction. The index ignores beta.
+  Not covered by the paper's checks (no analytic or finite-sample check
+  of the paper includes these features):
+  fixed: day structure (night gap); opportunity < 1.
+  stratified: day structure (night gap); opportunity < 1.
+  probe: day structure (night gap); opportunity < 1; probe_opportunity
+  < 1.
+  The numbers are computed with the same model and are not wrong for
+  that reason; simulated recovery (layer 3) is the remedy.
+Schedule comparison (analytic, per person; matched on answered prompts; reference: fixed)
+4 grid point(s), 100 histories each, 100 bootstrap resamples
+
+Model M3 (regime R1): at each answered prompt that finds the person in
+the choice situation, the log-odds of the target behaviour is beta
+plus, for each earlier occurrence followed by the consequence, a jump
+alpha that decays exponentially at rate delta in clock time (half-life
+log(2)/delta), overnight included unless night_decay = FALSE.
+Consequences are recorded without error; no saturation; beta constant
+over the study; person-level alpha, log delta and beta are normal.
+alpha = 0.65 to 1.47 (choice probability p0 = 0.3 with no recent consequence; p1 = 0.45 to 0.65 right after one)
+delta = 0.116 to 0.693 per hour (half-life 1 to 6 h); beta = -0.85 to -0.85; kappa = 0.7
+
+ schedule    regular days      prompts se_alpha     se_alpha_tau rel_se_alpha
+ probe+      57-59   11.4-11.8 42.4    0.728-1.524  2.91-6.09    0.04-0.56   
+ stratified+ 70      14.0-14.0 41.9    1.351-6.641  5.40-26.56   0.16-0.98   
+ fixed+      70      14.0-14.0 41.9    1.381-36.362 5.52-145.45  1.00-1.00   
+ halflife_x probes cor  CV   worst_loss
+ 2.17->100  7.3    0.64 0.90 1.00      
+ 3.63->100  0.0    0.77 0.67 4.77      
+ 3.85->100  0.0    0.87 0.40 26.10     
+ evidence                                                
+ no evidence yet (computed with the same calculus)       
+ no evidence yet (computed with the same calculus)       
+ analytic + finite-sample at one cell (Study 2, no night)
+
+Ranges are over the grid. regular/days: scheduled regular prompts and days after budget matching.
+se_alpha_tau = SE(alpha) / between-person SD of alpha: near or above 1, persons cannot be told apart on alpha.
+halflife_x: the half-life is known within a factor exp(SE(log delta));
+">100" means the half-life is not estimable with that schedule at some point of the grid.
+Robust choice (smallest worst-case SE(alpha) relative to the best schedule at each point): probe
+
+  fixed: 2 of 4 grid points outside the validated box; load index 0.16
+  to 2.22.
+  stratified: 2 of 4 grid points outside the validated box; load index
+  0.16 to 2.22.
+  probe: 2 of 4 grid points outside the validated box; load index 0.16
+  to 2.22.
+  Validated box of the paper's analytic checks: delta*gap in [0.25, 1],
+  kappa in [0.4, 1], beta in [-1.5, 0.5], alpha in [0.5, 1.5]; gap =
+  mean interval between answered prompts within the day.
+  Rows marked +: extrapolation: computed with the same model, not
+  validated by the paper's checks.
+  Load index alpha*kappa/(delta*gap): post hoc summary from a grid of
+  81 cells; in that grid and in 16 new cells, event-triggered probes
+  never lost to a fixed schedule when load < 2. Load >= 2 is not a
+  failure prediction. The index ignores beta.
+  Not covered by the paper's checks (no analytic or finite-sample check
+  of the paper includes these features):
+  fixed: day structure (night gap); opportunity < 1.
+  stratified: day structure (night gap); opportunity < 1.
+  probe: day structure (night gap); opportunity < 1; probe_opportunity
+  < 1.
+  The numbers are computed with the same model and are not wrong for
+  that reason; simulated recovery (layer 3) is the remedy.
+  point                   ordering
+1     1 probe < stratified < fixed
+2     2 probe < stratified < fixed
+3     3 probe < stratified < fixed
+4     4 probe < stratified < fixed
+Predicted reliability (approximate; 150 simulated persons per budget and point)
+
+Model M3 (regime R1): at each answered prompt that finds the person in
+the choice situation, the log-odds of the target behaviour is beta
+plus, for each earlier occurrence followed by the consequence, a jump
+alpha that decays exponentially at rate delta in clock time (half-life
+log(2)/delta), overnight included unless night_decay = FALSE.
+Consequences are recorded without error; no saturation; beta constant
+over the study; person-level alpha, log delta and beta are normal.
+alpha = 0.65 to 1.47 (choice probability p0 = 0.3 with no recent consequence; p1 = 0.45 to 0.65 right after one)
+delta = 0.116 to 0.693 per hour (half-life 1 to 6 h); beta = -0.85 to -0.85; kappa = 0.7
+
+Target Spearman for alpha: 0.70
+
+  point 1: target not reached within the budgets evaluated
+  point 2: target not reached within the budgets evaluated
+  point 3: target not reached within the budgets evaluated
+  point 4: target not reached within the budgets evaluated
+  (Predictions for log delta are in $curve; they are less validated than those for alpha.)
+
+  Checked against full Bayesian fits at two cells only (100 people,
+  about 100 and about 300 prompts each; seven comparisons), this
+  approximation was higher than the observed Spearman of alpha by 0.02
+  to 0.16 (mean 0.07) when fits that did not converge count as zero,
+  and by 0.02 to 0.06 among converged fits (six comparisons). Most of
+  the gap is fits that fail to converge, which it ignores; it was
+  smallest where every fit converged. Both cells share one parameter
+  point (beta -0.5, alpha 1, delta * gap 0.5, kappa 0.7) with no night
+  gap and every prompt answered; the offset is not known for other
+  parameter values, schedules with a day structure, missed prompts, or
+  other numbers of people, so the curve is an upper guide, not a
+  forecast.
+elapsed 6.300637 secs 

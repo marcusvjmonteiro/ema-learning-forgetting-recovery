@@ -1,0 +1,17 @@
+{
+  "title": "Code, simulation outputs and analysis scripts for \"How strongly does a consequence act, and for how long? A design planner for person-level learning and forgetting in ecological momentary assessment\"",
+  "upload_type": "software",
+  "description": "Simulation code, per-replication outputs (Studies 1, 2, 2b and 2d), analysis scripts, preregistration amendments, analytic checks, layer-2b sensitivity grid, figure script and tutorial scripts for the manuscript submitted to Behavior Research Methods. The design planner itself is the R package emaconsequence, archived separately (https://doi.org/10.5281/zenodo.25028518). See README.md, section 'The paper: where everything is'.",
+  "creators": [
+    {
+      "name": "Jordão Monteiro, Marcus Vinícius",
+      "affiliation": "Centro Universitário do Estado do Pará (CESUPA)"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["ecological momentary assessment", "study design", "identifiability", "reinforcement", "simulation", "Fisher information"],
+  "related_identifiers": [
+    {"identifier": "10.17605/OSF.IO/SMZTQ", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.25028519", "relation": "requires", "scheme": "doi"}
+  ]
+}
