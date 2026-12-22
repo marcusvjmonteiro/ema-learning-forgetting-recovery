@@ -1,0 +1,22 @@
+{
+  "label": "e2s3",
+  "mode": "study2",
+  "rep_range": [51, 75],
+  "files_done": 100,
+  "files_total": 100,
+  "last_rep": 75,
+  "time_utc": "2026-12-09T00:09:02Z",
+  "code_hash": "1315c6c4ad4abe24c468a0136c035a5940710e05",
+  "frozen_hash": "eb531276eeb9d6698a0ecd4c62b807f7529b7a49",
+  "R": "R version 4.6.2 (2026-10-29)",
+  "cmdstan": "2.40.0",
+  "nproc": 4,
+  "uname": "Linux 6.18.44-fc-v1362 x86_64",
+  "P2_WARMUP": "1000 (default)",
+  "P2_SAMPLING": "1000 (default)",
+  "P2_THREADS": "1 (default)",
+  "attempts": 1,
+  "status": "done",
+  "first_error": "",
+  "push_note": ""
+}
