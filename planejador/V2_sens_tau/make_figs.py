@@ -1,6 +1,7 @@
 # Figures for P2 manuscript v2. Data: Study 2 / 2b per-replication CSVs (shard branches), layer-2b grid (sens_tau.csv).
 import glob, os, numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
+plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42})   # embed TrueType fonts (Springer production)
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": "#666666", "axes.labelcolor": "#191919",
                      "xtick.color": "#666666", "ytick.color": "#666666", "axes.spines.top": False, "axes.spines.right": False})
 C = {"fixed": "#257de0", "random": "#f47230", "twolag": "#00b894", "eventcont": "#6a4ce2"}
