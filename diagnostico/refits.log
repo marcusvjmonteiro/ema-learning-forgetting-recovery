@@ -1,0 +1,224 @@
+[refits] 60 ajustes na fila
+Warning: 67 of 8000 (1.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[12:10:13] FALHA rep 10 off 0: conv_loc = FALSE 620s
+Warning: 62 of 8000 (1.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[12:16:26] FALHA rep 10 off 1000: conv_loc = FALSE 373s
+Warning: 47 of 8000 (1.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[12:22:38] FALHA rep 13 off 0: conv_loc = FALSE 372s
+Warning: 7 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[12:27:00] FALHA rep 13 off 1000: conv_loc = TRUE 262s
+[12:33:47] FALHA rep 33 off 0: conv_loc = FALSE 407s
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[12:40:53] FALHA rep 33 off 1000: conv_loc = TRUE 426s
+Warning: 10 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[12:48:07] FALHA rep 51 off 0: conv_loc = FALSE 434s
+Warning: 9 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[12:55:53] FALHA rep 51 off 1000: conv_loc = FALSE 466s
+Warning: 22 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[13:03:10] FALHA rep 57 off 0: conv_loc = FALSE 437s
+Warning: 136 of 8000 (2.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[13:10:34] FALHA rep 57 off 1000: conv_loc = FALSE 444s
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[13:17:27] CONTROLE rep 1 off 0: conv_loc = TRUE 414s
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[13:23:59] CONTROLE rep 3 off 0: conv_loc = TRUE 391s
+[13:32:54] FALHA rep 61 off 0: conv_loc = FALSE 535s
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/RtmplcfpPK/model-2bd641e4d0bd.stan', line 22, column 4 to column 62) (in '/tmp/RtmplcfpPK/model-2bd641e4d0bd.stan', line 100, column 4 to line 101, column 51)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[13:40:10] FALHA rep 61 off 1000: conv_loc = TRUE 436s
+Warning: 38 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[13:47:06] FALHA rep 63 off 0: conv_loc = FALSE 417s
+Warning: 3 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[13:54:08] FALHA rep 63 off 1000: conv_loc = TRUE 422s
+Warning: 63 of 8000 (1.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[14:09:17] FALHA rep 77 off 0: conv_loc = FALSE 909s
+Warning: 126 of 8000 (2.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[14:19:03] FALHA rep 77 off 1000: conv_loc = FALSE 586s
+[refits] 60 ajustes na fila
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[16:17:25] FALHA rep 85 off 0: conv_loc = FALSE 275s
+[refits] 60 ajustes na fila
+[18:00:52] FALHA rep 85 off 1000: conv_loc = FALSE 359s
+Warning: 24 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[18:07:49] FALHA rep 90 off 0: conv_loc = FALSE 417s
+Warning: 12 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[18:14:19] FALHA rep 90 off 1000: conv_loc = TRUE 390s
+[18:21:45] CONTROLE rep 5 off 0: conv_loc = TRUE 445s
+[18:26:32] CONTROLE rep 7 off 0: conv_loc = TRUE 288s
+Warning: 42 of 8000 (1.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[18:32:45] FALHA rep 93 off 0: conv_loc = FALSE 373s
+Warning: 20 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[18:38:37] FALHA rep 93 off 1000: conv_loc = TRUE 352s
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[18:43:02] FALHA rep 111 off 0: conv_loc = FALSE 264s
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[18:48:45] FALHA rep 111 off 1000: conv_loc = FALSE 343s
+Warning: 53 of 8000 (1.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[18:56:37] FALHA rep 120 off 0: conv_loc = FALSE 473s
+Warning: 31 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[19:03:40] FALHA rep 120 off 1000: conv_loc = TRUE 423s
+[19:09:54] FALHA rep 136 off 0: conv_loc = FALSE 374s
+[19:15:48] FALHA rep 136 off 1000: conv_loc = FALSE 355s
+Warning: 145 of 8000 (2.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[19:22:24] FALHA rep 142 off 0: conv_loc = FALSE 396s
+Warning: 29 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[19:28:55] FALHA rep 142 off 1000: conv_loc = TRUE 391s
+[19:34:13] CONTROLE rep 9 off 0: conv_loc = TRUE 318s
+Warning: 13 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[19:42:16] CONTROLE rep 11 off 0: conv_loc = TRUE 483s
+Warning: 183 of 8000 (2.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[19:50:28] FALHA rep 143 off 0: conv_loc = FALSE 492s
+Warning: 12 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[20:03:09] FALHA rep 143 off 1000: conv_loc = TRUE 761s
+Warning: 8 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[20:11:14] FALHA rep 145 off 0: conv_loc = FALSE 485s
+Warning: 4 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[20:17:48] FALHA rep 145 off 1000: conv_loc = FALSE 394s
+Warning: 143 of 8000 (2.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[20:28:40] FALHA rep 153 off 0: conv_loc = FALSE 652s
+Warning: 139 of 8000 (2.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[20:35:11] FALHA rep 153 off 1000: conv_loc = FALSE 392s
+[20:41:44] FALHA rep 162 off 0: conv_loc = FALSE 393s
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[20:47:36] FALHA rep 162 off 1000: conv_loc = FALSE 352s
+Warning: 58 of 8000 (1.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[20:54:14] FALHA rep 172 off 0: conv_loc = FALSE 398s
+Warning: 27 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[21:00:18] FALHA rep 172 off 1000: conv_loc = TRUE 364s
+Warning: 10 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[21:06:44] CONTROLE rep 15 off 0: conv_loc = TRUE 386s
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/RtmplcfpPK/model-2bd641e4d0bd.stan', line 22, column 4 to column 62) (in '/tmp/RtmplcfpPK/model-2bd641e4d0bd.stan', line 100, column 4 to line 101, column 51)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[21:13:40] CONTROLE rep 17 off 0: conv_loc = TRUE 416s
+Warning: 38 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[21:26:02] FALHA rep 173 off 0: conv_loc = FALSE 742s
+Warning: 43 of 8000 (1.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[21:47:27] FALHA rep 173 off 1000: conv_loc = FALSE 1285s
+Warning: 10 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[21:53:46] FALHA rep 186 off 0: conv_loc = FALSE 379s
+Warning: 8 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[22:03:37] FALHA rep 186 off 1000: conv_loc = FALSE 590s
+Warning: 96 of 8000 (1.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[22:09:12] FALHA rep 187 off 0: conv_loc = FALSE 335s
+Warning: 5 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[22:15:08] FALHA rep 187 off 1000: conv_loc = TRUE 356s
+Warning: 114 of 8000 (1.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[22:23:36] FALHA rep 194 off 0: conv_loc = FALSE 509s
+Warning: 40 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[22:33:01] FALHA rep 194 off 1000: conv_loc = TRUE 565s
+[22:39:08] FALHA rep 198 off 0: conv_loc = FALSE 366s
+Warning: 2 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[22:44:58] FALHA rep 198 off 1000: conv_loc = FALSE 350s
+Warning: 24 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[22:50:29] CONTROLE rep 19 off 0: conv_loc = TRUE 331s
+Warning: 2 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[22:56:48] CONTROLE rep 21 off 0: conv_loc = TRUE 379s
+[refits] fim

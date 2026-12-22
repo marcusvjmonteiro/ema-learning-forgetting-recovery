@@ -1,0 +1,4 @@
+"grupo","n_signals_med_min_max","n_occ_med_min_max"
+"FALHAS (25, CSV)","100.0 [100.0; 116.5]","54.6 [50.5; 81.9]"
+"Controles (10, CSV)","100.0 [100.0; 116.7]","56.8 [52.3; 82.4]"
+"Demais convergidas (175, CSV)","100.0 [100.0; 119.8]","55.6 [50.4; 90.0]"
