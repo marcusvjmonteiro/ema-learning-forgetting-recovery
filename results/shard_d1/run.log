@@ -1,0 +1,51 @@
+[run_shard 2026-12-21T14:15:46Z] label=d1 mode=study2d reps=1..13 total_files=26 branch=study2d-shard-d1 frozen=22544e5bd70f937206503a186c5fb72ec607bd9b
+remote: 
+remote: Create a pull request for 'study2d-shard-d1' on GitHub by visiting:        
+remote:      https://github.com/marcusvjmonteiro/ema-learning-forgetting-recovery/pull/new/study2d-shard-d1        
+remote: 
+[run_shard 2026-12-21T14:15:48Z] attempt 1 (done 0/26)
+[run_study2] mode=study2d reps 1..13 fit: chains=4 iter_warmup=1000 iter_sampling=2000 adapt_delta=0.95 -> results/study2d
+[14:20:06] fixed rep 1 done in 258 s (converged: FALSE)
+[14:24:44] random rep 1 done in 278 s (converged: FALSE)
+Warning: 2 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[14:31:54] fixed rep 2 done in 430 s (converged: FALSE)
+[14:36:34] random rep 2 done in 280 s (converged: TRUE)
+[14:44:21] fixed rep 3 done in 467 s (converged: FALSE)
+[14:49:02] random rep 3 done in 281 s (converged: TRUE)
+[14:57:22] fixed rep 4 done in 500 s (converged: FALSE)
+[15:01:43] random rep 4 done in 261 s (converged: TRUE)
+Warning: 1 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[15:08:44] fixed rep 5 done in 420 s (converged: FALSE)
+[15:12:53] random rep 5 done in 249 s (converged: TRUE)
+Warning: 7 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[15:19:47] fixed rep 6 done in 414 s (converged: FALSE)
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: Exception: bernoulli_logit_lpmf: Logit transformed probability parameter[1] is -nan, but must be not nan! (in '/tmp/RtmpaCYSvB/model-2b9d767c6330.stan', line 22, column 4 to column 62) (in '/tmp/RtmpaCYSvB/model-2b9d767c6330.stan', line 100, column 4 to line 101, column 51)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+[15:23:41] random rep 6 done in 234 s (converged: TRUE)
+Warning: 2 of 8000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[15:31:09] fixed rep 7 done in 448 s (converged: FALSE)
+[15:35:17] random rep 7 done in 248 s (converged: TRUE)
+[15:41:46] fixed rep 8 done in 389 s (converged: TRUE)
+[15:45:55] random rep 8 done in 249 s (converged: TRUE)
+[15:53:16] fixed rep 9 done in 440 s (converged: FALSE)
+[15:57:29] random rep 9 done in 254 s (converged: TRUE)
+[16:04:05] fixed rep 10 done in 396 s (converged: FALSE)
+[16:10:09] random rep 10 done in 364 s (converged: TRUE)
+[16:17:33] fixed rep 11 done in 444 s (converged: TRUE)
+[16:21:42] random rep 11 done in 249 s (converged: TRUE)
+[16:28:14] fixed rep 12 done in 392 s (converged: FALSE)
+[16:32:22] random rep 12 done in 248 s (converged: TRUE)
+[16:44:39] fixed rep 13 done in 737 s (converged: FALSE)
+[16:49:02] random rep 13 done in 263 s (converged: TRUE)
+[run_shard 2026-12-21T16:49:06Z] attempt 1 exit=0 done 26/26
