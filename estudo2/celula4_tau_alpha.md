@@ -2,6 +2,9 @@
 
 **Status:** especificação escrita em 2026-12-19, **antes** de qualquer ajuste desta célula, depois da grade exploratória da camada 2b sobre τα e τlogδ (`planejador/V2_sens_tau/`; `claude/p2-sensibilidade-tau-v2.md` no Project). Exploratória, posterior ao registro, **fora** do registro OSF SMZTQ. **Não rodada.** Código na branch local `validacao-v2` (sem push).
 
+> **Nota de status (2026-12-23).** O status acima é o de 19/12 e fica como registro. Esta célula foi rodada depois como Estudo 2d (shards d1 e d2, 21/12/2026), e o resultado está na §6.5 do artigo. A especificação e as previsões estavam públicas no GitHub (branch `validacao-v2`, commit 22544e5) antes do primeiro ajuste; o push da branch já foi feito.
+
+
 ## 1. Pergunta e motivo
 O τα = 0,25 dos estudos foi uma proposta sem base empírica (plano ADEMP). Na grade da camada 2b, com τα = 0,5 (τlogδ 0,5), o guia superior do Spearman de α fica acima do limiar registrado em random (0,725) e abaixo em fixed (0,602). Descontado o otimismo já medido (0,02 a 0,16), a camada 2b não decide se random atinge 0,70. Pergunta: **com τα = 0,5, o ajuste completo de random chega ao limiar registrado de 0,70?**
 

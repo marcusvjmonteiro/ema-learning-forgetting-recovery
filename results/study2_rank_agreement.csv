@@ -1,0 +1,5 @@
+"scheme","asymptotic_se_alpha","observed_spearman_alpha","rank_se","rank_spearman_desc","spearman_rank_agreement"
+"fixed",1.047,0.308236783678368,4,4,0.8
+"random",0.531,0.45321296129613,2,1,0.8
+"twolag",0.641,0.35180198019802,3,3,0.8
+"eventcont",0.513,0.441584638463846,1,2,0.8

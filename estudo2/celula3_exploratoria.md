@@ -2,6 +2,9 @@
 
 **Status:** especificação escrita em 2026-12-19, **antes** de qualquer ajuste desta célula (cópia de `claude/p2-celula3-validacao-especificacao.md` no Project, com a §7 atualizada para o código desta branch). Exploratória, posterior ao registro, **fora** do registro OSF SMZTQ. Nenhuma hipótese e nenhuma decisão de "apoiada". O artigo a declara como adição posterior ao registro e a reporta qualquer que seja o resultado. **Não rodada.** Código pronto na branch local `validacao-v2` (sem push). Rodar exige (1) o push público desta especificação, do código e das previsões pelo Marcus antes do primeiro ajuste, como no Estudo 2b, e (2) compute de 4 vCPU por shard.
 
+> **Nota de status (2026-12-23).** O status acima é o de 19/12 e fica como registro. A branch `validacao-v2` já foi publicada no GitHub. Esta célula continua não rodada (artigo, §8.3).
+
+
 ## 1. Pergunta e motivo
 A resposta da BRM (17/12) pergunta se a contribuição está "suficientemente desenvolvida e validada". Hoje o planejador foi comparado com ajustes bayesianos completos em um único ponto de parâmetros (β −0,5; α 1; δΔt 0,5; κ 0,7), com N = 100 e T = 100 ou 300. Duas perguntas, fora desse ponto:
 - (a) **A ordem prevista pela informação esperada se mantém onde a §2.4 do manuscrito prevê que ela muda?** No ponto escolhido, a análise prevê que a sonda após cada ocorrência perde para a grade fixa em α (teto de Bernoulli; configuração 17 da grade C13g).
